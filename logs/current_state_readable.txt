@@ -1,0 +1,48 @@
+﻿venv\Scripts\python.
+exe : WARNING: No 
+libpcap provider 
+available ! pcap 
+won't be used
+At line:1 char:1
++ venv\Scripts\pytho
+n.exe -c "
++ ~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~
+    + CategoryInfo  
+            : 
+NotSpecified    : 
+(WARNING: No lib.   
+ ..p won't be 
+used:S    tring) 
+[], RemoteEx    
+ception
+    + 
+FullyQualifiedErr   
+ orId : 
+NativeComman    
+dError
+ 
+DEBUG: No rules found for protocol 'UDP'. Active keys: ['CAN', 'CAN_FD', 'LIN', 'FlexRay', 'Ethernet', 'DoIP', 'SOMEIP', 'UDS', 'SecOC', 'ISO_TP', 'PTP', 'MACsec', 'IPsec', 'ISAKMP', 'TLS', 'TSN', 'ARP', 'ICMP']
+DEBUG: No rules found for protocol 'UDP'. Active keys: ['CAN', 'CAN_FD', 'LIN', 'FlexRay', 'Ethernet', 'DoIP', 'SOMEIP', 'UDS', 'SecOC', 'ISO_TP', 'PTP', 'MACsec', 'IPsec', 'ISAKMP', 'TLS', 'TSN', 'ARP', 'ICMP']
+DEBUG: No rules found for protocol 'UDP'. Active keys: ['CAN', 'CAN_FD', 'LIN', 'FlexRay', 'Ethernet', 'DoIP', 'SOMEIP', 'UDS', 'SecOC', 'ISO_TP', 'PTP', 'MACsec', 'IPsec', 'ISAKMP', 'TLS', 'TSN', 'ARP', 'ICMP']
+DEBUG: No rules found for protocol 'UDP'. Active keys: ['CAN', 'CAN_FD', 'LIN', 'FlexRay', 'Ethernet', 'DoIP', 'SOMEIP', 'UDS', 'SecOC', 'ISO_TP', 'PTP', 'MACsec', 'IPsec', 'ISAKMP', 'TLS', 'TSN', 'ARP', 'ICMP']
+DEBUG: No rules found for protocol 'UDP'. Active keys: ['CAN', 'CAN_FD', 'LIN', 'FlexRay', 'Ethernet', 'DoIP', 'SOMEIP', 'UDS', 'SecOC', 'ISO_TP', 'PTP', 'MACsec', 'IPsec', 'ISAKMP', 'TLS', 'TSN', 'ARP', 'ICMP']
+DEBUG: No rules found for protocol 'UDP'. Active keys: ['CAN', 'CAN_FD', 'LIN', 'FlexRay', 'Ethernet', 'DoIP', 'SOMEIP', 'UDS', 'SecOC', 'ISO_TP', 'PTP', 'MACsec', 'IPsec', 'ISAKMP', 'TLS', 'TSN', 'ARP', 'ICMP']
+DEBUG: No rules found for protocol 'UDP'. Active keys: ['CAN', 'CAN_FD', 'LIN', 'FlexRay', 'Ethernet', 'DoIP', 'SOMEIP', 'UDS', 'SecOC', 'ISO_TP', 'PTP', 'MACsec', 'IPsec', 'ISAKMP', 'TLS', 'TSN', 'ARP', 'ICMP']
+FINDINGS: {
+  "ETH": 1,
+  "SOMEIP": 3
+}
+CONVERSATIONS: 4
+[
+  {
+    "interaction": "192.168.1.10 <-> 192.168.1.50",
+    "count": 3,
+    "bytes": 190
+  },
+  {
+    "interaction": "172.31.1.10 <-> 172.31.1.50",
+    "count": 1,
+    "bytes": 57
+  }
+]

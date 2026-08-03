@@ -1,0 +1,16 @@
+
+Evaluating DoIP
+  Data: {'pkt_id': 1, 'payload_type': '0x0111', 'is_activation': False, 'operation': 273, 'stream_id': 'DoIP_192.168.1.10->192.168.1.50', 'state': 'NOT_ACTIVATED', '_offset': 34, '_length': 32}
+
+Evaluating DoIP
+  Data: {'pkt_id': 2, 'payload_type': '0x0222', 'is_activation': False, 'operation': 546, 'stream_id': 'DoIP_192.168.1.10->192.168.1.50', 'state': 'NOT_ACTIVATED', '_offset': 34, '_length': 32}
+
+Evaluating DoIP
+  Data: {'pkt_id': 3, 'payload_type': '0x0005', 'is_activation': True, 'operation': 5, 'stream_id': 'DoIP_172.31.1.10->172.31.1.50', 'state': 'ACTIVATED', '_offset': 34, '_length': 23}
+
+Evaluating SOMEIP
+  Data: {'pkt_id': 4, 'message_id': '0x0', 'message_type': 0, 'stream_id': 'SOMEIP_SD_192.168.1.10', 'sub_protocol': 'SOMEIP_SD', '_offset': 34, '_length': 24}
+  Result: 3 findings
+
+Evaluating DoIP
+  Data: {'pkt_id': 7, 'payload_type': '0x3344', 'is_activation': False, 'operation': 13124, 'stream_id': 'DoIP_192.168.1.10->192.168.1.50', 'state': 'NOT_ACTIVATED', '_offset': 34, '_length': 24}

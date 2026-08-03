@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_4-0-3.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>DemoDB</SHORT-NAME>
+      <ELEMENTS>
+        <I-SIGNAL-I-PDU>
+          <SHORT-NAME>EngineStatus_PDU</SHORT-NAME>
+          <LENGTH>8</LENGTH>
+          <I-SIGNAL-TO-PDU-MAPPINGS>
+            <I-SIGNAL-TO-PDU-MAPPING>
+              <SHORT-NAME>EngineRPM_Mapping</SHORT-NAME>
+              <START-POSITION>0</START-POSITION>
+              <I-SIGNAL-REF DEST="I-SIGNAL">/DemoDB/Signals/EngineRPM</I-SIGNAL-REF>
+            </I-SIGNAL-TO-PDU-MAPPING>
+            <I-SIGNAL-TO-PDU-MAPPING>
+              <SHORT-NAME>VehicleSpeed_Mapping</SHORT-NAME>
+              <START-POSITION>16</START-POSITION>
+              <I-SIGNAL-REF DEST="I-SIGNAL">/DemoDB/Signals/VehicleSpeed</I-SIGNAL-REF>
+            </I-SIGNAL-TO-PDU-MAPPING>
+          </I-SIGNAL-TO-PDU-MAPPINGS>
+        </I-SIGNAL-I-PDU>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,11 @@
+[
+  "Rule PTP_V002 NOT detected in FAIL scenario! Found: ['PTP_V001', 'PTP_V008']",
+  "Rule PTP_V004 NOT detected in FAIL scenario! Found: ['PTP_V001', 'PTP_V008', 'PTP_V001', 'PTP_V001']",
+  "Rule PTP_V006 NOT detected in FAIL scenario! Found: ['PTP_V001', 'PTP_V008']",
+  "Rule SECOC_V001 NOT detected in FAIL scenario! Found: ['CAN_V004']",
+  "Rule SECOC_V004 NOT detected in FAIL scenario! Found: ['CAN_V004']",
+  "Rule SOMEIP_V001 NOT detected in FAIL scenario! Found: []",
+  "Rule SOMEIP_V004 NOT detected in FAIL scenario! Found: []",
+  "Rule DOIP_V001 WRONGLY detected in PASS scenario!",
+  "Rule PTP_V001 WRONGLY detected in PASS scenario!"
+]

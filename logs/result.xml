@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="4" failures="0" skipped="0" tests="4" time="2.283" timestamp="2026-04-01T05:42:52.314792+01:00" hostname="LAPTOP-MBBQAF4Q"><testcase classname="" name="test_ai_audit" time="0.000"><error message="collection failure">ImportError while importing test module 'C:\Users\heroo\Desktop\New project\qa-forge-web\test_ai_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\Python38\lib\importlib\__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test_ai_audit.py:1: in &lt;module&gt;
+    import requests
+E   ModuleNotFoundError: No module named 'requests'</error></testcase><testcase classname="" name="test_output.txt" time="0.000"><error message="collection failure">C:\Program Files\Python38\lib\pathlib.py:1228: in read_text
+    return f.read()
+C:\Program Files\Python38\lib\codecs.py:322: in decode
+    (result, consumed) = self._buffer_decode(data, self.errors, final)
+E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte</error></testcase><testcase classname="" name="test_reports" time="0.000"><error message="collection failure">ImportError while importing test module 'C:\Users\heroo\Desktop\New project\qa-forge-web\test_reports.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\Python38\lib\importlib\__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test_reports.py:1: in &lt;module&gt;
+    import requests
+E   ModuleNotFoundError: No module named 'requests'</error></testcase><testcase classname="" name="test_reports_html" time="0.000"><error message="collection failure">ImportError while importing test module 'C:\Users\heroo\Desktop\New project\qa-forge-web\test_reports_html.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\Python38\lib\importlib\__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test_reports_html.py:1: in &lt;module&gt;
+    import requests
+E   ModuleNotFoundError: No module named 'requests'</error></testcase></testsuite></testsuites>

@@ -1,0 +1,20 @@
+{
+  "CAN": 10,
+  "CAN_FD": 4,
+  "LIN": 7,
+  "FlexRay": 8,
+  "Ethernet": 10,
+  "DoIP": 7,
+  "SOMEIP": 8,
+  "UDS": 10,
+  "SecOC": 6,
+  "ISO_TP": 6,
+  "PTP": 8,
+  "MACsec": 5,
+  "IPsec": 4,
+  "ISAKMP": 3,
+  "TLS": 4,
+  "TSN": 3,
+  "ARP": 3,
+  "ICMP": 3
+}

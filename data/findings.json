@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "rule_id": "PTP_V001",
+    "packet_id": 2199,
+    "severity": "WARNING",
+    "asil_impact": "ASIL-B",
+    "protocol": "PTP",
+    "ecu": null,
+    "message": "gPTP Sync Jitter Anomaly",
+    "root_cause": "gPTP Sync Jitter Anomaly",
+    "offset": -1,
+    "length": -1
+  }
+]

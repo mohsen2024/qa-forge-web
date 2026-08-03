@@ -1,0 +1,32 @@
+fastapi
+uvicorn[standard]
+python-multipart
+sqlmodel
+httpx
+pyyaml
+jinja2
+lxml
+networkx
+pandas
+scikit-learn
+numpy
+plotly
+gitpython
+aiofiles
+python-dotenv
+radon
+drain3
+cantools
+deepdiff
+rich
+pytest
+pytest-asyncio
+scapy
+pydantic-settings
+fpdf2
+cryptography
+
+# ── RAG Dependencies ──────────────────────────────────────
+chromadb            # persistent vector store
+pypdf               # PDF text extraction (used by TextChunker)
+flashrank           # CPU-only reranker (optional, improves retrieval quality)

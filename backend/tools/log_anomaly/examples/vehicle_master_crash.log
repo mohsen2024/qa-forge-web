@@ -1,0 +1,49 @@
+2024-05-15 10:00:00.000 [GW_01] INFO  Core system initialised. Version=4.3.1_PATCH-02
+2024-05-15 10:00:00.125 [GW_01] INFO  Starting DoIP Node...
+2024-05-15 10:00:00.450 [VCU_01] INFO  VCU Local Power-On Self Test (POST) started.
+2024-05-15 10:00:01.002 [TCU_01] INFO  TCU initialised. Temperature=24.5C
+2024-05-15 10:00:02.887 [VCU_01] ERROR Det_ReportError(ModuleId=0x15, InstanceId=0x01, ApiId=0x02, ErrorId=0x14)
+    Module: PduRouter (PduR)
+    Context: Failed to route IPDU 0x4FB from CAN-1 to Ethernet-0.
+    Status: Buffer full during burst.
+
+2024-05-15 10:00:04.110 [GW_01] WARNING DoIP_RoutingActivation failed for SourceAddress=0x0E00.
+    Reason: NRC_0x11 (ServiceNotSupported)
+    State: Pre-authentication required.
+
+2024-05-15 10:00:15.000 [BCM_01] INFO  Unlocking sequence triggered by 0x55A.
+2024-05-15 10:00:15.150 [BCM_01] FATAL Unhandled Hardware Exception: Watchdog Timer Expired.
+    [0x00FFAD1] bcm_main_loop.c (line 892)
+    [0x00FAB12] bcm_hw_drivers.c (line 122)
+    [0x0022201] bcm_crypto_secoc.c (line 45) -> SecOC Freshness Counter corrupted.
+    CPU Trace: core_0_halted_by_watchdog
+
+2024-05-15 10:05:12.333 [GW_01] INFO  Client heart-beat detected (10.0.0.12).
+2024-05-15 10:10:00.045 [ADAS_01] DEBUG Camera initialization started (IMX_640).
+2024-05-15 10:10:02.999 [ADAS_01] exception Exception: Camera calibration data CRC mismatch.
+    Traceback (most recent call last):
+      File "/app/bin/adas_vision.py", line 144, in verify_calibration
+        raise CalibrationError("CRC 0x44 != 0xFF")
+    CalibrationError: Integrity check failed for ADAS-FRONT-L.
+
+2024-05-15 10:12:45.001 [GW_01] WARNING SecurityAccess(0x27) seed request rejected.
+    Node: BMS_02
+    Reason: NRC_0x33 (SecurityAccessDenied)
+    Attempt: 4 of 5
+
+2024-05-15 10:12:50.880 [BMS_02] FATAL Bricked state entered. Excessive failed security attempts.
+    System Status: Locked persistent.
+    Hardware Marker: 0xDEADBEEF
+    Action required: Manual ECU flashing via JTAG.
+
+2024-05-15 10:15:30.150 [IVS_01] INFO  Media system ready.
+2024-05-15 10:20:00.000 [GW_01] ERROR Det_ReportError(ModuleId=0x60, InstanceId=0x00, ApiId=0x01, ErrorId=0x05)
+    Module: CanNm
+    Context: Network Management Timeout.
+    Reason: Passive node 0x14 timed out during cluster join.
+
+2024-05-15 10:25:11.111 [GW_01] INFO  Entering Power-Down (Sleep Mode 3).
+2024-05-15 10:25:15.555 [VCU_01] panic: CPU Core 2 in invalid state during sleep transition.
+    Reason: Irrelevant IRQ 0x12 detected.
+    Module: PMIC_Driver
+    Dump at 0x99990000: 00 00 FF FF FA FA ...

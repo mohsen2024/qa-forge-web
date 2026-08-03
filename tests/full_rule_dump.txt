@@ -1,0 +1,778 @@
+﻿=== GLOBAL (61) ===
+{
+  "id": "DOIP_SEQ_001",
+  "description": "Routing activation request must precede diagnostic messages",
+  "logic": "activation_sequence",
+  "params": {
+    "activation_payload_type": "0x0005",
+    "allowed_after": [
+      "0x0005_response_positive"
+    ],
+    "timeout_s": 5
+  },
+  "severity": "ERROR"
+}
+---
+{
+  "id": "DOIP_SEQ_002",
+  "description": "Vehicle identification request/response pairing",
+  "logic": "request_response",
+  "params": {
+    "request_payload_type": "0x0001",
+    "response_payload_type": "0x0004",
+    "timeout_ms": 2000
+  },
+  "severity": "INFO"
+}
+---
+{
+  "id": "DOIP_SEQ_003",
+  "description": "Alive check sequence",
+  "logic": "heartbeat_pair",
+  "params": {
+    "request": "0x0007",
+    "response": "0x0008",
+    "interval_ms": 500
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ETH_MACSEC_SEQ_001",
+  "description": "Packet numbers must be monotonically increasing",
+  "logic": "sequence_validation",
+  "params": {
+    "field": "packet_number",
+    "allow_wrap": false
+  },
+  "severity": "CRITICAL"
+}
+---
+{
+  "id": "ETH_V001",
+  "description": "MACsec SecTAG Missing on Secure VLAN",
+  "logic": "field_missing",
+  "field": "macsec_sectag",
+  "severity": "CRITICAL"
+}
+---
+{
+  "id": "ETH_V002",
+  "description": "VLAN Tag Mismatch (Expected vs Actual)",
+  "logic": "field_match",
+  "field": "vlan_id",
+  "value": "dynamic",
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ETH_V003",
+  "description": "TCP Port Scan Detected",
+  "logic": "counter_threshold",
+  "params": {
+    "count_name": "unique_dst_ports",
+    "threshold": 10,
+    "window_sec": 5
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ETH_V004",
+  "description": "UDP Flood",
+  "logic": "counter_threshold",
+  "params": {
+    "count_name": "udp_pkts_per_sec",
+    "threshold": 20
+  },
+  "severity": "CRITICAL"
+}
+---
+{
+  "id": "ETH_V005",
+  "description": "Ethernet CRC Error",
+  "logic": "crc_validation",
+  "field": "fcs",
+  "severity": "ERROR"
+}
+---
+{
+  "id": "ETH_V006",
+  "description": "Broadcast Storm",
+  "logic": "counter_threshold",
+  "params": {
+    "count_name": "broadcast_frames_per_sec",
+    "threshold": 100
+  },
+  "severity": "CRITICAL"
+}
+---
+{
+  "id": "ETH_V007",
+  "description": "Jumbo Frame on Non-Jumbo Interface",
+  "logic": "size_validation",
+  "params": {
+    "frame_size": ">1500",
+    "interface_mtu": 1500
+  },
+  "severity": "ERROR"
+}
+---
+{
+  "id": "ETH_V008",
+  "description": "ARP Spoofing Detected",
+  "logic": "duplicate_detection",
+  "params": {
+    "field": "ip_address",
+    "multiple_macs": true
+  },
+  "severity": "CRITICAL"
+}
+---
+{
+  "id": "ETH_V009",
+  "description": "LLDP Neighbor Change",
+  "logic": "state_change",
+  "params": {
+    "protocol": "LLDP",
+    "field": "neighbor_system_id"
+  },
+  "severity": "INFO"
+}
+---
+{
+  "id": "ETH_V010",
+  "description": "STP Topology Change",
+  "logic": "event_detection",
+  "params": {
+    "protocol": "STP",
+    "event_type": "topology_change"
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "FR_SEQ_001",
+  "description": "Slots must appear in defined cycle and slot order",
+  "logic": "slot_schedule",
+  "params": {
+    "slot_assignment": "known_slot_map",
+    "cycle_repetition": "static"
+  },
+  "severity": "ERROR"
+}
+---
+{
+  "id": "FR_SEQ_002",
+  "description": "Cycle counter must increment consistently",
+  "logic": "counter_sequence",
+  "params": {
+    "field": "cycle_counter",
+    "max_gap": 1,
+    "wrap_at": 64
+  },
+  "severity": "ERROR"
+}
+---
+{
+  "id": "FR_SEQ_003",
+  "description": "Startup frame sequence must be valid",
+  "logic": "startup_validation",
+  "params": {
+    "startup_frames_required": 2,
+    "sync_frames_required": 2
+  },
+  "severity": "CRITICAL"
+}
+---
+{
+  "id": "SECOC_SEQ_001",
+  "description": "Freshness value must increase monotonically per sender",
+  "logic": "counter_sequence",
+  "params": {
+    "field": "freshness_value",
+    "max_gap": 0
+  },
+  "severity": "CRITICAL"
+}
+---
+{
+  "id": "SECOC_SEQ_002",
+  "description": "MAC must be present for all authenticated PDUs",
+  "logic": "field_presence",
+  "params": {
+    "required_fields": [
+      "mac"
+    ],
+    "condition": "security_level > 0"
+  },
+  "severity": "CRITICAL"
+}
+---
+{
+  "id": "SECOC_SEQ_003",
+  "description": "Freshness synchronization after ECU reset",
+  "logic": "sync_detection",
+  "params": {
+    "reset_marker": "freshness_reset_to_zero",
+    "sync_window_ms": 1000
+  },
+  "severity": "INFO"
+}
+---
+{
+  "id": "GLOBAL_V021",
+  "description": "Incorrect sync byte detected (Expected 0x55)",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V022",
+  "description": "LIN Frame checksum mismatch",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V023",
+  "description": "Slave did not respond to header",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V024",
+  "description": "Invalid bit timing detected",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V025",
+  "description": "Frame on secure channel lacks SecTAG",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V026",
+  "description": "Integrity Check Value (ICV) validation failed",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V027",
+  "description": "Packet Number (PN) reuse detected",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V028",
+  "description": "Packet Number approaching rollover limit",
+  "logic": "counter_threshold",
+  "params": {
+    "threshold": "from_thresholds",
+    "window_s": 1
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V029",
+  "description": "Time-to-live reached zero",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V030",
+  "description": "DF bit set but packet too large",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V031",
+  "description": "IP header checksum invalid",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V032",
+  "description": "Same packet observed multiple times",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V033",
+  "description": "Multiple MACs claiming same IP",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V034",
+  "description": "Excessive gratuitous ARP",
+  "logic": "counter_threshold",
+  "params": {
+    "threshold": "from_thresholds",
+    "window_s": 1
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V035",
+  "description": "Malicious ARP replies",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V036",
+  "description": "Target did not respond to ARP request",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V037",
+  "description": "Excessive ICMP traffic (potential DoS)",
+  "logic": "counter_threshold",
+  "params": {
+    "threshold": "from_thresholds",
+    "window_s": 1
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V038",
+  "description": "Oversized ICMP packet",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V039",
+  "description": "ICMP broadcast amplification",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V040",
+  "description": "Multiple destination unreachable errors",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V041",
+  "description": "Excessive SYN packets without completion",
+  "logic": "counter_threshold",
+  "params": {
+    "threshold": "from_thresholds",
+    "window_s": 1
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V042",
+  "description": "Excessive RST packets",
+  "logic": "counter_threshold",
+  "params": {
+    "threshold": "from_thresholds",
+    "window_s": 1
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V043",
+  "description": "High retransmission percentage",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V044",
+  "description": "Sequence number gaps",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V045",
+  "description": "Repeated acknowledgments (fast retransmit trigger)",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V046",
+  "description": "Receiver window closed for extended period",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V047",
+  "description": "Too many connections in TIME-WAIT",
+  "logic": "counter_threshold",
+  "params": {
+    "threshold": "from_thresholds",
+    "window_s": 1
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V048",
+  "description": "Excessive UDP traffic (potential DoS)",
+  "logic": "counter_threshold",
+  "params": {
+    "threshold": "from_thresholds",
+    "window_s": 1
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V049",
+  "description": "Large datagrams requiring IP fragmentation",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V050",
+  "description": "ICMP port unreachable responses",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V051",
+  "description": "UDP checksum validation failed",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V052",
+  "description": "UDS message without routing activation",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V053",
+  "description": "Source address not registered",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V054",
+  "description": "DoIP entity not responding to alive check",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V055",
+  "description": "DoIP version not supported",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V056",
+  "description": "Authenticator (MAC) missing from a protected PDU.",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V057",
+  "description": "Freshness Value (FV) length mismatch or out of sequence.",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V058",
+  "description": "The observed MAC length does not match the ARXML policy.",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V059",
+  "description": "MAC verification failed - possible tampering",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V060",
+  "description": "Freshness value indicates replayed message",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V061",
+  "description": "Freshness counter approaching maximum value",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+=== TCP (6) ===
+{
+  "id": "ETH_TCP_SEQ_001",
+  "description": "TCP three-way handshake",
+  "logic": "state_machine",
+  "params": {
+    "states": [
+      "SYN",
+      "SYN-ACK",
+      "ACK"
+    ],
+    "timeout_ms": 5000
+  },
+  "severity": "ERROR"
+}
+---
+{
+  "id": "ETH_TCP_SEQ_002",
+  "description": "Ordered segment delivery and sequence number continuity",
+  "logic": "sequence_number",
+  "params": {
+    "max_out_of_order": 3
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ETH_TCP_SEQ_003",
+  "description": "TCP connection teardown sequence",
+  "logic": "state_machine",
+  "params": {
+    "states": [
+      "FIN",
+      "ACK",
+      "FIN",
+      "ACK"
+    ],
+    "timeout_ms": 60000
+  },
+  "severity": "INFO"
+}
+---
+{
+  "id": "TCP_V001",
+  "description": "TCP SYN Flood",
+  "logic": "frequency_counter",
+  "params": {
+    "threshold": 10,
+    "window_sec": 1
+  },
+  "severity": "CRITICAL"
+}
+---
+{
+  "id": "TCP_V002",
+  "description": "TCP Reset Attack Detected",
+  "severity": "CRITICAL",
+  "logic": "field_match",
+  "params": {
+    "field": "is_rst",
+    "expected": true
+  }
+}
+---
+{
+  "id": "TCP_V003",
+  "description": "TCP Connection Storm / TIME-WAIT Exhaustion",
+  "logic": "counter_threshold",
+  "params": {
+    "count_name": "syn_count",
+    "threshold": 100,
+    "window_sec": 1
+  },
+  "severity": "CRITICAL"
+}
+---
+=== IP (3) ===
+{
+  "id": "IP_V001",
+  "logic": "threshold_comparison",
+  "params": {
+    "field": "ttl",
+    "operator": "==",
+    "value": 0
+  },
+  "severity": "WARNING",
+  "description": "Time-to-live reached zero"
+}
+---
+{
+  "id": "IP_V002",
+  "logic": "pattern_match",
+  "params": {
+    "field": "flags_df",
+    "expected": 1
+  },
+  "severity": "WARNING",
+  "description": "DF bit set violation"
+}
+---
+{
+  "id": "IP_V003",
+  "logic": "checksum_validation",
+  "params": {},
+  "severity": "ERROR",
+  "description": "IP header checksum invalid"
+}
+---
+=== ICMP (3) ===
+{
+  "id": "ICMP_V001",
+  "description": "ICMP Flood",
+  "logic": "counter_threshold",
+  "params": {
+    "icmp_type": 8,
+    "threshold": 100,
+    "window_sec": 1
+  },
+  "severity": "CRITICAL"
+}
+---
+{
+  "id": "ICMP_V002",
+  "description": "Destination Unreachable Rate",
+  "logic": "counter_threshold",
+  "params": {
+    "icmp_type": 3,
+    "threshold": 10,
+    "window_sec": 5
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ICMP_V003",
+  "description": "Oversized ICMP Packet",
+  "logic": "size_validation",
+  "params": {
+    "max_size": 65535
+  },
+  "severity": "WARNING"
+}
+---
+=== ARP (4) ===
+{
+  "id": "ARP_V001",
+  "description": "ARP Request Timeout",
+  "logic": "request_response_timeout",
+  "params": {
+    "request": "ARP_REQUEST",
+    "response": "ARP_REPLY",
+    "timeout_ms": 1000
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ARP_V002",
+  "description": "Gratuitous ARP Flood",
+  "logic": "counter_threshold",
+  "params": {
+    "arp_type": "gratuitous",
+    "threshold": 10,
+    "window_sec": 5
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ETH_ARP_SEQ_001",
+  "description": "ARP request must be followed by reply",
+  "logic": "request_response",
+  "params": {
+    "request_op": 1,
+    "response_op": 2,
+    "timeout_ms": 1000
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ETH_V011",
+  "description": "ARP Spoofing (Cache Poisoning)",
+  "logic": "conflict_detection",
+  "field": "ip_address",
+  "params": {
+    "ip_mac_consistency": false
+  },
+  "severity": "CRITICAL"
+}
+---
+=== UDP (1) ===
+{
+  "id": "ETH_UDP_SEQ_001",
+  "description": "UDP payload may follow any order, but session correlation via (src,dst)",
+  "logic": "correlation",
+  "params": {
+    "correlation_fields": [
+      "src_ip",
+      "dst_ip",
+      "src_port",
+      "dst_port"
+    ]
+  },
+  "severity": "INFO"
+}
+---

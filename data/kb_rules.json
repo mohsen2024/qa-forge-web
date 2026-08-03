@@ -1,0 +1,110 @@
+{
+  "CAN": {
+    "rule_id": "CAN_V001",
+    "logic": "jitter",
+    "field": null,
+    "severity": "WARNING"
+  },
+  "CAN_FD": {
+    "rule_id": "CANFD_V001",
+    "logic": "field_validation",
+    "field": "brs",
+    "severity": "ERROR"
+  },
+  "LIN": {
+    "rule_id": "LIN_V001",
+    "logic": "field_match",
+    "field": "sync_byte",
+    "severity": "ERROR"
+  },
+  "FlexRay": {
+    "rule_id": "FR_V001",
+    "logic": "threshold_comparison",
+    "field": null,
+    "severity": "ERROR"
+  },
+  "Ethernet": {
+    "rule_id": "ETH_V001",
+    "logic": "field_missing",
+    "field": "macsec_sectag",
+    "severity": "CRITICAL"
+  },
+  "DoIP": {
+    "rule_id": "DOIP_V001",
+    "logic": "sequence_violation",
+    "field": null,
+    "severity": "ERROR"
+  },
+  "SOMEIP": {
+    "rule_id": "SOMEIP_V001",
+    "logic": "sequence_violation",
+    "field": null,
+    "severity": "CRITICAL"
+  },
+  "UDS": {
+    "rule_id": "UDS_V001",
+    "logic": "field_match",
+    "field": "nrc_byte",
+    "severity": "CRITICAL"
+  },
+  "SecOC": {
+    "rule_id": "SECOC_V001",
+    "logic": "field_missing",
+    "field": "mac",
+    "severity": "CRITICAL"
+  },
+  "ISO_TP": {
+    "rule_id": "TP_V001",
+    "logic": "timeout",
+    "field": null,
+    "severity": "ERROR"
+  },
+  "PTP": {
+    "rule_id": "PTP_V001",
+    "logic": "threshold_comparison",
+    "field": null,
+    "severity": "WARNING"
+  },
+  "MACsec": {
+    "rule_id": "MACSEC_V001",
+    "logic": "icv_check",
+    "field": null,
+    "severity": "CRITICAL"
+  },
+  "IPsec": {
+    "rule_id": "IPSEC_V001",
+    "logic": "sequence_validation",
+    "field": "sequence_number",
+    "severity": "CRITICAL"
+  },
+  "ISAKMP": {
+    "rule_id": "IKE_V001",
+    "logic": "counter_threshold",
+    "field": null,
+    "severity": "CRITICAL"
+  },
+  "TLS": {
+    "rule_id": "TLS_V001",
+    "logic": "alert_detection",
+    "field": null,
+    "severity": "CRITICAL"
+  },
+  "TSN": {
+    "rule_id": "TSN_V001",
+    "logic": "timing_validation",
+    "field": null,
+    "severity": "CRITICAL"
+  },
+  "ARP": {
+    "rule_id": "ARP_V001",
+    "logic": "request_response_timeout",
+    "field": null,
+    "severity": "WARNING"
+  },
+  "ICMP": {
+    "rule_id": "ICMP_V001",
+    "logic": "counter_threshold",
+    "field": null,
+    "severity": "CRITICAL"
+  }
+}

@@ -1,0 +1,9 @@
+2024-03-30 14:00:01 INFO: System boot sequence initialized.
+2024-03-30 14:00:05 INFO: All core drivers loaded successfully.
+2024-03-30 14:02:15 WARNING: Database connection timed out. Attempting retry 1/3...
+2024-03-30 14:02:20 CRITICAL FATAL: Database connection refused. Shutting down system.
+Traceback (most recent call last):
+  File "backend/db.py", line 42, in init_db
+    engine.connect()
+Exception: Connection Pool Exhausted. Segfault in kernel pointer 0x000045A.
+2024-03-30 14:02:25 INFO: Cleaning up memory...

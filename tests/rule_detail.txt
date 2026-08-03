@@ -1,0 +1,214 @@
+﻿{
+  "id": "ETH_V002",
+  "description": "VLAN Tag Mismatch (Expected vs Actual)",
+  "logic": "field_match",
+  "field": "vlan_id",
+  "value": "dynamic",
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ETH_V003",
+  "description": "TCP Port Scan Detected",
+  "logic": "counter_threshold",
+  "params": {
+    "count_name": "unique_dst_ports",
+    "threshold": 10,
+    "window_sec": 5
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ETH_V007",
+  "description": "Jumbo Frame on Non-Jumbo Interface",
+  "logic": "size_validation",
+  "params": {
+    "frame_size": ">1500",
+    "interface_mtu": 1500
+  },
+  "severity": "ERROR"
+}
+---
+{
+  "id": "ETH_V008",
+  "description": "ARP Spoofing Detected",
+  "logic": "duplicate_detection",
+  "params": {
+    "field": "ip_address",
+    "multiple_macs": true
+  },
+  "severity": "CRITICAL"
+}
+---
+{
+  "id": "GLOBAL_V021",
+  "description": "Incorrect sync byte detected (Expected 0x55)",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V022",
+  "description": "LIN Frame checksum mismatch",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V023",
+  "description": "Slave did not respond to header",
+  "logic": "field_validation",
+  "params": {},
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V028",
+  "description": "Packet Number approaching rollover limit",
+  "logic": "counter_threshold",
+  "params": {
+    "threshold": "from_thresholds",
+    "window_s": 1
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V034",
+  "description": "Excessive gratuitous ARP",
+  "logic": "counter_threshold",
+  "params": {
+    "threshold": "from_thresholds",
+    "window_s": 1
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V037",
+  "description": "Excessive ICMP traffic (potential DoS)",
+  "logic": "counter_threshold",
+  "params": {
+    "threshold": "from_thresholds",
+    "window_s": 1
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V041",
+  "description": "Excessive SYN packets without completion",
+  "logic": "counter_threshold",
+  "params": {
+    "threshold": "from_thresholds",
+    "window_s": 1
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "GLOBAL_V042",
+  "description": "Excessive RST packets",
+  "logic": "counter_threshold",
+  "params": {
+    "threshold": "from_thresholds",
+    "window_s": 1
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "IP_V001",
+  "logic": "threshold_comparison",
+  "params": {
+    "field": "ttl",
+    "operator": "==",
+    "value": 0
+  },
+  "severity": "WARNING",
+  "description": "Time-to-live reached zero"
+}
+---
+{
+  "id": "IP_V002",
+  "logic": "pattern_match",
+  "params": {
+    "field": "flags_df",
+    "expected": 1
+  },
+  "severity": "WARNING",
+  "description": "DF bit set violation"
+}
+---
+{
+  "id": "ICMP_V001",
+  "description": "ICMP Flood",
+  "logic": "counter_threshold",
+  "params": {
+    "icmp_type": 8,
+    "threshold": 100,
+    "window_sec": 1
+  },
+  "severity": "CRITICAL"
+}
+---
+{
+  "id": "ICMP_V002",
+  "description": "Destination Unreachable Rate",
+  "logic": "counter_threshold",
+  "params": {
+    "icmp_type": 3,
+    "threshold": 10,
+    "window_sec": 5
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ICMP_V003",
+  "description": "Oversized ICMP Packet",
+  "logic": "size_validation",
+  "params": {
+    "max_size": 65535
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ARP_V001",
+  "description": "ARP Request Timeout",
+  "logic": "request_response_timeout",
+  "params": {
+    "request": "ARP_REQUEST",
+    "response": "ARP_REPLY",
+    "timeout_ms": 1000
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ARP_V002",
+  "description": "Gratuitous ARP Flood",
+  "logic": "counter_threshold",
+  "params": {
+    "arp_type": "gratuitous",
+    "threshold": 10,
+    "window_sec": 5
+  },
+  "severity": "WARNING"
+}
+---
+{
+  "id": "ETH_V011",
+  "description": "ARP Spoofing (Cache Poisoning)",
+  "logic": "conflict_detection",
+  "field": "ip_address",
+  "params": {
+    "ip_mac_consistency": false
+  },
+  "severity": "CRITICAL"
+}
+---

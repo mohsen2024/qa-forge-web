@@ -1,0 +1,91 @@
+JITTER [CAN_V001]: v=160.00008583068848, e=10.0, factor=1.2, result=True
+DEBUG: Rule CAN_V001 triggered for CAN
+JITTER [CAN_V001]: v=99.99990463256836, e=10.0, factor=1.2, result=True
+DEBUG: Rule CAN_V001 triggered for CAN
+JITTER [CAN_V001]: v=160.00008583068848, e=10.0, factor=1.2, result=True
+DEBUG: Rule CAN_V001 triggered for CAN
+DEBUG: Rule CAN_V004 triggered for CAN
+SEQ DOIP_V001: actual=UDS_request, expected_before=routing_activated, trigger=None
+SEQ DOIP_V001: actual matches trigger, key_in_states=False, result=True
+DEBUG: Rule DOIP_V001 triggered for DoIP
+SEQ DOIP_V001: actual=0x0001, expected_before=routing_activated, trigger=None
+SEQ DOIP_V001: actual=0x0001, expected_before=routing_activated, trigger=None
+DEBUG: Rule DOIP_V004 triggered for DoIP
+DEBUG: Rule LIN_V001 triggered for LIN
+DEBUG: Found LIN Finding: LIN Sync Error (Expected 0x55)
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+DEBUG: Rule CAN_V004 triggered for CAN
+DEBUG: Rule CAN_V004 triggered for CAN
+DEBUG: Rule SOMEIP_V003 triggered for SOMEIP
+DEBUG: Rule SOMEIP_V006 triggered for SOMEIP
+JITTER [CAN_V001]: v=100.00014305114746, e=10.0, factor=1.2, result=True
+DEBUG: Rule CAN_V001 triggered for CAN
+JITTER [CAN_V001]: v=99.99895095825195, e=10.0, factor=1.2, result=True
+DEBUG: Rule CAN_V001 triggered for CAN
+JITTER [CAN_V001]: v=99.99990463256836, e=10.0, factor=1.2, result=True
+DEBUG: Rule CAN_V001 triggered for CAN
+SEQ DOIP_V001: actual=0x0005, expected_before=routing_activated, trigger=None
+SEQ DOIP_V001: actual=routing_activated, expected_before=routing_activated, trigger=None
+DEBUG: Rule DOIP_V006 triggered for DoIP
+SEQ DOIP_V001: actual=UDS_request, expected_before=routing_activated, trigger=None
+SEQ DOIP_V001: actual matches trigger, key_in_states=False, result=True
+DEBUG: Rule DOIP_V001 triggered for DoIP
+SEQ DOIP_V001: actual=0x0001, expected_before=routing_activated, trigger=None
+SEQ DOIP_V001: actual=0x0001, expected_before=routing_activated, trigger=None
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+DEBUG: Rule CAN_V004 triggered for CAN
+DEBUG: Rule CAN_V004 triggered for CAN
+SEQ DOIP_V001: actual=0x0111, expected_before=routing_activated, trigger=None
+DEBUG: Rule DOIP_V004 triggered for DoIP
+SEQ DOIP_V001: actual=0x0222, expected_before=routing_activated, trigger=None
+DEBUG: Rule DOIP_V004 triggered for DoIP
+SEQ DOIP_V001: actual=0x0005, expected_before=routing_activated, trigger=None
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+SEQ DOIP_V001: actual=0xCCDD, expected_before=routing_activated, trigger=None
+DEBUG: Rule DOIP_V004 triggered for DoIP
+SEQ DOIP_V001: actual=0x0111, expected_before=routing_activated, trigger=None
+DEBUG: Rule DOIP_V004 triggered for DoIP
+SEQ DOIP_V001: actual=0x0222, expected_before=routing_activated, trigger=None
+DEBUG: Rule DOIP_V004 triggered for DoIP
+SEQ DOIP_V001: actual=0x0005, expected_before=routing_activated, trigger=None
+DEBUG: Rule PTP_V001 triggered for PTP
+DEBUG: Rule PTP_V008 triggered for PTP
+SEQ DOIP_V001: actual=0x3344, expected_before=routing_activated, trigger=None
+DEBUG: Rule DOIP_V004 triggered for DoIP
+SEQ DOIP_V001: actual=UDS_request, expected_before=routing_activated, trigger=None
+SEQ DOIP_V001: actual matches trigger, key_in_states=False, result=True
+DEBUG: Rule DOIP_V001 triggered for DoIP
+SEQ DOIP_V001: actual=UDS_request, expected_before=routing_activated, trigger=None
+SEQ DOIP_V001: actual matches trigger, key_in_states=False, result=True
+DEBUG: Rule DOIP_V001 triggered for DoIP
+DEBUG: Rule UDS_V001 triggered for UDS
+DEBUG: Rule UDS_V015 triggered for UDS

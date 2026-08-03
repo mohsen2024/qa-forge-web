@@ -1,0 +1,108 @@
+{
+  "CAN_V001": {
+    "id": "CAN_V001",
+    "description": "Cyclic Jitter Check",
+    "logic": "jitter",
+    "params": {
+      "threshold_factor": 1.2
+    },
+    "severity": "WARNING"
+  },
+  "SOMEIP_V001": {
+    "id": "SOMEIP_V001",
+    "description": "Unauthorized Safety Service Offering (ServiceID 0x7777)",
+    "severity": "CRITICAL",
+    "logic": "field_match",
+    "params": {
+      "field": "service_id",
+      "expected": 30583,
+      "operator": "=="
+    }
+  },
+  "SOMEIP_V004": {
+    "id": "SOMEIP_V004",
+    "description": "SOME/IP RPC Error: Unknown Service (0x02)",
+    "severity": "ERROR",
+    "logic": "field_match",
+    "params": {
+      "field": "return_code",
+      "expected": 2,
+      "operator": "=="
+    }
+  },
+  "PTP_V001": {
+    "id": "PTP_V001",
+    "description": "gPTP Sync Jitter Anomaly",
+    "logic": "threshold_comparison",
+    "input": "jitter_us",
+    "operator": ">",
+    "value": 500,
+    "severity": "WARNING"
+  },
+  "PTP_V002": {
+    "id": "PTP_V002",
+    "description": "Follow_Up Timeout After Sync",
+    "logic": "pair_timeout",
+    "params": {
+      "first": "SYNC",
+      "second": "FOLLOW_UP",
+      "timeout_ms": 5
+    },
+    "severity": "ERROR"
+  },
+  "PTP_V004": {
+    "id": "PTP_V004",
+    "description": "Grandmaster Change Detected",
+    "logic": "field_change",
+    "params": {
+      "field": "grandmaster_id"
+    },
+    "severity": "WARNING"
+  },
+  "PTP_V006": {
+    "id": "PTP_V006",
+    "description": "Sequence ID Discontinuity",
+    "logic": "sequence_gap",
+    "params": {
+      "field": "sequence_id",
+      "max_gap": 1
+    },
+    "severity": "WARNING"
+  },
+  "DOIP_V001": {
+    "id": "DOIP_V001",
+    "description": "Routing Activation Missing Before UDS",
+    "logic": "sequence_violation",
+    "params": {
+      "expected_before": "routing_activated",
+      "actual": "UDS_request"
+    },
+    "severity": "ERROR"
+  },
+  "DOIP_V003": {
+    "id": "DOIP_V003",
+    "description": "ISO 13400: Reserved Byte Violation",
+    "severity": "WARNING",
+    "logic": "field_match",
+    "params": {
+      "field": "reserved_violation",
+      "expected": true
+    }
+  },
+  "SECOC_V001": {
+    "id": "SECOC_V001",
+    "description": "Missing MAC in Protected PDU",
+    "logic": "field_missing",
+    "field": "mac",
+    "severity": "CRITICAL"
+  },
+  "SECOC_V004": {
+    "id": "SECOC_V004",
+    "description": "MAC Authentication Failed",
+    "logic": "mac_verification",
+    "params": {
+      "algorithm": "CMAC-AES-128"
+    },
+    "severity": "CRITICAL"
+  }
+}

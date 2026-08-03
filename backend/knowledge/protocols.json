@@ -1,0 +1,3241 @@
+{
+  "metadata": {
+    "version": "3.2",
+    "description": "Optimized Automotive Knowledge Base (fully patched with user\u00e2\u20ac\u2018friendly descriptions)",
+    "changelog": [
+      "KB-FIX-001 to -008, KB-PATCH B14-B16 as before",
+      "KB-FIX-009: Added 'protocols' field to every rule",
+      "KB-FIX-010: Changed 'metric' to 'field' in CAN_V005, V006, V007, TP_V002",
+      "KB-FIX-011: Added _require_context '_is_secoc_pdu' to SECOC_V002-V006",
+      "KB-FIX-012: SOMEIP_V008: changed 'return_code' to 'expected'",
+      "KB-FIX-013: UDS_V009: changed logic to 'counter_sequence'",
+      "KB-FIX-014: UDS_V010: rewritten as field_match with condition",
+      "KB-FIX-015: FR_V001: rewritten threshold_comparison with field 'cycle_diff'",
+      "KB-FIX-016: IKE_V002: changed 'exchange_type' to 'request'",
+      "KB-FIX-017: IKE_V003: provided explicit valid_values list",
+      "KB-FIX-018: Rewrote all rule descriptions to be more understandable for non\u00e2\u20ac\u2018experts"
+    ]
+  },
+  "rule_registry": {
+    "CAN": [
+      {
+        "id": "CAN_SEQ_001",
+        "description": "A periodic CAN message did not arrive within its expected time window. This may indicate a communication fault, a stopped transmitter, or a bus overload.",
+        "logic": "cyclic_window",
+        "params": {
+          "frame_id": "dynamic",
+          "expected_interval_ms": "from_default_cycle_times",
+          "tolerance_percent": 20
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "CAN"
+        ]
+      },
+      {
+        "id": "CAN_SEQ_002",
+        "description": "An event\u00e2\u20ac\u2018driven CAN message appeared without the expected triggering condition (e.g., a specific signal change or preceding frame). This could indicate a misconfigured or malfunctioning ECU.",
+        "logic": "event_sequence",
+        "params": {
+          "trigger": "specific_signal_change",
+          "response_frame": "event_frame_id",
+          "max_delay_ms": 50
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "CAN"
+        ]
+      },
+      {
+        "id": "CAN_SEQ_003",
+        "description": "The CAN Network Management state machine made an illegal transition (e.g., from BusSleep directly to NormalOperation without PrepareBusSleep). This can disrupt network coordination.",
+        "logic": "nm_state_machine",
+        "params": {
+          "allowed_transitions": [
+            "BusSleep->PrepareBusSleep",
+            "NetworkMode->NormalOperation"
+          ]
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "CAN"
+        ]
+      },
+      {
+        "id": "CAN_V001",
+        "description": "The time between consecutive transmissions of a periodic CAN message varied too much (jitter exceeded the allowed threshold). This can affect real\u00e2\u20ac\u2018time behaviour and safety functions.",
+        "logic": "jitter",
+        "params": {
+          "threshold_factor": 1.2
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "CAN",
+          "CAN_FD"
+        ]
+      },
+      {
+        "id": "CAN_V002",
+        "description": "The CAN controller entered the bus\u00e2\u20ac\u2018off state, meaning it has seen too many errors and disconnected from the bus. This is a severe communication failure.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "bus_off_count",
+          "threshold": 1
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "CAN",
+          "CAN_FD"
+        ]
+      },
+      {
+        "id": "CAN_V003",
+        "description": "The CAN controller changed from error\u00e2\u20ac\u2018active to error\u00e2\u20ac\u2018passive state, indicating an elevated error rate. The node can still communicate but with reduced influence.",
+        "logic": "state_change",
+        "params": {
+          "from_state": "ERROR_ACTIVE",
+          "to_state": "ERROR_PASSIVE"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "CAN",
+          "CAN_FD"
+        ]
+      },
+      {
+        "id": "CAN_V004",
+        "description": "The Data Length Code (DLC) in the CAN frame does not match the expected length defined for this CAN ID. This can indicate a configuration mismatch or a malfunctioning sender.",
+        "logic": "field_mismatch",
+        "field": "dlc",
+        "reference": "expected_dlc",
+        "severity": "WARNING",
+        "protocols": [
+          "CAN",
+          "CAN_FD"
+        ]
+      },
+      {
+        "id": "CAN_V005",
+        "description": "The rate of stuffing bit errors on the CAN bus exceeded the warning threshold. Stuffing errors often indicate electrical problems or baud rate mismatches.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "stuffing_error_per_sec",
+          "operator": ">",
+          "value": 10
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "CAN",
+          "CAN_FD"
+        ]
+      },
+      {
+        "id": "CAN_V006",
+        "description": "The CAN bus load exceeded 60% (warning level). High bus load increases the risk of message delays and loss of real\u00e2\u20ac\u2018time guarantees.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "bus_load_percent",
+          "operator": ">",
+          "value": 60
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "CAN",
+          "CAN_FD"
+        ]
+      },
+      {
+        "id": "CAN_V007",
+        "description": "The CAN bus load exceeded 80% (critical level). This severely impacts message delivery and may cause safety\u00e2\u20ac\u2018critical frames to be delayed or dropped.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "bus_load_percent",
+          "operator": ">",
+          "value": 80
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "CAN",
+          "CAN_FD"
+        ]
+      },
+      {
+        "id": "CAN_V008",
+        "description": "Too many CAN ACK errors detected (transmitted frame not acknowledged by any receiver). This could be due to a missing or faulty node on the bus.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "ack_errors",
+          "threshold": 5,
+          "window_sec": 10
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "CAN",
+          "CAN_FD"
+        ]
+      },
+      {
+        "id": "CAN_V009",
+        "description": "Too many CAN form errors (invalid frame structure). These often indicate physical layer issues, such as bad wiring, electromagnetic interference, or incorrect termination.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "form_errors",
+          "threshold": 3
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "CAN",
+          "CAN_FD"
+        ]
+      },
+      {
+        "id": "CAN_V010",
+        "description": "Too many CAN bit errors (a transmitted bit was read back differently). This usually points to electrical interference, baud rate mismatches, or faulty transceivers.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "bit_errors",
+          "threshold": 5
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "CAN",
+          "CAN_FD"
+        ]
+      }
+    ],
+    "LIN": [
+      {
+        "id": "LIN_V001",
+        "logic": "pattern_match",
+        "params": {
+          "field": "sync_byte",
+          "expected": "0x55",
+          "negate": true
+        },
+        "severity": "ERROR",
+        "description": "The LIN sync byte is not 0x55 as required by the protocol. This indicates a baud rate mismatch or a corrupted frame.",
+        "protocols": [
+          "LIN"
+        ]
+      }
+    ],
+    "GLOBAL": [
+      {
+        "id": "DOIP_SEQ_001",
+        "description": "A diagnostic message (UDS) was sent over DoIP without a prior successful routing activation. The ECU will ignore such messages.",
+        "logic": "activation_sequence",
+        "params": {
+          "activation_payload_type": "0x0005",
+          "allowed_after": [
+            "0x0005_response_positive"
+          ],
+          "timeout_s": 5
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "DOIP",
+          "UDS"
+        ]
+      },
+      {
+        "id": "DOIP_SEQ_002",
+        "description": "A vehicle identification request (0x0001) was not answered by a valid response (0x0004) within the expected time. The target ECU may be offline or non\u00e2\u20ac\u2018compliant.",
+        "logic": "request_response",
+        "params": {
+          "request_payload_type": "0x0001",
+          "response_payload_type": "0x0004",
+          "timeout_ms": 2000
+        },
+        "severity": "INFO",
+        "protocols": [
+          "DOIP"
+        ]
+      },
+      {
+        "id": "DOIP_SEQ_003",
+        "description": "An alive check request (0x0007) did not receive the expected alive check response (0x0008). The remote DoIP entity may have become unresponsive.",
+        "logic": "heartbeat_pair",
+        "params": {
+          "request": "0x0007",
+          "response": "0x0008",
+          "interval_ms": 500
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP"
+        ]
+      },
+      {
+        "id": "ETH_MACSEC_SEQ_001",
+        "description": "The MACsec Packet Number (PN) did not increase monotonically. This could indicate a replay attack or a malfunctioning security layer.",
+        "logic": "sequence_validation",
+        "params": {
+          "field": "packet_number",
+          "allow_wrap": false
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "MACSEC",
+          "ETHERNET"
+        ]
+      },
+      {
+        "id": "ETH_V001",
+        "description": "A frame on a VLAN that is supposed to be MACsec\u00e2\u20ac\u2018protected does not contain a Security Tag (SecTAG). This violates the security policy.",
+        "logic": "field_missing",
+        "field": "macsec_sectag",
+        "_require_context": "_is_macsec_vlan",
+        "severity": "CRITICAL",
+        "protocols": [
+          "ETHERNET",
+          "MACSEC"
+        ]
+      },
+      {
+        "id": "ETH_V101",
+        "description": "The Source MAC address is a Multicast or Broadcast address. Ethernet protocol requires the Source address to be a unique Unicast address.",
+        "logic": "field_validation",
+        "params": {
+          "field": "src_mac",
+          "is_multicast": true,
+          "negate": true
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "ETHERNET"
+        ]
+      },
+      {
+        "id": "ETH_V102",
+        "description": "The Source MAC address is all zeros (00:00:00:00:00:00). This is an invalid hardware identifier.",
+        "logic": "field_match",
+        "params": {
+          "field": "src_mac",
+          "expected": "00:00:00:00:00:00",
+          "negate": true
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "ETHERNET"
+        ]
+      },
+      {
+        "id": "ETH_V103",
+        "description": "An unexpected or reserved EtherType was detected. Only authorized automotive protocols should be present.",
+        "logic": "enum_validation",
+        "params": {
+          "field": "type",
+          "allowed": ["0x0800", "0x0806", "0x8100", "0x88f7", "0x22f0", "0x88b5"]
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ETHERNET"
+        ]
+      },
+      {
+        "id": "ETH_V002",
+        "description": "The VLAN ID in the frame does not match the VLAN ID expected for that source/destination. This may indicate a configuration error or a VLAN hopping attack.",
+        "logic": "field_mismatch",
+        "params": {
+          "field": "vlan_id",
+          "expected": "expected_vlan"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ETHERNET"
+        ]
+      },
+      {
+        "id": "ETH_V003",
+        "description": "A single source IP attempted to connect to many different TCP destination ports in a short time, which is typical of a port scan (reconnaissance).",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "unique_dst_ports",
+          "threshold": 10,
+          "window_sec": 5
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP",
+          "ETHERNET",
+          "IP"
+        ]
+      },
+      {
+        "id": "ETH_V004",
+        "description": "The rate of UDP packets from a single source exceeded 20 packets per second, which may indicate a UDP flood (Denial of Service).",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "udp_pkts_per_sec",
+          "threshold": 20
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "UDP",
+          "ETHERNET",
+          "IP"
+        ]
+      },
+      {
+        "id": "ETH_V005",
+        "description": "The Ethernet Frame Check Sequence (FCS/CRC) is invalid. The frame is corrupted, possibly due to physical layer errors or a malfunctioning NIC.",
+        "logic": "crc_validation",
+        "field": "fcs",
+        "severity": "ERROR",
+        "protocols": [
+          "ETHERNET"
+        ]
+      },
+      {
+        "id": "ETH_V006",
+        "description": "The number of broadcast frames per second exceeded 100, which could indicate a broadcast storm (often caused by network loops or misconfigured switches).",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "broadcast_frames_per_sec",
+          "threshold": 100
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "ETHERNET"
+        ]
+      },
+      {
+        "id": "ETH_V007",
+        "description": "A jumbo frame (>1500 bytes) was observed on an interface that is not configured for jumbo frames. This will cause the frame to be dropped.",
+        "logic": "size_validation",
+        "params": {
+          "frame_size": ">1500",
+          "interface_mtu": 1500
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "ETHERNET"
+        ]
+      },
+      {
+        "id": "ETH_V008",
+        "description": "ARP spoofing detected: the same IP address is claimed by two different MAC addresses. An attacker may be redirecting traffic (man\u00e2\u20ac\u2018in\u00e2\u20ac\u2018the\u00e2\u20ac\u2018middle).",
+        "logic": "duplicate_detection",
+        "params": {
+          "field": "ip_address",
+          "multiple_macs": true
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "ARP"
+        ]
+      },
+      {
+        "id": "ETH_V009",
+        "description": "The LLDP neighbour information changed (e.g., a new switch or device appeared on the link). This can be normal but may also indicate unauthorised connection.",
+        "logic": "state_change",
+        "params": {
+          "protocol": "LLDP",
+          "field": "neighbor_system_id"
+        },
+        "severity": "INFO",
+        "protocols": [
+          "ETHERNET"
+        ]
+      },
+      {
+        "id": "ETH_V010",
+        "description": "A Spanning Tree Protocol (STP) topology change notification was detected. The network reconfiguration can cause temporary connectivity loss.",
+        "logic": "event_detection",
+        "params": {
+          "protocol": "STP",
+          "event_type": "topology_change"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ETHERNET"
+        ]
+      },
+      {
+        "id": "FR_SEQ_001",
+        "description": "A FlexRay frame appeared in a slot or cycle that does not match the static schedule defined for that slot. This violates the deterministic communication plan.",
+        "logic": "slot_schedule",
+        "params": {
+          "slot_assignment": "known_slot_map",
+          "cycle_repetition": "static"
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "FLEXRAY"
+        ]
+      },
+      {
+        "id": "FR_SEQ_002",
+        "description": "The FlexRay cycle counter did not increase by 1 as expected. This can indicate a loss of synchronisation or a faulty node.",
+        "logic": "counter_sequence",
+        "params": {
+          "field": "cycle_counter",
+          "max_gap": 1,
+          "wrap_at": 64
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "FLEXRAY"
+        ]
+      },
+      {
+        "id": "FR_SEQ_003",
+        "description": "The required FlexRay startup frames (sync frames, startup frames) are missing. The cluster may fail to start or synchronise.",
+        "logic": "startup_validation",
+        "params": {
+          "startup_frames_required": 2,
+          "sync_frames_required": 2
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "FLEXRAY"
+        ]
+      },
+      {
+        "id": "SECOC_SEQ_001",
+        "description": "The SecOC freshness value did not increase monotonically for the same sender. This is a strong indicator of a replay attack.",
+        "logic": "counter_sequence",
+        "params": {
+          "field": "freshness_value",
+          "max_gap": 0
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "SECOC_SEQ_002",
+        "description": "A SecOC\u00e2\u20ac\u2018protected PDU is missing the Message Authentication Code (MAC). Authentication cannot be verified, so the message must be rejected.",
+        "logic": "field_presence",
+        "params": {
+          "required_fields": [
+            "mac"
+          ],
+          "condition": "security_level > 0"
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "SECOC_SEQ_003",
+        "description": "The SecOC freshness value was reset to zero, which typically happens after an ECU reset. This is informational; no security violation.",
+        "logic": "sync_detection",
+        "params": {
+          "reset_marker": "freshness_reset_to_zero",
+          "sync_window_ms": 1000
+        },
+        "severity": "INFO",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "_note": "GLOBAL_V021-V061: Legacy stub rules. Where a concrete field+expected value can be determined they are filled in; otherwise they remain INFO-level stubs pending full parameterisation. Active coverage for these conditions is provided by protocol-specific rules (ETH_V008, SECOC_V001-V006, etc.).",
+        "id": "GLOBAL_V021",
+        "description": "The LIN sync byte is not 0x55. This indicates a baud rate mismatch or a corrupted frame.",
+        "logic": "field_match",
+        "params": {
+          "field": "sync_byte",
+          "expected": "0x55",
+          "negate": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "LIN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V022",
+        "description": "The LIN frame checksum is invalid. Data integrity cannot be guaranteed; the frame should be discarded.",
+        "logic": "field_validation",
+        "params": {
+          "field": "checksum_valid",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "LIN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V023",
+        "description": "A LIN master sent a header but no slave responded within the expected time. The slave may be missing, powered off, or faulty.",
+        "logic": "timeout",
+        "params": {
+          "request": "LIN_HEADER",
+          "response": "LIN_RESPONSE",
+          "timeout_ms": 100
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "LIN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V024",
+        "description": "The LIN bit timing is invalid (e.g., the measured bit length deviates from the nominal baud rate). This can cause communication errors.",
+        "logic": "field_validation",
+        "params": {
+          "field": "bit_timing_valid",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "LIN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V025",
+        "description": "A frame on a MACsec\u00e2\u20ac\u2018protected VLAN does not contain a Security Tag (SecTAG). The security policy is violated.",
+        "logic": "field_missing",
+        "field": "macsec_sectag",
+        "_require_context": "_is_macsec_vlan",
+        "severity": "WARNING",
+        "protocols": [
+          "ETHERNET",
+          "MACSEC"
+        ]
+      },
+      {
+        "id": "GLOBAL_V027",
+        "description": "A MACsec Packet Number (PN) was reused (replay). This is a clear sign of a replay attack.",
+        "logic": "field_match",
+        "params": {
+          "field": "pn_replay",
+          "expected": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ETHERNET",
+          "MACSEC"
+        ]
+      },
+      {
+        "id": "GLOBAL_V028",
+        "description": "The MACsec Packet Number is close to its maximum value (rollover). The secure channel will soon need to renegotiate or wrap, which may cause a short disruption.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "pn_near_rollover",
+          "threshold": 1,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ETHERNET",
+          "MACSEC"
+        ]
+      },
+      {
+        "id": "GLOBAL_V030",
+        "description": "An IP packet has the Don't Fragment (DF) flag set but its size exceeds the path MTU, so it cannot be forwarded and will be dropped.",
+        "logic": "field_match",
+        "params": {
+          "field": "df_violation",
+          "expected": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "IP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V031",
+        "description": "The IP header checksum is invalid. The IP header is corrupted, likely due to a transmission error or malicious modification.",
+        "logic": "field_match",
+        "params": {
+          "field": "ip_checksum_valid",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "IP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V032",
+        "description": "The exact same packet payload was observed again within a very short time (less than 1 ms). This could be a replay attack or a malfunctioning sender.",
+        "logic": "repetition",
+        "params": {
+          "min_interval_ms": 1.0
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP",
+          "UDP",
+          "ETHERNET"
+        ]
+      },
+      {
+        "id": "GLOBAL_V033",
+        "description": "Multiple MAC addresses claimed the same IP address. This is typical of ARP spoofing / man\u00e2\u20ac\u2018in\u00e2\u20ac\u2018the\u00e2\u20ac\u2018middle attacks.",
+        "logic": "duplicate_detection",
+        "params": {
+          "field": "ip_address",
+          "multiple_macs": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ARP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V034",
+        "description": "Excessive gratuitous ARP packets (more than 10 per second). This may indicate an ARP flooding attack or a misconfigured device.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "gratuitous_arp_count",
+          "threshold": 10,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ARP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V035",
+        "description": "An ARP reply was identified as malicious (e.g., claiming to be the gateway with a different MAC). This is a typical ARP poisoning attempt.",
+        "logic": "field_match",
+        "params": {
+          "field": "arp_is_malicious",
+          "expected": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ARP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V036",
+        "description": "An ARP request was sent but no corresponding reply was received within the timeout. The target may be offline or unreachable.",
+        "logic": "timeout",
+        "params": {
+          "request": "ARP_REQUEST",
+          "response": "ARP_REPLY",
+          "timeout_ms": 1000
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ARP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V037",
+        "description": "The rate of ICMP packets from a single source exceeded 100 packets per second. This may be an ICMP flood (Denial of Service).",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "icmp_pps",
+          "threshold": 100,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ICMP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V038",
+        "description": "An ICMP packet exceeded the maximum allowed size (65535 bytes). Such oversized packets can crash vulnerable systems (Ping of Death).",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "icmp_payload_len",
+          "operator": ">",
+          "value": 65535
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ICMP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V039",
+        "description": "An ICMP packet was sent to a broadcast address, which can be used in amplification attacks (Smurf attack).",
+        "logic": "field_match",
+        "params": {
+          "field": "is_broadcast_icmp",
+          "expected": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ICMP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V040",
+        "description": "More than 10 ICMP Destination Unreachable messages were observed in 5 seconds. This often indicates a network problem or a scanning attempt.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "icmp_dest_unreachable_count",
+          "threshold": 10,
+          "window_sec": 5
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ICMP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V041",
+        "description": "More than 50 TCP SYN packets without completing the handshake were seen in one second. This is a strong indicator of a SYN flood attack.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "syn_no_complete_count",
+          "threshold": 50,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V042",
+        "description": "More than 20 TCP RST packets per second from a single source. This can be used to disrupt connections (reset attack).",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "tcp_rst_count",
+          "threshold": 20,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V043",
+        "description": "The TCP retransmission rate exceeded 5% of packets, indicating poor network quality or congestion.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "retransmission_percent",
+          "operator": ">",
+          "value": 5
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V044",
+        "description": "A gap in the TCP sequence numbers was detected (more than 1 missing sequence). This indicates packet loss or reordering.",
+        "logic": "sequence_number",
+        "params": {
+          "field": "tcp_seq",
+          "max_gap": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V045",
+        "description": "Three or more duplicate TCP acknowledgments were seen in one second. This triggers fast retransmit and suggests packet loss.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "duplicate_ack_count",
+          "threshold": 3,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V046",
+        "description": "The TCP receive window was zero for more than 5 seconds. The receiver cannot accept more data, causing a stalled connection.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "tcp_window_zero_duration_ms",
+          "operator": ">",
+          "value": 5000
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V047",
+        "description": "More than 100 TCP connections are stuck in TIME\u00e2\u20ac\u2018WAIT state at the same time. This may exhaust system resources.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "time_wait_count",
+          "threshold": 100,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V048",
+        "description": "The rate of UDP packets from a single source exceeded 200 packets per second. This could be a UDP flood (Denial of Service).",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "udp_pps",
+          "threshold": 200,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V049",
+        "description": "A UDP datagram larger than 1472 bytes (which would require IP fragmentation) was sent. Fragmentation can cause reassembly issues and security risks.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "udp_payload_len",
+          "operator": ">",
+          "value": 1472
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V050",
+        "description": "More than 5 ICMP Port Unreachable messages were seen in 5 seconds. This often indicates a port scan or a service that is not listening.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "icmp_port_unreachable_count",
+          "threshold": 5,
+          "window_sec": 5
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ICMP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V051",
+        "description": "The UDP checksum is invalid. The UDP datagram is corrupted, possibly due to transmission errors or tampering.",
+        "logic": "field_match",
+        "params": {
+          "field": "udp_checksum_valid",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V052",
+        "description": "A UDS diagnostic message was sent over DoIP without a prior routing activation. The ECU will ignore it.",
+        "logic": "sequence_violation",
+        "params": {
+          "expected_before": "routing_activated",
+          "actual": "UDS_request"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP",
+          "UDS"
+        ]
+      },
+      {
+        "id": "GLOBAL_V053",
+        "description": "A DoIP message was received from a source address that is not registered with the tester. The communication is unauthorised.",
+        "logic": "field_match",
+        "params": {
+          "field": "src_addr_registered",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V054",
+        "description": "A DoIP alive check request did not receive a response within the expected time. The remote DoIP entity may be unresponsive.",
+        "logic": "timeout",
+        "params": {
+          "request": "alive_check_request",
+          "response": "alive_check_response",
+          "timeout_ms": 500
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP",
+          "ETHERNET",
+          "IP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V055",
+        "description": "The DoIP protocol version in the message is not the expected version (0x02). This indicates a version mismatch; communication may fail.",
+        "logic": "field_match",
+        "params": {
+          "field": "protocol_version",
+          "expected": "0x02",
+          "negate": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP",
+          "ETHERNET",
+          "IP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V056",
+        "description": "A SecOC\u00e2\u20ac\u2018protected PDU is missing the Message Authentication Code (MAC). The message cannot be authenticated and must be rejected.",
+        "logic": "field_missing",
+        "field": "mac",
+        "_require_context": "_is_secoc_pdu",
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V057",
+        "description": "The length of the SecOC Freshness Value (FV) does not match the expected length. This configuration mismatch breaks authentication.",
+        "logic": "field_mismatch",
+        "field": "freshness_len",
+        "reference": "expected_freshness_len",
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V058",
+        "description": "The length of the SecOC Message Authentication Code (MAC) does not match the expected length. This configuration mismatch breaks authentication.",
+        "logic": "field_mismatch",
+        "field": "mac_len",
+        "reference": "expected_mac_len",
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V059",
+        "description": "The SecOC MAC verification failed. The message may have been tampered with or corrupted.",
+        "logic": "field_match",
+        "params": {
+          "field": "mac_valid",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V060",
+        "description": "A SecOC freshness value that was already seen before (replay) was detected. This is a replay attack.",
+        "logic": "field_match",
+        "params": {
+          "field": "fv_replay_detected",
+          "expected": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V061",
+        "description": "The SecOC freshness value is very close to its maximum (e.g., > 0xFFFFFFF0). The counter will soon roll over, which may cause a loss of synchronisation.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "freshness_value",
+          "operator": ">",
+          "value": "0xFFFFFFF0"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      }
+    ],
+    "ARP": [
+      {
+        "id": "ARP_V001",
+        "description": "An ARP request was sent but no reply was received within 1 second. The target may be offline or unreachable.",
+        "logic": "request_response_timeout",
+        "params": {
+          "request": "ARP_REQUEST",
+          "response": "ARP_REPLY",
+          "timeout_ms": 1000
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ARP"
+        ]
+      },
+      {
+        "id": "ARP_V002",
+        "description": "More than 10 gratuitous ARP packets per second from a single source. This may be an ARP flooding attack.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "gratuitous_arp_count",
+          "threshold": 10,
+          "window_sec": 5
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ARP"
+        ]
+      },
+      {
+        "id": "ETH_ARP_SEQ_001",
+        "description": "An ARP request was not followed by a corresponding ARP reply within 1 second. The target may be missing.",
+        "logic": "request_response",
+        "params": {
+          "request_op": 1,
+          "response_op": 2,
+          "timeout_ms": 1000
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ARP"
+        ]
+      },
+      {
+        "id": "ETH_V011",
+        "description": "ARP cache poisoning detected: the same IP address is claimed by multiple MAC addresses. This is a classic man\u00e2\u20ac\u2018in\u00e2\u20ac\u2018the\u00e2\u20ac\u2018middle attack.",
+        "logic": "conflict_detection",
+        "field": "ip_address",
+        "params": {
+          "ip_mac_consistency": false
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "ARP"
+        ]
+      }
+    ],
+    "TCP": [
+      {
+        "id": "ETH_TCP_SEQ_001",
+        "description": "The TCP three\u00e2\u20ac\u2018way handshake (SYN, SYN\u00e2\u20ac\u2018ACK, ACK) did not complete within 5 seconds. The connection could not be established.",
+        "logic": "state_machine",
+        "params": {
+          "states": [
+            "SYN",
+            "SYN-ACK",
+            "ACK"
+          ],
+          "timeout_ms": 5000
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "ETH_TCP_SEQ_002",
+        "description": "TCP segments arrived out of order with a gap larger than 3 in sequence numbers. This indicates packet loss or reordering.",
+        "logic": "sequence_number",
+        "params": {
+          "max_out_of_order": 3
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "ETH_TCP_SEQ_003",
+        "description": "The TCP connection teardown sequence (FIN, ACK, FIN, ACK) did not complete normally. The connection may be left half\u00e2\u20ac\u2018open.",
+        "logic": "state_machine",
+        "params": {
+          "states": [
+            "FIN",
+            "ACK",
+            "FIN",
+            "ACK"
+          ],
+          "timeout_ms": 60000
+        },
+        "severity": "INFO",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "TCP_V001",
+        "description": "More than 10 TCP SYN packets per second from a single source. This is a SYN flood attack (Denial of Service).",
+        "logic": "frequency_counter",
+        "params": {
+          "threshold": 10,
+          "window_sec": 1
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "TCP_V002",
+        "description": "A TCP RST (reset) packet was sent, which abruptly terminates the connection. This can be used for reset attacks.",
+        "severity": "CRITICAL",
+        "logic": "field_match",
+        "params": {
+          "field": "is_rst",
+          "expected": true
+        },
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "TCP_V003",
+        "description": "More than 100 SYN packets per second (connection storm). The system may be under heavy load or under attack.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "syn_count",
+          "threshold": 100,
+          "window_sec": 1
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "TCP"
+        ]
+      }
+    ],
+    "UDP": [
+      {
+        "id": "ETH_UDP_SEQ_001",
+        "description": "UDP session correlation is performed using source/destination IP and port. No specific violation; informational.",
+        "logic": "correlation",
+        "params": {
+          "correlation_fields": [
+            "src_ip",
+            "dst_ip",
+            "src_port",
+            "dst_port"
+          ]
+        },
+        "severity": "INFO",
+        "protocols": [
+          "UDP"
+        ]
+      }
+    ],
+    "SOMEIP": [
+      {
+        "id": "ETH_SOMEIP_SEQ_001",
+        "description": "A SOME/IP request or notification was sent before the service was offered (OFFERED). This violates the discovery protocol.",
+        "logic": "state_machine",
+        "params": {
+          "states": [
+            "OFFERED",
+            "REQUEST",
+            "NOTIFICATION"
+          ],
+          "allowed_transitions": [
+            "OFFERED->REQUEST",
+            "OFFERED->NOTIFICATION"
+          ]
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "ETH_SOMEIP_SEQ_002",
+        "description": "A subscription request did not receive an acknowledgment (SUBSCRIBE_ACK) within 1 second. The subscriber may not be registered.",
+        "logic": "request_response",
+        "params": {
+          "request": "SUBSCRIBE",
+          "response": "SUBSCRIBE_ACK",
+          "timeout_ms": 1000
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "ETH_SOMEIP_SEQ_003",
+        "description": "The timing of service offer repetitions (e.g., exponential backoff) does not match the expected pattern. Informational.",
+        "logic": "timing_pattern",
+        "params": {
+          "initial_offers": 3,
+          "delay_pattern": "exponential_backoff"
+        },
+        "severity": "INFO",
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "SOMEIP_V000",
+        "description": "More than 10 SOME/IP\u00e2\u20ac\u2018SD messages per second (flood). This could be a Denial of Service attack on the service discovery.",
+        "logic": "frequency_counter",
+        "params": {
+          "threshold": 10,
+          "window_sec": 1
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "SOMEIP_V001",
+        "description": "A request was sent to a safety\u00e2\u20ac\u2018critical service (0x7777) that is not authorised. This may indicate an attack or misconfiguration.",
+        "logic": "field_match",
+        "params": {
+          "field": "service_id",
+          "expected": "0x7777"
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "SOMEIP_V001_SEQ",
+        "description": "A SOME/IP request was sent to a service that was never offered via SD. The service may be unavailable or the client is misconfigured.",
+        "logic": "sequence_violation",
+        "params": {
+          "expected_before": "SD_OFFER_SERVICE",
+          "actual": "SOMEIP_REQUEST"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "SOMEIP_V002",
+        "description": "An eventgroup subscription transitioned from SUBSCRIBED back to OFFERED without an unsubscribe. This violates the state machine.",
+        "logic": "state_transition",
+        "params": {
+          "invalid_transition": [
+            "SUBSCRIBED",
+            "OFFERED"
+          ],
+          "allowed": [
+            "OFFERED",
+            "SUBSCRIBE"
+          ]
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "SOMEIP_V003",
+        "description": "A SOME/IP response returned with a non\u00e2\u20ac\u2018zero return code (error). The remote service encountered an error.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "return_code",
+          "operator": ">",
+          "threshold": 0
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "SOMEIP_V004",
+        "description": "A SOME/IP response returned with return code 2 (unknown service). The requested service does not exist on the remote ECU.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "return_code",
+          "operator": "==",
+          "threshold": 2
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "SOMEIP_V004_VER",
+        "description": "The SOME/IP protocol version in the message does not match the expected version. Communication may fail.",
+        "severity": "ERROR",
+        "logic": "field_comparison",
+        "params": {
+          "field": "protocol_version",
+          "reference": "expected_protocol_version"
+        },
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "SOMEIP_V005",
+        "description": "A SOME/IP response (msg_type = 0x80) returned with return code 6 (timeout). The remote service did not respond in time.",
+        "severity": "WARNING",
+        "logic": "field_match",
+        "params": {
+          "field": "return_code",
+          "expected": 6,
+          "operator": "==",
+          "condition_field": "msg_type",
+          "condition_value": 128
+        },
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "SOMEIP_V006",
+        "description": "The SOME/IP message type field contains an invalid value (not 0x00,0x01,0x02,0x80,0x81). The message is malformed.",
+        "logic": "enum_validation",
+        "field": "message_type",
+        "valid_values": [
+          "0x00",
+          "0x01",
+          "0x02",
+          "0x80",
+          "0x81"
+        ],
+        "severity": "ERROR",
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "SOMEIP_V007",
+        "description": "A service discovery entry's TTL expired without a new offer. The service is no longer available.",
+        "logic": "timeout",
+        "params": {
+          "ttl_field": "ttl_ms",
+          "last_offer_timestamp": "dynamic",
+          "timeout_ms": 3000
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "SOMEIP"
+        ]
+      },
+      {
+        "id": "SOMEIP_V008",
+        "description": "A SOME/IP message is malformed (return code 0x09). The message structure violates the protocol specification.",
+        "logic": "field_match",
+        "params": {
+          "field": "return_code",
+          "expected": "0x09"
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "SOMEIP"
+        ]
+      }
+    ],
+    "PTP": [
+      {
+        "id": "ETH_PTP_SEQ_001",
+        "description": "A PTP Announce message did not arrive at the expected interval (every 1000 ms \u00c2\u00b130%). The grandmaster may be unstable.",
+        "logic": "cyclic_window",
+        "params": {
+          "message_type": "ANNOUNCE",
+          "expected_interval_ms": 1000,
+          "tolerance_percent": 30
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "ETH_PTP_SEQ_002",
+        "description": "A Sync message was not followed by a Follow_Up message within 5 ms. The two\u00e2\u20ac\u2018step clock is not operating correctly.",
+        "logic": "pair_sequence",
+        "params": {
+          "first": "SYNC",
+          "second": "FOLLOW_UP",
+          "max_delta_ms": 5
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "ETH_PTP_SEQ_003",
+        "description": "A Delay_Req message was not answered by a Delay_Resp within 100 ms. The peer delay measurement failed.",
+        "logic": "request_response",
+        "params": {
+          "request": "DELAY_REQ",
+          "response": "DELAY_RESP",
+          "timeout_ms": 100
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "ETH_PTP_SEQ_004",
+        "description": "The PTP sequence ID for a given message type did not increase as expected (gap > 0). This indicates lost messages.",
+        "logic": "sequence_number",
+        "params": {
+          "field": "sequence_id",
+          "max_gap": 0
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "ETH_PTP_SEQ_005",
+        "description": "The grandmaster priority or clock quality changed unexpectedly. This may cause a re\u00e2\u20ac\u2018election of the grandmaster.",
+        "logic": "state_machine",
+        "params": {
+          "field": "grandmaster_priority",
+          "allowed_changes": [
+            "INITIAL",
+            "ELECTION"
+          ]
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "ETH_PTP_SEQ_006",
+        "description": "The PTP port state made an illegal transition (e.g., from SLAVE to MASTER without going through UNCALIBRATED). This violates the best master clock algorithm.",
+        "logic": "state_machine",
+        "params": {
+          "states": [
+            "INITIALIZING",
+            "LISTENING",
+            "MASTER",
+            "SLAVE",
+            "PASSIVE",
+            "UNCALIBRATED",
+            "PRE_MASTER"
+          ],
+          "allowed_transitions": [
+            "INITIALIZING->LISTENING",
+            "LISTENING->MASTER",
+            "LISTENING->SLAVE",
+            "LISTENING->PASSIVE",
+            "SLAVE->UNCALIBRATED",
+            "UNCALIBRATED->SLAVE",
+            "MASTER->LISTENING",
+            "SLAVE->LISTENING"
+          ]
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "ETH_PTP_SEQ_007",
+        "description": "The path delay measurement sequence (PDELAY_REQ, PDELAY_RESP, PDELAY_RESP_FOLLOW_UP) did not complete within 100 ms.",
+        "logic": "request_response_pair",
+        "params": {
+          "request": "PDELAY_REQ",
+          "response1": "PDELAY_RESP",
+          "response2": "PDELAY_RESP_FOLLOW_UP",
+          "timeout_ms": 100
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "PTP_V001",
+        "description": "The jitter of PTP Sync messages exceeded 500 \u00c2\u00b5s. This may affect time synchronisation accuracy.",
+        "logic": "threshold_comparison",
+        "input": "jitter_us",
+        "operator": ">",
+        "value": 500,
+        "severity": "WARNING",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "PTP_V002",
+        "description": "A Sync message was not followed by a Follow_Up within 5 ms (pair timeout). The two\u00e2\u20ac\u2018step clock is faulty.",
+        "logic": "pair_timeout",
+        "params": {
+          "request": "SYNC",
+          "response": "FOLLOW_UP",
+          "timeout_ms": 5
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "PTP_V003",
+        "description": "No Announce message was received for 3 seconds (timeout). The grandmaster may have disappeared.",
+        "logic": "cyclic_timeout",
+        "params": {
+          "message_type": "ANNOUNCE",
+          "timeout_ms": 3000
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "PTP_V004",
+        "description": "The grandmaster clock identity changed. This indicates a change in the clock master (e.g., due to failure or reconfiguration).",
+        "logic": "field_change",
+        "params": {
+          "field": "grandmaster_id"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "PTP_V005",
+        "description": "A Delay_Req message was not answered by a Delay_Resp within 100 ms. The delay measurement failed.",
+        "logic": "request_response_timeout",
+        "params": {
+          "request": "DELAY_REQ",
+          "response": "DELAY_RESP",
+          "timeout_ms": 100
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "PTP_V006",
+        "description": "A gap larger than 1 in PTP sequence IDs was detected. This indicates lost messages.",
+        "logic": "sequence_gap",
+        "params": {
+          "field": "sequence_id",
+          "max_gap": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "PTP_V007",
+        "description": "The PTP port state transition is not allowed by the best master clock algorithm (BMCA). This may cause clock instability.",
+        "logic": "state_machine_violation",
+        "params": {
+          "field": "port_state",
+          "allowed_transitions": "bmca_rules"
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "PTP"
+        ]
+      },
+      {
+        "id": "PTP_V008",
+        "description": "The Sync message interval deviated from the expected 125 ms by more than 25%. Time synchronisation may be affected.",
+        "logic": "cyclic_violation",
+        "params": {
+          "message_type": "SYNC",
+          "expected_interval_ms": 125,
+          "tolerance_percent": 25
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "PTP"
+        ]
+      }
+    ],
+    "UDS": [
+      {
+        "id": "UDS_SEQ_001",
+        "description": "A security\u00e2\u20ac\u2018critical service (e.g., ReadDataByIdentifier, WriteDataByIdentifier) was requested without prior successful SecurityAccess (0x27). The ECU will reject the request.",
+        "logic": "state_machine",
+        "params": {
+          "required_state": "SECURITY_UNLOCKED",
+          "protected_services": [
+            "0x22",
+            "0x2E",
+            "0x31",
+            "0x34",
+            "0x35",
+            "0x36"
+          ],
+          "unlock_service": "0x27"
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_SEQ_002",
+        "description": "A TesterPresent (0x3E) message was not sent within 5 seconds while in a non\u00e2\u20ac\u2018default session. The ECU may time out and revert to default session.",
+        "logic": "heartbeat",
+        "params": {
+          "service": "0x3E",
+          "max_interval_ms": 5000
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_SEQ_003",
+        "description": "A DiagnosticSessionControl (0x10) request did not receive a positive response (0x50) within 50 ms. The session change may have failed.",
+        "logic": "request_response",
+        "params": {
+          "request": "0x10",
+          "response_positive": "0x50",
+          "timeout_ms": 50
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_SEQ_004",
+        "description": "The SecurityAccess seed\u00e2\u20ac\u2018key sequence (RequestSeed followed by SendKey) did not complete within 5 seconds. This may indicate an attack or a faulty implementation.",
+        "logic": "pair_sequence",
+        "params": {
+          "first": "0x27_odd (request_seed)",
+          "second": "0x27_even (send_key)",
+          "timeout_s": 5
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_SEQ_005",
+        "description": "The memory download/upload sequence (RequestDownload, TransferData, RequestTransferExit) was not followed in the correct order.",
+        "logic": "state_machine",
+        "params": {
+          "states": [
+            "RequestDownload/Upload",
+            "TransferData",
+            "RequestTransferExit"
+          ],
+          "strict_order": true
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V001",
+        "description": "A UDS negative response code (NRC) was received. The meaning is dynamic; see the specific NRC value for details.",
+        "logic": "field_match",
+        "field": "nrc_byte",
+        "value": "dynamic",
+        "severity": "CRITICAL",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V002",
+        "description": "A SecurityAccess (0x27) request did not receive a valid response within 5 seconds. The ECU may have timed out.",
+        "logic": "sequence_timeout",
+        "params": {
+          "start_sid": "0x27",
+          "end_sid": "0x67",
+          "timeout_s": 5.0
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V003",
+        "description": "A UDS response exceeded the allowed P2 or P2* server timing. The ECU is responding too slowly.",
+        "logic": "timing_violation",
+        "params": {
+          "max_p2_ms": 100,
+          "max_p2star_ms": 5000,
+          "request": "any",
+          "response": "any"
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V004",
+        "description": "More than 3 SecurityAccess attempts failed within 10 seconds. This may indicate a brute\u00e2\u20ac\u2018force attack.",
+        "logic": "frequency_counter",
+        "params": {
+          "threshold": 3,
+          "window_sec": 10
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V005",
+        "description": "No TesterPresent (0x3E) message was received for 5 seconds while in a non\u00e2\u20ac\u2018default session. The ECU may revert to default session.",
+        "logic": "timeout",
+        "params": {
+          "service": "0x3E",
+          "timeout_s": 5
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V006",
+        "description": "A subfunction that is invalid for the current session was requested. The ECU will reject the request.",
+        "logic": "field_match",
+        "field": "subfunction",
+        "value": "dynamic",
+        "severity": "WARNING",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V007",
+        "description": "The suppress positive response bit (bit 7 of subfunction) was used on a service that does not allow it (e.g., 0x10, 0x11, 0x3E, 0x28).",
+        "logic": "bit_check",
+        "params": {
+          "field": "subfunction",
+          "bit": 7,
+          "allowed_services": [
+            "0x10",
+            "0x11",
+            "0x3E",
+            "0x28"
+          ]
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V008",
+        "description": "A ReadDataByIdentifier (0x22) request asked for a Data Identifier (DID) that is not supported or outside the allowed range.",
+        "logic": "range_validation",
+        "params": {
+          "service": "0x22",
+          "did_ranges": "known_did_list"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V009",
+        "description": "The block sequence counter in a TransferData (0x36) request did not increase monotonically (gap > 0). This indicates a lost or reordered block.",
+        "logic": "counter_sequence",
+        "params": {
+          "service": "0x36",
+          "field": "block_sequence_counter",
+          "max_gap": 0
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V010",
+        "description": "An ECU reset (0x11) was requested while the session was still default (0x01). This is unusual but not strictly a violation.",
+        "logic": "field_match",
+        "params": {
+          "field": "service",
+          "expected": "0x11",
+          "condition_field": "session",
+          "condition_value": "0x01"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V011",
+        "description": "More than 5 SecurityAccess (0x27) requests per second (brute force). This is a strong indicator of an attack.",
+        "logic": "frequency_counter",
+        "params": {
+          "threshold": 5,
+          "window_sec": 1,
+          "input": "sid",
+          "trigger": 39
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V012",
+        "description": "A SecurityAccess (0x27) request was sent while the session is Programming (0x02), which is not allowed without authorisation.",
+        "logic": "field_match",
+        "params": {
+          "field": "service",
+          "expected": "0x27",
+          "condition_field": "session",
+          "condition_value": "0x02"
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V013",
+        "description": "NRC 0x24: Request Sequence Error \u00e2\u20ac\u201c The sequence of requests is incorrect (e.g., missing a prerequisite service).",
+        "severity": "WARNING",
+        "logic": "field_match",
+        "params": {
+          "field": "nrc",
+          "expected": "0x24"
+        },
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V014",
+        "description": "NRC 0x22: Conditions Not Correct \u00e2\u20ac\u201c The request cannot be executed because the ECU is in the wrong state (e.g., ignition off).",
+        "severity": "INFO",
+        "logic": "field_match",
+        "params": {
+          "field": "nrc",
+          "expected": "0x22"
+        },
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_V015",
+        "description": "NRC 0x33: Security Access Denied \u00e2\u20ac\u201c The request requires a higher security level than currently unlocked.",
+        "severity": "WARNING",
+        "logic": "field_match",
+        "params": {
+          "field": "nrc",
+          "expected": "0x33"
+        },
+        "protocols": [
+          "UDS"
+        ]
+      },
+      {
+        "id": "UDS_SESS_001",
+        "description": "Tracking Diagnostic Session state transitions (Service 0x10).",
+        "logic": "uds_session_tracking",
+        "severity": "INFO",
+        "protocols": ["UDS"]
+      },
+      {
+        "id": "UDS_SESS_SEC_01",
+        "description": "Critical security violation: WriteDataByIdentifier (0x2E) attempted while the ECU is in DEFAULT session. This operation must only be performed after a transition to EXTENDED or PROGRAMMING mode.",
+        "logic": "uds_auth_validation",
+        "params": {
+          "target_sid": "0x2E",
+          "required_session": "EXTENDED"
+        },
+        "severity": "CRITICAL",
+        "root_cause": "Diagnostic security policy violation: unauthorized write access.",
+        "protocols": ["UDS"]
+      },
+      {
+        "id": "UDS_SESS_SEC_02",
+        "description": "RoutineControl (0x31) request detected in DEFAULT session. Functional routines (e.g. flashing, hardware triggering) are prohibited in this state.",
+        "logic": "uds_auth_validation",
+        "params": {
+          "target_sid": "0x31",
+          "required_session": "EXTENDED"
+        },
+        "severity": "ERROR",
+        "protocols": ["UDS"]
+      }
+    ],
+    "ISO_TP": [
+      {
+        "id": "TP_SEQ_001",
+        "description": "The ISO\u00e2\u20ac\u2018TP multi\u00e2\u20ac\u2018frame sequence (FF, FC, CF) did not follow the required state machine. The message may be incomplete.",
+        "logic": "state_machine",
+        "params": {
+          "states": [
+            "SF",
+            "FF",
+            "FC",
+            "CF"
+          ],
+          "allowed_transitions": [
+            "SF->END",
+            "FF->FC",
+            "FC->CF",
+            "CF->CF",
+            "CF->END"
+          ]
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "ISO_TP"
+        ]
+      },
+      {
+        "id": "TP_SEQ_002",
+        "description": "The consecutive frame sequence number did not increase by 1 (mod 16). This indicates a lost or reordered frame.",
+        "logic": "sequence_number",
+        "params": {
+          "field": "cf_index",
+          "max_gap": 1,
+          "wrap_limit": 16
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "ISO_TP"
+        ]
+      },
+      {
+        "id": "TP_SEQ_003",
+        "description": "A First Frame (FF) was not followed by a Flow Control (FC) frame within 100 ms. The receiver did not respond.",
+        "logic": "pair_sequence",
+        "params": {
+          "first": "FF",
+          "second": "FC",
+          "timeout_ms": 100
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "ISO_TP"
+        ]
+      },
+      {
+        "id": "TP_V001",
+        "description": "A Flow Control (FC) frame was expected but not received within 100 ms. The multi\u00e2\u20ac\u2018frame transmission stalled.",
+        "logic": "timeout",
+        "params": {
+          "expected_frame": "FlowControl",
+          "timeout_ms": 100
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "ISO_TP"
+        ]
+      },
+      {
+        "id": "TP_V002",
+        "description": "The time between consecutive frames (STmin) was shorter than requested by the receiver. This violates flow control.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "cf_interval_ms",
+          "operator": "<",
+          "value": "requested_stmin_ms"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ISO_TP"
+        ]
+      },
+      {
+        "id": "TP_V003",
+        "description": "A consecutive frame (CF) is missing (gap > 2 in expected sequence). The transmission is incomplete.",
+        "logic": "sequence_violation",
+        "params": {
+          "expected_sequence": "CF[1..n]",
+          "missing_threshold": 2
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "ISO_TP"
+        ]
+      },
+      {
+        "id": "TP_V004",
+        "description": "The Flow Control WAIT state was entered more than 3 times in a row. The receiver is not ready to receive data.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "fc_wait_count",
+          "threshold": 3
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "ISO_TP"
+        ]
+      },
+      {
+        "id": "TP_V005",
+        "description": "An invalid Protocol Control Information (PCI) type (not SF, FF, CF, FC) was received. The frame is malformed.",
+        "logic": "enum_validation",
+        "field": "pci_type",
+        "valid_values": [
+          "SF",
+          "FF",
+          "CF",
+          "FC"
+        ],
+        "severity": "ERROR",
+        "protocols": [
+          "ISO_TP"
+        ]
+      },
+      {
+        "id": "TP_V006",
+        "description": "The consecutive frame sequence number rolled over unexpectedly (wrapped at 15 without expecting it). This may be a configuration error.",
+        "logic": "sequence_validation",
+        "params": {
+          "sn_field": "cf_sequence",
+          "max_value": 15,
+          "wrap_expected": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ISO_TP"
+        ]
+      }
+    ],
+    "ISAKMP": [
+      {
+        "id": "IKE_V001",
+        "description": "An IKE initiator sent the same INIT request more than 5 times without a response. This may be a DoS attack or a dead peer.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "init_retries",
+          "threshold": 5
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "ISAKMP",
+          "IPSEC"
+        ]
+      },
+      {
+        "id": "IKE_V002",
+        "description": "The IKE_AUTH exchange did not complete within 2 seconds. The peer may be unresponsive or the network is congested.",
+        "logic": "timeout",
+        "params": {
+          "request": "IKE_AUTH",
+          "timeout_ms": 2000
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "ISAKMP",
+          "IPSEC"
+        ]
+      },
+      {
+        "id": "IKE_V003",
+        "description": "An IKE payload type is invalid (not one of: SA, KE, NONCE, ID, CERT, AUTH, NOTIFY, etc.). The message is malformed.",
+        "logic": "enum_validation",
+        "params": {
+          "field": "payload_type",
+          "valid_values": [
+            "SA",
+            "KE",
+            "NONCE",
+            "ID",
+            "CERT",
+            "AUTH",
+            "NOTIFY",
+            "DELETE",
+            "VENDOR",
+            "TS",
+            "SK",
+            "CP",
+            "EAP",
+            "ROUTING"
+          ]
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "ISAKMP",
+          "IPSEC"
+        ]
+      },
+      {
+        "id": "ISAKMP_SEQ_001",
+        "description": "The IKE Phase 1 exchange (IKE_SA_INIT followed by IKE_AUTH) did not complete within 30 seconds. The SA could not be established.",
+        "logic": "state_machine",
+        "params": {
+          "exchanges": [
+            "IKE_SA_INIT",
+            "IKE_AUTH"
+          ],
+          "timeout_s": 30
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "ISAKMP",
+          "IPSEC"
+        ]
+      },
+      {
+        "id": "ISAKMP_SEQ_002",
+        "description": "A CREATE_CHILD_SA request did not receive a response within 30 seconds. The child SA could not be established.",
+        "logic": "request_response",
+        "params": {
+          "request": "CREATE_CHILD_SA",
+          "response": "CREATE_CHILD_SA_RESP",
+          "timeout_s": 30
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "ISAKMP",
+          "IPSEC"
+        ]
+      }
+    ],
+    "CAN_FD": [
+      {
+        "id": "CANFD_V001",
+        "description": "The BRS (Bit Rate Switch) flag is inconsistent with the data phase. For CAN FD, BRS must be 1 when the data phase uses a higher bit rate.",
+        "logic": "field_validation",
+        "field": "brs",
+        "expected": "consistent_with_data_phase",
+        "severity": "ERROR",
+        "protocols": [
+          "CAN_FD"
+        ]
+      },
+      {
+        "id": "CANFD_V002",
+        "description": "The ESI (Error State Indicator) flag is active (1), meaning the transmitting node is in error\u00e2\u20ac\u2018passive state. This indicates communication problems.",
+        "logic": "field_match",
+        "field": "esi",
+        "value": 1,
+        "severity": "WARNING",
+        "protocols": [
+          "CAN_FD"
+        ]
+      },
+      {
+        "id": "CANFD_V003",
+        "description": "The DLC (Data Length Code) for a CAN FD frame is invalid. Only specific values are allowed (0-8, 12, 16, 20, 24, 32, 48, 64).",
+        "logic": "range_check",
+        "field": "dlc",
+        "valid_values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          16,
+          20,
+          24,
+          32,
+          48,
+          64
+        ],
+        "severity": "ERROR",
+        "protocols": [
+          "CAN_FD"
+        ]
+      },
+      {
+        "id": "CANFD_V004",
+        "description": "The data phase bit rate deviates from the configured bit rate by more than 5%. This may cause bus errors.",
+        "logic": "timing_validation",
+        "params": {
+          "expected_bitrate": "data_bitrate_config",
+          "tolerance_percent": 5
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "CAN_FD"
+        ]
+      }
+    ],
+    "FLEXRAY": [
+      {
+        "id": "FR_V001",
+        "description": "The FlexRay cycle counter difference between consecutive frames is larger than 2. This indicates lost cycles or synchronisation loss.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "cycle_diff",
+          "operator": ">",
+          "value": 2
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "FLEXRAY"
+        ]
+      },
+      {
+        "id": "FR_V002",
+        "description": "The timing of a FlexRay slot exceeded the allowed jitter of 50 \u00c2\u00b5s. This may be due to clock drift or a faulty node.",
+        "logic": "timing_jitter",
+        "params": {
+          "slot_id": "dynamic",
+          "max_jitter_us": 50
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "FLEXRAY"
+        ]
+      },
+      {
+        "id": "FR_V003",
+        "description": "A required sync frame was missing for 5 consecutive cycles (25 ms). The cluster may lose synchronisation.",
+        "logic": "timeout",
+        "params": {
+          "frame_id": "sync_frame_id",
+          "timeout_cycles": 5,
+          "timeout_ms": 25
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "FLEXRAY"
+        ]
+      },
+      {
+        "id": "FR_V004",
+        "description": "The FlexRay header CRC is invalid. The header may be corrupted.",
+        "logic": "crc_validation",
+        "field": "header_crc",
+        "severity": "ERROR",
+        "protocols": [
+          "FLEXRAY"
+        ]
+      },
+      {
+        "id": "FR_V005",
+        "description": "The FlexRay frame CRC is invalid. The payload may be corrupted.",
+        "logic": "crc_validation",
+        "field": "frame_crc",
+        "severity": "ERROR",
+        "protocols": [
+          "FLEXRAY"
+        ]
+      },
+      {
+        "id": "FR_V006",
+        "description": "A startup frame is missing during network initialisation. The cluster may fail to start.",
+        "logic": "sequence_validation",
+        "params": {
+          "required_frame": "startup",
+          "phase": "network_startup"
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "FLEXRAY"
+        ]
+      },
+      {
+        "id": "FR_V007",
+        "description": "The clock drift (offset) exceeded 100 \u00c2\u00b5s. Nodes may lose synchronisation.",
+        "logic": "threshold_comparison",
+        "params": {
+          "metric": "clock_offset_us",
+          "operator": ">",
+          "value": 100
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "FLEXRAY"
+        ]
+      },
+      {
+        "id": "FR_V008",
+        "description": "The number of dynamic slots used exceeds the configured maximum. This may cause collisions or lost frames.",
+        "logic": "slot_count_validation",
+        "params": {
+          "max_dynamic_slots": "configuration_dependent"
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "FLEXRAY"
+        ]
+      }
+    ],
+    "DOIP": [
+      {
+        "id": "DOIP_V001",
+        "description": "A UDS diagnostic message was sent over DoIP without a prior successful routing activation. The ECU will ignore it.",
+        "logic": "sequence_violation",
+        "params": {
+          "expected_before": "routing_activated",
+          "actual": "UDS_request"
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "DOIP"
+        ]
+      },
+      {
+        "id": "DOIP_V002",
+        "description": "More than 10 vehicle identification requests per second (flood). This may be a DoS attack.",
+        "logic": "frequency_counter",
+        "params": {
+          "threshold": 10,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP"
+        ]
+      },
+      {
+        "id": "DOIP_V003",
+        "description": "The reserved header byte in the DoIP message is non\u00e2\u20ac\u2018zero, which violates the protocol specification.",
+        "logic": "field_match",
+        "params": {
+          "field": "reserved_violation",
+          "expected": true
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "DOIP"
+        ]
+      },
+      {
+        "id": "DOIP_V003_LEN",
+        "description": "The payload length declared in the DoIP header does not match the actual payload length. The message is malformed.",
+        "severity": "WARNING",
+        "logic": "field_mismatch",
+        "params": {
+          "field": "payload_len",
+          "reference": "header_payload_len"
+        },
+        "protocols": [
+          "DOIP"
+        ]
+      },
+      {
+        "id": "DOIP_V004",
+        "description": "The DoIP protocol version is not 0x02. Communication may fail.",
+        "logic": "field_match",
+        "field": "protocol_version",
+        "expected": "0x02",
+        "negate": true,
+        "severity": "ERROR",
+        "protocols": [
+          "DOIP"
+        ]
+      },
+      {
+        "id": "DOIP_V005",
+        "description": "An alive check request did not receive a response within 500 ms. The remote DoIP entity may be unresponsive.",
+        "logic": "timeout",
+        "params": {
+          "request": "alive_check_request",
+          "response": "alive_check_response",
+          "timeout_ms": 500
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP"
+        ]
+      },
+      {
+        "id": "DOIP_V006",
+        "description": "A routing activation request was denied (response code not 0x10 or 0x11). The tester may not be authorised.",
+        "logic": "field_match",
+        "params": {
+          "field": "response_code",
+          "expected": "0x10",
+          "negate": true,
+          "condition_field": "doip_payload_type",
+          "condition_value": 6
+        },
+        "protocols": [
+          "DOIP"
+        ],
+        "severity": "ERROR"
+      },
+      {
+        "id": "DOIP_V007",
+        "description": "A diagnostic message was negatively acknowledged (NACK) by the DoIP entity (payload type 0x8003).",
+        "logic": "payload_type_match",
+        "params": {
+          "payload_type": "0x8003"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP"
+        ]
+      },
+      {
+        "id": "DOIP_V008",
+        "description": "The DoIP header declares a payload length that is invalid (NACK code 0x04). This is a protocol violation.",
+        "logic": "field_match",
+        "params": {
+          "field": "nack_code",
+          "expected": "0x04"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP"
+        ]
+      }
+    ],
+    "SECOC": [
+      {
+        "id": "SECOC_V001",
+        "description": "A SecOC\u00e2\u20ac\u2018protected PDU is missing the Message Authentication Code (MAC). Authentication is impossible; the message must be rejected.",
+        "logic": "field_missing",
+        "field": "mac",
+        "_require_context": "_is_secoc_pdu",
+        "severity": "CRITICAL",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "SECOC_V002",
+        "description": "The SecOC freshness value is outside the expected window (out of sync). This may indicate a replay attack or a desynchronised counter.",
+        "logic": "threshold_comparison",
+        "params": {
+          "expected_range": "known_freshness_window",
+          "operator": "out_of_range"
+        },
+        "_require_context": "_is_secoc_pdu",
+        "severity": "CRITICAL",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "SECOC_V003",
+        "description": "The same MAC and freshness value combination was seen again within 1 second (replay attack).",
+        "logic": "pattern_match",
+        "params": {
+          "duplicate_mac_fv": true,
+          "window_ms": 1000
+        },
+        "_require_context": "_is_secoc_pdu",
+        "severity": "CRITICAL",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "SECOC_V004",
+        "description": "MAC authentication failed (CMAC\u00e2\u20ac\u2018AES\u00e2\u20ac\u2018128). The message may have been tampered with or the key is incorrect.",
+        "logic": "mac_verification",
+        "params": {
+          "algorithm": "CMAC-AES-128"
+        },
+        "_require_context": "_is_secoc_pdu",
+        "severity": "CRITICAL",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "SECOC_V005",
+        "description": "The SecOC freshness value is very close to its maximum (0xFFFFFFF0). The counter will soon roll over, which may cause a loss of synchronisation.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "freshness_value",
+          "operator": ">",
+          "value": "0xFFFFFFF0"
+        },
+        "_require_context": "_is_secoc_pdu",
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "SECOC_V006",
+        "description": "The length of the MAC (e.g., 4, 8, 16 bytes) does not match the expected length from the configuration. This breaks authentication.",
+        "logic": "length_validation",
+        "params": {
+          "field": "mac",
+          "expected_length_bits": "config_dependent"
+        },
+        "_require_context": "_is_secoc_pdu",
+        "severity": "ERROR",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      }
+    ],
+    "MACSEC": [
+      {
+        "id": "MACSEC_V001",
+        "description": "The MACsec Integrity Check Value (ICV) is invalid. The frame may have been tampered with or corrupted.",
+        "logic": "icv_check",
+        "severity": "CRITICAL",
+        "protocols": [
+          "MACSEC"
+        ]
+      },
+      {
+        "id": "MACSEC_V002",
+        "description": "A MACsec Packet Number (PN) was seen again (replay). This is a replay attack.",
+        "logic": "replay_detection",
+        "params": {
+          "pn_window": 64
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "MACSEC"
+        ]
+      },
+      {
+        "id": "MACSEC_V003",
+        "description": "The MACsec Packet Number is close to exhaustion ( > 4,026,531,840). The secure channel will soon need rekeying.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "packet_number",
+          "operator": ">",
+          "value": 4026531840
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "MACSEC"
+        ]
+      },
+      {
+        "id": "MACSEC_V004",
+        "description": "The Secure Channel Identifier (SCI) does not match the expected value. The frame may be from an unauthorised source.",
+        "logic": "field_validation",
+        "params": {
+          "field": "sci",
+          "expected": "config_value"
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "MACSEC"
+        ]
+      },
+      {
+        "id": "MACSEC_V005",
+        "description": "The cipher suite used is not supported (only GCM\u00e2\u20ac\u2018AES\u00e2\u20ac\u2018128 and GCM\u00e2\u20ac\u2018AES\u00e2\u20ac\u2018256 are allowed).",
+        "logic": "enum_validation",
+        "params": {
+          "field": "cipher_suite",
+          "supported": [
+            "GCM-AES-128",
+            "GCM-AES-256"
+          ]
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "MACSEC"
+        ]
+      }
+    ],
+    "IPSEC": [
+      {
+        "id": "IPSEC_V001",
+        "description": "The ESP sequence number is out of the expected window (desynchronised). This may indicate packet loss or a replay attack.",
+        "logic": "sequence_validation",
+        "params": {
+          "protocol": "ESP",
+          "field": "sequence_number",
+          "window_size": 64
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "IPSEC"
+        ]
+      },
+      {
+        "id": "IPSEC_V002",
+        "description": "The IKE_SA_INIT exchange did not complete within 30 seconds. The SA negotiation failed.",
+        "logic": "timeout",
+        "params": {
+          "phase": "IKE_SA_INIT",
+          "timeout_s": 30
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "IPSEC"
+        ]
+      },
+      {
+        "id": "IPSEC_V003",
+        "description": "The HMAC authentication failed (e.g., HMAC\u00e2\u20ac\u2018SHA256). The message may have been tampered with.",
+        "logic": "hmac_validation",
+        "params": {
+          "algorithm": "HMAC-SHA256"
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "IPSEC"
+        ]
+      },
+      {
+        "id": "IPSEC_V004",
+        "description": "Decryption of the IPsec payload failed (e.g., AES\u00e2\u20ac\u2018GCM). The message may be corrupted or the key is incorrect.",
+        "logic": "decryption_validation",
+        "params": {
+          "algorithm": "AES-GCM"
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "IPSEC"
+        ]
+      }
+    ],
+    "TLS": [
+      {
+        "id": "TLS_V001",
+        "description": "A fatal TLS alert was received. The TLS handshake failed or the connection was terminated due to an error.",
+        "logic": "alert_detection",
+        "params": {
+          "alert_level": "fatal"
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "TLS"
+        ]
+      },
+      {
+        "id": "TLS_V002",
+        "description": "A weak cipher suite (e.g., RSA, DES, 3DES, RC4) was negotiated. This is insecure and should not be used.",
+        "logic": "enum_validation",
+        "params": {
+          "field": "cipher_suite",
+          "weak_ciphers": [
+            "TLS_RSA_*",
+            "DES",
+            "3DES",
+            "RC4"
+          ]
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TLS"
+        ]
+      },
+      {
+        "id": "TLS_V003",
+        "description": "The server certificate failed validation (expired, untrusted, or invalid chain). The connection is not trustworthy.",
+        "logic": "cert_validation",
+        "params": {
+          "check_expiry": true,
+          "check_chain": true,
+          "check_revocation": false
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "TLS"
+        ]
+      },
+      {
+        "id": "TLS_V004",
+        "description": "The TLS version negotiated is below the required minimum (TLS 1.2). This is a security downgrade.",
+        "logic": "version_check",
+        "params": {
+          "min_version": "TLS 1.2"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TLS"
+        ]
+      }
+    ],
+    "TSN": [
+      {
+        "id": "TSN_V001",
+        "description": "A scheduled traffic frame was sent outside its assigned gate control window (802.1Qbv). This violates time\u00e2\u20ac\u2018sensitive networking rules.",
+        "logic": "timing_validation",
+        "params": {
+          "protocol": "802.1Qbv",
+          "check_gate_state": true
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "TSN"
+        ]
+      },
+      {
+        "id": "TSN_V002",
+        "description": "A frame preemption error occurred (802.1Qbu). A preemptable frame was not properly fragmented or reassembled.",
+        "logic": "preemption_validation",
+        "params": {
+          "protocol": "802.1Qbu"
+        },
+        "severity": "ERROR",
+        "protocols": [
+          "TSN"
+        ]
+      },
+      {
+        "id": "TSN_V003",
+        "description": "A stream reservation (802.1Qat) failed. The requested bandwidth or latency could not be guaranteed.",
+        "logic": "srp_validation",
+        "params": {
+          "protocol": "802.1Qat"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TSN"
+        ]
+      }
+    ],
+    "ICMP": [
+      {
+        "id": "ICMP_V001",
+        "description": "More than 100 ICMP Echo requests per second (flood). This is a classic ping flood (Denial of Service).",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "icmp_echo_count",
+          "icmp_type": 8,
+          "threshold": 100,
+          "window_sec": 1
+        },
+        "severity": "CRITICAL",
+        "protocols": [
+          "ICMP"
+        ]
+      },
+      {
+        "id": "ICMP_V002",
+        "description": "More than 10 ICMP Destination Unreachable messages in 5 seconds. This may indicate network problems or a scanning attack.",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "icmp_unreachable_count",
+          "icmp_type": 3,
+          "threshold": 10,
+          "window_sec": 5
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ICMP"
+        ]
+      },
+      {
+        "id": "ICMP_V003",
+        "description": "An ICMP packet exceeds the maximum allowed size (65535 bytes). This can crash vulnerable systems (Ping of Death).",
+        "logic": "size_validation",
+        "params": {
+          "max_size": 65535
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ICMP"
+        ]
+      }
+    ],
+    "IP": [
+      {
+        "id": "IP_V001",
+        "description": "An IP packet arrived with Time\u00e2\u20ac\u2018To\u00e2\u20ac\u2018Live (TTL) equal to 0. The packet was dropped before reaching its destination.",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "ttl",
+          "operator": "==",
+          "value": 0
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "IP"
+        ]
+      },
+      {
+        "id": "IP_V002",
+        "description": "The Don't Fragment (DF) bit is set but the packet size exceeds the path MTU, so it cannot be forwarded.",
+        "logic": "pattern_match",
+        "params": {
+          "field": "flags_df",
+          "expected": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "IP"
+        ]
+      },
+      {
+        "id": "IP_V003",
+        "description": "The IP header checksum is invalid. The IP header is corrupted, likely due to transmission errors or tampering.",
+        "logic": "checksum_validation",
+        "params": {},
+        "severity": "ERROR",
+        "protocols": [
+          "IP"
+        ]
+      }
+    ]
+  },
+  "port_mappings": {
+    "13400": "DoIP",
+    "30490": "SOME/IP",
+    "30501": "SOME/IP",
+    "3490": "DLT",
+    "10001": "XCP",
+    "10002": "FlexRay",
+    "10003": "LIN",
+    "53": "DNS",
+    "80": "HTTP",
+    "443": "HTTPS",
+    "22": "SSH",
+    "123": "NTP"
+  },
+  "asil_mapping": {
+    "_note": "All keys normalised to UPPERCASE to match rule_id prefix extraction",
+    "UDS": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "DOIP": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "SOMEIP": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "CAN": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "SECOC": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "PTP": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "TLS": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "IPSEC": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "MACSEC": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "ARP": {
+      "CRITICAL": "ASIL-B",
+      "ERROR": "ASIL-A",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "ICMP": {
+      "CRITICAL": "ASIL-A",
+      "ERROR": "QM",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "TCP": {
+      "CRITICAL": "ASIL-A",
+      "ERROR": "QM",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "UDP": {
+      "CRITICAL": "ASIL-A",
+      "ERROR": "QM",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "ETH": {
+      "CRITICAL": "ASIL-B",
+      "ERROR": "ASIL-A",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "FLEXRAY": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "FR": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "LIN": {
+      "CRITICAL": "ASIL-B",
+      "ERROR": "ASIL-A",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "CANFD": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "ISO_TP": {
+      "CRITICAL": "ASIL-B",
+      "ERROR": "ASIL-A",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "TP": {
+      "CRITICAL": "ASIL-B",
+      "ERROR": "ASIL-A",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "IKE": {
+      "CRITICAL": "ASIL-A",
+      "ERROR": "QM",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "ISAKMP": {
+      "CRITICAL": "ASIL-A",
+      "ERROR": "QM",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "GLOBAL": {
+      "CRITICAL": "ASIL-B",
+      "ERROR": "ASIL-A",
+      "WARNING": "QM",
+      "INFO": "QM"
+    }
+  },
+  "thresholds": {
+    "arp_gratuitous_per_sec": 10,
+    "icmp_per_sec": 100,
+    "icmp_echo_per_sec": 50,
+    "syn_per_sec": 50,
+    "rst_per_sec": 20,
+    "time_wait_max": 100,
+    "udp_per_sec": 200,
+    "udp_pkts_per_sec": 20,
+    "broadcast_frames_per_sec": 100,
+    "unique_dst_ports": 10,
+    "macsec_pn_rollover": 4026531840
+  },
+  "attack_patterns": {
+    "description": "Common automotive network attack signatures",
+    "patterns": {
+      "fuzzing_attack": {
+        "indicators": [
+          "Rapid DLC changes on same CAN ID",
+          "Random payload patterns",
+          "High variance in message content"
+        ],
+        "severity": "HIGH"
+      },
+      "replay_attack": {
+        "indicators": [
+          "Identical message content repeated",
+          "SecOC freshness value reuse",
+          "Timestamp inconsistencies"
+        ],
+        "severity": "CRITICAL"
+      },
+      "dos_attack": {
+        "indicators": [
+          "Bus load > 90%",
+          "Message flood from single source",
+          "Error frame storm"
+        ],
+        "severity": "CRITICAL"
+      },
+      "masquerade_attack": {
+        "indicators": [
+          "Same CAN ID from multiple sources",
+          "MAC address spoofing",
+          "UDS diagnostic requests from unauthorized tester"
+        ],
+        "severity": "CRITICAL"
+      },
+      "mitm_attack": {
+        "indicators": [
+          "Gateway message modification",
+          "Unexpected routing changes",
+          "ARP spoofing patterns"
+        ],
+        "severity": "CRITICAL"
+      },
+      "diagnostic_exploit": {
+        "indicators": [
+          "Rapid security access attempts",
+          "Programming session activation in driving condition",
+          "Memory dump requests"
+        ],
+        "severity": "HIGH"
+      }
+    }
+  },
+  "compliance_standards": {
+    "description": "Automotive cybersecurity and functional safety standards",
+    "standards": {
+      "ISO_21434": {
+        "title": "Road vehicles - Cybersecurity engineering",
+        "scope": "Cybersecurity risk management for automotive systems"
+      },
+      "SAE_J3061": {
+        "title": "Cybersecurity Guidebook for Cyber-Physical Vehicle Systems",
+        "scope": "Cybersecurity best practices"
+      },
+      "ISO_26262": {
+        "title": "Road vehicles - Functional safety",
+        "scope": "Safety lifecycle for automotive E/E systems"
+      },
+      "UNECE_WP29_R155": {
+        "title": "Uniform provisions concerning cybersecurity and software update management",
+        "scope": "Regulatory cybersecurity requirements"
+      },
+      "AUTOSAR_SecOC": {
+        "title": "Secure Onboard Communication",
+        "scope": "Message authentication framework"
+      },
+      "ISO_14229": {
+        "title": "Unified Diagnostic Services (UDS)",
+        "scope": "Diagnostic protocol standard"
+      },
+      "ISO_13400": {
+        "title": "Diagnostics over IP (DoIP)",
+        "scope": "IP-based diagnostic communication"
+      },
+      "IEEE_802_1AE": {
+        "title": "MAC Security (MACsec)",
+        "scope": "Ethernet layer 2 security"
+      }
+    }
+  },
+  "iso_specs": {
+    "L2": {
+      "can": {
+        "description": "ISO 11898 CAN baseline configurations",
+        "default_cycle_times": {
+          "0x123": {
+            "cycle_ms": 10,
+            "dlc": 8,
+            "name": "EngineData"
+          },
+          "0x456": {
+            "cycle_ms": 20,
+            "dlc": 8,
+            "name": "Transmission"
+          },
+          "0x789": {
+            "cycle_ms": 100,
+            "dlc": 6,
+            "name": "ChassisCtrl"
+          }
+        }
+      }
+    },
+    "L4": {
+      "doip": {
+        "nrc_codes": {
+          "0x10": {
+            "meaning": "General Reject"
+          },
+          "0x22": {
+            "meaning": "Conditions Not Correct"
+          },
+          "0x31": {
+            "meaning": "Request Out of Range"
+          },
+          "0x33": {
+            "meaning": "Security Access Denied"
+          },
+          "0x7F": {
+            "meaning": "Service Not Supported"
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "asil_mapping": {
+      "UDS": {
+        "CRITICAL": "ASIL-D",
+        "ERROR": "ASIL-B",
+        "WARNING": "ASIL-A",
+        "INFO": "QM"
+      },
+      "DOIP": {
+        "CRITICAL": "ASIL-D",
+        "ERROR": "ASIL-B",
+        "WARNING": "ASIL-A",
+        "INFO": "QM"
+      },
+      "SOMEIP": {
+        "CRITICAL": "ASIL-D",
+        "ERROR": "ASIL-B",
+        "WARNING": "ASIL-A",
+        "INFO": "QM"
+      },
+      "CAN": {
+        "CRITICAL": "ASIL-D",
+        "ERROR": "ASIL-B",
+        "WARNING": "ASIL-A",
+        "INFO": "QM"
+      }
+    },
+    "tls_version_rank": {
+      "SSL 2.0": 0,
+      "SSL 3.0": 1,
+      "TLS 1.0": 2,
+      "TLS 1.1": 3,
+      "TLS 1.2": 4,
+      "TLS 1.3": 5
+    },
+    "timing_defaults": {
+      "global_timeout_ms": 50,
+      "default_timeout_s": 1.0
+    },
+    "stack_configs": {
+      "iso_15765_s3_timeout_s": 5.0,
+      "iso_15765_buffer_timeout_s": 1.0,
+      "can_fd_max_size_bytes": 1500
+    }
+  }
+}

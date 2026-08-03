@@ -1,0 +1,124 @@
+=== ETH_V001 ===
+{
+  "protocol": "GLOBAL",
+  "description": "MACsec SecTAG Missing on Secure VLAN",
+  "scenarios": [
+    {
+      "type": "PASS",
+      "description": "Field macsec_sectag is present",
+      "macsec_sectag": "some_value"
+    },
+    {
+      "type": "FAIL",
+      "description": "Field macsec_sectag is missing",
+      "has_mac": true
+    }
+  ]
+}
+=== DOIP_SEQ_001 ===
+{
+  "protocol": "GLOBAL",
+  "description": "Routing activation request must precede diagnostic messages",
+  "scenarios": [
+    {
+      "type": "PASS",
+      "description": "Valid state sequence",
+      "sequence": [
+        "STATE_A",
+        "STATE_B"
+      ]
+    },
+    {
+      "type": "FAIL",
+      "description": "Invalid state sequence",
+      "sequence": [
+        "STATE_B"
+      ]
+    }
+  ]
+}
+=== CAN_V002 ===
+{
+  "protocol": "CAN",
+  "description": "Bus Off Detection",
+  "scenarios": [
+    {
+      "type": "PASS",
+      "description": "Generic pass",
+      "status": 0
+    },
+    {
+      "type": "FAIL",
+      "description": "Generic fail",
+      "status": 1
+    }
+  ]
+}
+=== CAN_V003 ===
+{
+  "protocol": "CAN",
+  "description": "Error Active to Passive Transition",
+  "scenarios": [
+    {
+      "type": "PASS",
+      "description": "Generic pass",
+      "status": 0
+    },
+    {
+      "type": "FAIL",
+      "description": "Generic fail",
+      "status": 1
+    }
+  ]
+}
+=== ARP_V001 ===
+{
+  "protocol": "ARP",
+  "description": "ARP Request Timeout",
+  "scenarios": [
+    {
+      "type": "PASS",
+      "description": "Generic pass",
+      "status": 0
+    },
+    {
+      "type": "FAIL",
+      "description": "Generic fail",
+      "status": 1
+    }
+  ]
+}
+=== ARP_V002 ===
+{
+  "protocol": "ARP",
+  "description": "Gratuitous ARP Flood",
+  "scenarios": [
+    {
+      "type": "PASS",
+      "description": "Generic pass",
+      "status": 0
+    },
+    {
+      "type": "FAIL",
+      "description": "Generic fail",
+      "status": 1
+    }
+  ]
+}
+=== ETH_V011 ===
+{
+  "protocol": "ARP",
+  "description": "ARP Spoofing (Cache Poisoning)",
+  "scenarios": [
+    {
+      "type": "PASS",
+      "description": "Generic pass",
+      "ip_address": 0
+    },
+    {
+      "type": "FAIL",
+      "description": "Generic fail",
+      "ip_address": 1
+    }
+  ]
+}

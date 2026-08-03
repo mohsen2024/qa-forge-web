@@ -1,0 +1,45 @@
+import os
+import time
+from fastapi import APIRouter, UploadFile, File
+from backend.tools.arxml_fibex.signal_decoder import ArxmlAnalyzer
+from backend.core.session_manager import SessionManager
+
+router = APIRouter(prefix="/arxml", tags=["ARXML/FIBEX Analyzer"])
+
+@router.get("/status")
+async def status():
+    return {"status": "ok", "message": "ARXML/FIBEX Analyzer active"}
+
+@router.post("/analyze")
+async def analyze_arxml(file: UploadFile = File(...)):
+    """
+    Accepts an AUTOSAR Database file (.arxml, .xml, .dbc fallback).
+    Parses the internal physical network structure into a JSON graph payload for visualization.
+    """
+    if not file.filename.endswith((".arxml", ".xml")):
+        return {"error": "Invalid file format. Please upload an AUTOSAR .arxml or .xml database file."}
+        
+    temp_filepath = os.path.join("uploads", f"temp_{int(time.time())}_{file.filename}")
+    
+    try:
+        # Commit to disk (ARXML files can exceed normal memory limits)
+        raw_bytes = await file.read()
+        with open(temp_filepath, "wb") as f:
+            f.write(raw_bytes)
+            
+        # Parse logic
+        result = ArxmlAnalyzer.analyze_arxml(temp_filepath)
+        
+        # Store in session for cross-tool access (e.g. PCAP)
+        session = SessionManager.get_session()
+        session.arxml_catalogue = result
+        session.arxml_catalogue["filepath"] = temp_filepath
+        
+        return result
+        
+    except Exception as e:
+        return {"error": str(e)}
+    finally:
+        # We NO LONGER delete mass-parsed ARXMLs here because the Expert Pipeline 
+        # needs to re-read them for signal injection into PCAPs.
+        pass

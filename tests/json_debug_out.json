@@ -1,0 +1,50 @@
+{
+  "findings": [
+    {
+      "protocol": "ETH",
+      "rule_id": "UNK",
+      "message": "VLAN Tag Mismatch (Expected vs Actual)",
+      "severity": "WARNING"
+    },
+    {
+      "protocol": "SOMEIP",
+      "rule_id": "UNK",
+      "message": "Return Code Not OK",
+      "severity": "WARNING"
+    },
+    {
+      "protocol": "SOMEIP",
+      "rule_id": "UNK",
+      "message": "Interface Version Mismatch",
+      "severity": "ERROR"
+    },
+    {
+      "protocol": "SOMEIP",
+      "rule_id": "UNK",
+      "message": "Malformed Message",
+      "severity": "ERROR"
+    }
+  ],
+  "conversations": [
+    {
+      "interaction": "192.168.1.10 <-> 192.168.1.50",
+      "count": 3,
+      "bytes": 190
+    },
+    {
+      "interaction": "172.31.1.10 <-> 172.31.1.50",
+      "count": 1,
+      "bytes": 57
+    },
+    {
+      "interaction": "192.168.1.10 <-> 224.0.0.1",
+      "count": 1,
+      "bytes": 58
+    },
+    {
+      "interaction": "192.168.1.1 <-> 192.168.1.2",
+      "count": 2,
+      "bytes": 116
+    }
+  ]
+}

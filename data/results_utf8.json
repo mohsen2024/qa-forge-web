@@ -1,0 +1,139 @@
+﻿DEBUG(ISOTP): CAN_ID=0x123 type=0 len=8
+DEBUG(ISOTP): CAN_ID=0x123 type=0 len=8
+DEBUG(ISOTP): CAN_ID=0x789 type=15 len=8
+DEBUG(ISOTP): CAN_ID=0x7E0 type=0 len=8
+DEBUG(ISOTP): CAN_ID=0x7E8 type=0 len=8
+DEBUG(ISOTP): CAN_ID=0x7E0 type=0 len=8
+DEBUG(ISOTP): CAN_ID=0x7E0 type=0 len=8
+DEBUG(ISOTP): CAN_ID=0x7E8 type=0 len=8
+DEBUG(ISOTP): CAN_ID=0x7E8 type=0 len=8
+[
+  {
+    "rule_id": "CAN_V001",
+    "status": "SILENT",
+    "found_instead": [
+      "SECOC_V004",
+      "TP_V001",
+      "UDS_V003"
+    ]
+  },
+  {
+    "rule_id": "CAN_V004",
+    "status": "SILENT",
+    "found_instead": [
+      "SECOC_V004"
+    ]
+  },
+  {
+    "rule_id": "DOIP_V001",
+    "status": "DETECTED"
+  },
+  {
+    "rule_id": "DOIP_V004",
+    "status": "DETECTED"
+  },
+  {
+    "rule_id": "UDS_V012",
+    "status": "DETECTED"
+  },
+  {
+    "rule_id": "SOMEIP_V003",
+    "status": "SILENT",
+    "found_instead": [
+      "GLOBAL_V055",
+      "SOMEIP_V007"
+    ]
+  },
+  {
+    "rule_id": "ARP_V002",
+    "status": "SILENT",
+    "found_instead": []
+  },
+  {
+    "rule_id": "ETH_V011",
+    "status": "DETECTED"
+  },
+  {
+    "rule_id": "TCP_V001",
+    "status": "DETECTED"
+  },
+  {
+    "rule_id": "TCP_V002",
+    "status": "DETECTED"
+  },
+  {
+    "rule_id": "ICMP_V001",
+    "status": "SILENT",
+    "found_instead": [
+      "SOMEIP_V000",
+      "DOIP_V002",
+      "TCP_V001",
+      "SOMEIP_V007"
+    ]
+  },
+  {
+    "rule_id": "ICMP_V002",
+    "status": "SILENT",
+    "found_instead": [
+      "SOMEIP_V000",
+      "DOIP_V002",
+      "TCP_V001",
+      "SOMEIP_V007"
+    ]
+  },
+  {
+    "rule_id": "IP_V001",
+    "status": "SILENT",
+    "found_instead": [
+      "SOMEIP_V007"
+    ]
+  },
+  {
+    "rule_id": "DOIP_V003",
+    "status": "SILENT",
+    "found_instead": [
+      "SOMEIP_V007"
+    ]
+  },
+  {
+    "rule_id": "DOIP_V006",
+    "status": "DETECTED"
+  },
+  {
+    "rule_id": "SOMEIP_V001",
+    "status": "SILENT",
+    "found_instead": [
+      "GLOBAL_V055",
+      "SOMEIP_V007"
+    ]
+  },
+  {
+    "rule_id": "SOMEIP_V004",
+    "status": "SILENT",
+    "found_instead": [
+      "GLOBAL_V055",
+      "SOMEIP_V007"
+    ]
+  },
+  {
+    "rule_id": "UDS_V001",
+    "status": "DETECTED"
+  },
+  {
+    "rule_id": "UDS_V002",
+    "status": "DETECTED"
+  },
+  {
+    "rule_id": "UDS_V003",
+    "status": "DETECTED"
+  },
+  {
+    "rule_id": "UDS_V013",
+    "status": "DETECTED"
+  }
+]
+
+==================================================
+  DETECTED=11  SILENT=10  UNIMPLEMENTED=0  ERROR=0
+  TOTAL=21
+==================================================

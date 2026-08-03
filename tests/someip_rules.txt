@@ -1,0 +1,9 @@
+SOMEIP_V001 - Service Not Offered Before Request
+SOMEIP_V002 - Eventgroup Subscription Violation
+SOMEIP_V003 - Return Code Not OK
+SOMEIP_V004 - Protocol Version Mismatch
+SOMEIP_V005 - Interface Version Mismatch
+SOMEIP_V006 - Message Type Invalid
+SOMEIP_V007 - Service Discovery TTL Expired
+SOMEIP_V008 - Malformed Message
+SOMEIP_V000 - SOME/IP-SD Flood / High Frequency

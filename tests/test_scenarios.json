@@ -1,0 +1,3080 @@
+{
+    "CAN_V001": {
+        "protocol": "CAN",
+        "description": "Cyclic Jitter Check",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Messages sent at exact 100ms intervals",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Message sent with 60% jitter (160ms)"
+            }
+        ]
+    },
+    "CAN_V004": {
+        "protocol": "CAN",
+        "description": "DLC Mismatch",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "DLC is 8",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "DLC is 4 (expected 8)",
+                "dlc": "VALUE_A",
+                "expected_dlc": "VALUE_B"
+            }
+        ]
+    },
+    "SOMEIP_V001": {
+        "protocol": "SOMEIP",
+        "description": "Service Not Offered Before Request",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "OfferService followed by Request",
+                "service_id": "PASS_VALUE_NOT_0x7777"
+            },
+            {
+                "type": "FAIL",
+                "description": "Request without preceding OfferService",
+                "service_id": "0x7777"
+            }
+        ]
+    },
+    "SOMEIP_V003": {
+        "protocol": "SOMEIP",
+        "description": "Return Code Not OK",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Response with Return Code 0x00 (OK)"
+            },
+            {
+                "type": "FAIL",
+                "description": "Response with Return Code 0x01 (NOT_OK)"
+            }
+        ]
+    },
+    "SOMEIP_V004": {
+        "protocol": "SOMEIP",
+        "description": "Return Code Violation",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "OK (0x00)",
+                "return_code": 3
+            },
+            {
+                "type": "FAIL",
+                "description": "Malformed Message (0x02)",
+                "return_code": 2
+            }
+        ]
+    },
+    "SOMEIP_V006": {
+        "protocol": "SOMEIP",
+        "description": "Message Type Invalid",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Message type REQUEST (0x00)",
+                "message_type": "STRONG_CIPHER_AES_256"
+            },
+            {
+                "type": "FAIL",
+                "description": "Message type INVALID (0xFF)"
+            }
+        ]
+    },
+    "LIN_V001": {
+        "protocol": "LIN",
+        "description": "LIN Sync Error (Expected 0x55)",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Sync byte is 0x55",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Sync byte is 0x66 (incorrect)",
+                "sync_byte": "0x55"
+            }
+        ]
+    },
+    "PTP_V001": {
+        "protocol": "PTP",
+        "description": "gPTP Sync Jitter Anomaly",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Sync at exact 125ms intervals"
+            },
+            {
+                "type": "FAIL",
+                "description": "Sync with high jitter (150ms)"
+            }
+        ]
+    },
+    "PTP_V002": {
+        "protocol": "PTP",
+        "description": "Follow_Up Timeout After Sync",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Sync followed by Follow_Up within 1ms",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Sync followed by Follow_Up after 10ms (timeout)",
+                "action": "SYNC"
+            }
+        ]
+    },
+    "PTP_V004": {
+        "protocol": "PTP",
+        "description": "Grandmaster Change Detected",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Same GM ID",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "GM ID Change"
+            }
+        ]
+    },
+    "PTP_V006": {
+        "protocol": "PTP",
+        "description": "Sequence ID Discontinuity",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Consecutive Sequence IDs",
+                "sequence_id": 1,
+                "_last_seq": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Gap in Sequence IDs",
+                "sequence_id": 1000,
+                "_last_seq": 0
+            }
+        ]
+    },
+    "DOIP_V001": {
+        "protocol": "DoIP",
+        "description": "Routing Activation Missing Before UDS",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Routing Activation then UDS",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "UDS without Routing Activation",
+                "action": "UDS_request"
+            }
+        ]
+    },
+    "DOIP_V003": {
+        "protocol": "DoIP",
+        "description": "Invalid Payload Length",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Length matches payload",
+                "reserved_violation": false
+            },
+            {
+                "type": "FAIL",
+                "description": "Length mismatch (Header says 10, actual 0)",
+                "reserved_violation": true
+            }
+        ]
+    },
+    "DOIP_V004": {
+        "protocol": "DoIP",
+        "description": "Protocol Version Mismatch",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "DoIP version 0x02 (ISO 13400-2:2012)",
+                "protocol_version": "PASS_VALUE"
+            },
+            {
+                "type": "FAIL",
+                "description": "DoIP version 0x01 (deprecated)",
+                "protocol_version": "0x02"
+            }
+        ]
+    },
+    "SECOC_V001": {
+        "protocol": "SecOC",
+        "description": "Missing MAC in Protected PDU",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "PDU with MAC",
+                "mac": "PRESENT_VALUE",
+                "is_secoc": true
+            },
+            {
+                "type": "FAIL",
+                "description": "PDU without MAC",
+                "is_secoc": true
+            }
+        ]
+    },
+    "SECOC_V004": {
+        "protocol": "SecOC",
+        "description": "MAC Authentication Failed",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid MAC",
+                "status": 0,
+                "is_secoc": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid MAC (simulated)",
+                "mac_valid": false,
+                "is_secoc": true
+            }
+        ]
+    },
+    "SOMEIP_V005": {
+        "protocol": "SOMEIP",
+        "description": "SOME/IP RPC Error: Timeout (0x06)",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Field return_code matches 6",
+                "return_code": "PASS_VALUE_NOT_6"
+            },
+            {
+                "type": "FAIL",
+                "description": "Field return_code mismatch",
+                "return_code": 6
+            }
+        ]
+    },
+    "UDS_V001": {
+        "protocol": "UDS",
+        "description": "NRC Negative Response Monitoring",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "No NRC",
+                "nrc_byte": "PASS_VALUE_NOT_dynamic"
+            },
+            {
+                "type": "FAIL",
+                "description": "NRC detected",
+                "nrc_byte": "dynamic"
+            }
+        ]
+    },
+    "UDS_V006": {
+        "protocol": "UDS",
+        "description": "Invalid SubFunction for Session",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Field subfunction matches dynamic",
+                "subfunction": "PASS_VALUE_NOT_dynamic"
+            },
+            {
+                "type": "FAIL",
+                "description": "Field subfunction mismatch",
+                "subfunction": "dynamic"
+            }
+        ]
+    },
+    "UDS_V012": {
+        "protocol": "UDS",
+        "description": "State/Session Violation: Illegal Service in Programming",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Field service matches 0x27",
+                "service": "PASS_VALUE_NOT_0x27"
+            },
+            {
+                "type": "FAIL",
+                "description": "Field service mismatch",
+                "service": "0x27"
+            }
+        ]
+    },
+    "UDS_V013": {
+        "protocol": "UDS",
+        "description": "NRC 0x24: Request Sequence Error",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Field nrc matches 0x24",
+                "nrc": "PASS_VALUE_NOT_0x24"
+            },
+            {
+                "type": "FAIL",
+                "description": "Field nrc mismatch",
+                "nrc": "0x24"
+            }
+        ]
+    },
+    "UDS_V014": {
+        "protocol": "UDS",
+        "description": "NRC 0x22: Conditions Not Correct",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Field nrc matches 0x22",
+                "nrc": "PASS_VALUE_NOT_0x22"
+            },
+            {
+                "type": "FAIL",
+                "description": "Field nrc mismatch",
+                "nrc": "0x22"
+            }
+        ]
+    },
+    "UDS_V015": {
+        "protocol": "UDS",
+        "description": "NRC 0x33: Security Access Denied",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Field nrc matches 0x33",
+                "nrc": "PASS_VALUE_NOT_0x33"
+            },
+            {
+                "type": "FAIL",
+                "description": "Field nrc mismatch",
+                "nrc": "0x33"
+            }
+        ]
+    },
+    "CAN_SEQ_001": {
+        "protocol": "CAN",
+        "description": "Cyclic messages must appear within expected interval",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Cyclic window from_default_cycle_timesms"
+            },
+            {
+                "type": "FAIL",
+                "description": "Cyclic window violation (from_default_cycle_timesfrom_default_cycle_timesms)"
+            }
+        ]
+    },
+    "ETH_PTP_SEQ_001": {
+        "protocol": "PTP",
+        "description": "Announce messages must be sent periodically by the grandmaster",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Cyclic window 1000ms"
+            },
+            {
+                "type": "FAIL",
+                "description": "Cyclic window violation (2000ms)"
+            }
+        ]
+    },
+    "ETH_PTP_SEQ_004": {
+        "protocol": "PTP",
+        "description": "PTP message sequence numbers must be monotonic per port and message type",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Consecutive sequence IDs",
+                "sequence_id": 1,
+                "_last_seq": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Gap in sequence IDs",
+                "sequence_id": 1000,
+                "_last_seq": 0
+            }
+        ]
+    },
+    "PTP_V008": {
+        "protocol": "PTP",
+        "description": "Sync Interval Violation",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Cyclic window 125ms",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Cyclic window violation (250ms)"
+            }
+        ]
+    },
+    "UDS_V009": {
+        "protocol": "UDS",
+        "description": "Transfer Data Block Sequence Error",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Consecutive sequence IDs"
+            },
+            {
+                "type": "FAIL",
+                "description": "Gap in sequence IDs"
+            }
+        ]
+    },
+    "UDS_V010": {
+        "protocol": "UDS",
+        "description": "ECU Reset Without Session Change",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Consecutive sequence IDs"
+            },
+            {
+                "type": "FAIL",
+                "description": "Gap in sequence IDs"
+            }
+        ]
+    },
+    "CAN_SEQ_002": {
+        "protocol": "CAN",
+        "description": "Event-driven messages must follow triggering condition",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "action": "specific_signal_change"
+            }
+        ]
+    },
+    "CAN_SEQ_003": {
+        "protocol": "CAN",
+        "description": "Network Management sequence validation",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "state": "STATE_B"
+            }
+        ]
+    },
+    "CAN_V002": {
+        "protocol": "CAN",
+        "description": "Bus Off Detection",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "bus_off_count": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "bus_off_count": 11
+            }
+        ]
+    },
+    "CAN_V003": {
+        "protocol": "CAN",
+        "description": "Error Active to Passive Transition",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "CAN_V005": {
+        "protocol": "CAN",
+        "description": "Stuffing Error Rate Exceeded",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "CAN_V006": {
+        "protocol": "CAN",
+        "description": "Bus Load Warning Threshold",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "CAN_V007": {
+        "protocol": "CAN",
+        "description": "Bus Load Critical Threshold",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "CAN_V008": {
+        "protocol": "CAN",
+        "description": "ACK Error Detection",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "ack_errors": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "ack_errors": 15
+            }
+        ]
+    },
+    "CAN_V009": {
+        "protocol": "CAN",
+        "description": "Form Error Detection",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "form_errors": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "form_errors": 13
+            }
+        ]
+    },
+    "CAN_V010": {
+        "protocol": "CAN",
+        "description": "Bit Error Detection",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "bit_errors": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "bit_errors": 15
+            }
+        ]
+    },
+    "ETH_SOMEIP_SEQ_001": {
+        "protocol": "SOMEIP",
+        "description": "Service Discovery: OfferService before any request or notification",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "state": "NOTIFICATION"
+            }
+        ]
+    },
+    "ETH_SOMEIP_SEQ_002": {
+        "protocol": "SOMEIP",
+        "description": "Subscription must be acknowledged",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "SUBSCRIBE"
+            }
+        ]
+    },
+    "ETH_SOMEIP_SEQ_003": {
+        "protocol": "SOMEIP",
+        "description": "Service offer repetition phase timing",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Compliant packet",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Violating packet"
+            }
+        ]
+    },
+    "SOMEIP_V002": {
+        "protocol": "SOMEIP",
+        "description": "Interface Version Mismatch",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Expected version",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Version mismatch",
+                "interface_version": 0,
+                "expected_interface_version": 1
+            }
+        ]
+    },
+    "SOMEIP_V000": {
+        "protocol": "SOMEIP",
+        "description": "SOME/IP-SD Flood / High Frequency",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "SOMEIP_V007": {
+        "protocol": "SOMEIP",
+        "description": "Service Discovery TTL Expired",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "REQUEST"
+            }
+        ]
+    },
+    "SOMEIP_V008": {
+        "protocol": "SOMEIP",
+        "description": "Malformed Message",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "ETH_PTP_SEQ_002": {
+        "protocol": "PTP",
+        "description": "Sync message must be followed by Follow_Up within expected interval",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "action": "TRIGGER_EVENT"
+            }
+        ]
+    },
+    "ETH_PTP_SEQ_003": {
+        "protocol": "PTP",
+        "description": "Delay_Req must be followed by Delay_Resp",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "DELAY_REQ"
+            }
+        ]
+    },
+    "ETH_PTP_SEQ_005": {
+        "protocol": "PTP",
+        "description": "Grandmaster priority and clock quality must remain stable",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "state": "STATE_B"
+            }
+        ]
+    },
+    "ETH_PTP_SEQ_006": {
+        "protocol": "PTP",
+        "description": "PTP port state transitions must follow best master clock algorithm",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "state": "PRE_MASTER"
+            }
+        ]
+    },
+    "ETH_PTP_SEQ_007": {
+        "protocol": "PTP",
+        "description": "Path delay measurement sequence",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "PDELAY_REQ"
+            }
+        ]
+    },
+    "PTP_V003": {
+        "protocol": "PTP",
+        "description": "Announce Message Timeout",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "REQUEST"
+            }
+        ]
+    },
+    "PTP_V005": {
+        "protocol": "PTP",
+        "description": "Delay Response Timeout",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "PTP_V007": {
+        "protocol": "PTP",
+        "description": "Port State Transition Invalid",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "state": "STATE_B"
+            }
+        ]
+    },
+    "UDS_SEQ_001": {
+        "protocol": "UDS",
+        "description": "Security access must be unlocked before protected services",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "state": "STATE_B"
+            }
+        ]
+    },
+    "UDS_SEQ_002": {
+        "protocol": "UDS",
+        "description": "TesterPresent must be sent periodically to maintain session",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Heartbeat present",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Heartbeat missing",
+                "action": "REQUEST"
+            }
+        ]
+    },
+    "UDS_SEQ_003": {
+        "protocol": "UDS",
+        "description": "Diagnostic session change must be acknowledged",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "0x10"
+            }
+        ]
+    },
+    "UDS_SEQ_004": {
+        "protocol": "UDS",
+        "description": "Security access seed-key sequence",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "action": "TRIGGER_EVENT"
+            }
+        ]
+    },
+    "UDS_SEQ_005": {
+        "protocol": "UDS",
+        "description": "Memory download/upload sequence",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "state": "RequestTransferExit"
+            }
+        ]
+    },
+    "UDS_V002": {
+        "protocol": "UDS",
+        "description": "Security Access Timeout Control",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "action": "0x27"
+            }
+        ]
+    },
+    "UDS_V003": {
+        "protocol": "UDS",
+        "description": "P2 / P2* Timing Violation",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Timing within limits",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Timing violation"
+            }
+        ]
+    },
+    "UDS_V004": {
+        "protocol": "UDS",
+        "description": "Security Access Excessive Attempts",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "UDS_V005": {
+        "protocol": "UDS",
+        "description": "Session Drop (Missing TesterPresent)",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "REQUEST"
+            }
+        ]
+    },
+    "UDS_V007": {
+        "protocol": "UDS",
+        "description": "Suppress Positive Response Incorrectly Used",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "subfunction": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "subfunction": 128
+            }
+        ]
+    },
+    "UDS_V008": {
+        "protocol": "UDS",
+        "description": "Invalid DID Requested",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "UDS_V011": {
+        "protocol": "UDS",
+        "description": "Security Access Brute Force",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "DOIP_SEQ_001": {
+        "protocol": "GLOBAL",
+        "description": "Routing activation request must precede diagnostic messages",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "action": "TRIGGER_EVENT"
+            }
+        ]
+    },
+    "DOIP_SEQ_002": {
+        "protocol": "GLOBAL",
+        "description": "Vehicle identification request/response pairing",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "0x0001"
+            }
+        ]
+    },
+    "DOIP_SEQ_003": {
+        "protocol": "GLOBAL",
+        "description": "Alive check sequence",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Heartbeat present",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Heartbeat missing",
+                "action": "0x0007"
+            }
+        ]
+    },
+    "ETH_MACSEC_SEQ_001": {
+        "protocol": "GLOBAL",
+        "description": "Packet numbers must be monotonically increasing",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Consecutive sequence IDs",
+                "packet_number": 1,
+                "_last_seq": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Gap in sequence IDs",
+                "packet_number": 1000,
+                "_last_seq": 0
+            }
+        ]
+    },
+    "ETH_V001": {
+        "protocol": "GLOBAL",
+        "description": "MACsec SecTAG Missing on Secure VLAN",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Field macsec_sectag is present",
+                "macsec_sectag": "PRESENT_VALUE"
+            },
+            {
+                "type": "FAIL",
+                "description": "Field macsec_sectag is missing"
+            }
+        ]
+    },
+    "ETH_V002": {
+        "protocol": "GLOBAL",
+        "description": "VLAN Tag Mismatch (Expected vs Actual)",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Field vlan_id matches dynamic",
+                "vlan_id": "PASS_VALUE_NOT_dynamic"
+            },
+            {
+                "type": "FAIL",
+                "description": "Field vlan_id mismatch",
+                "vlan_id": "dynamic"
+            }
+        ]
+    },
+    "ETH_V003": {
+        "protocol": "GLOBAL",
+        "description": "TCP Port Scan Detected",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "unique_dst_ports": 5
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "unique_dst_ports": 20
+            }
+        ]
+    },
+    "ETH_V004": {
+        "protocol": "GLOBAL",
+        "description": "UDP Flood",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "udp_pkts_per_sec": 15
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "udp_pkts_per_sec": 30
+            }
+        ]
+    },
+    "ETH_V005": {
+        "protocol": "GLOBAL",
+        "description": "Ethernet CRC Error",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "ETH_V006": {
+        "protocol": "GLOBAL",
+        "description": "Broadcast Storm",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "broadcast_frames_per_sec": 95
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "broadcast_frames_per_sec": 110
+            }
+        ]
+    },
+    "ETH_V007": {
+        "protocol": "GLOBAL",
+        "description": "Jumbo Frame on Non-Jumbo Interface",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid size",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid size",
+                "payload_len": 2000
+            }
+        ]
+    },
+    "ETH_V008": {
+        "protocol": "GLOBAL",
+        "description": "ARP Spoofing Detected",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "ip_address": "DUPLICATE_KEY",
+                "mac_address": "AA:BB:CC:00:00:01",
+                "_pre_seed_duplicate": true
+            }
+        ]
+    },
+    "ETH_V009": {
+        "protocol": "GLOBAL",
+        "description": "LLDP Neighbor Change",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "ETH_V010": {
+        "protocol": "GLOBAL",
+        "description": "STP Topology Change",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "FR_SEQ_001": {
+        "protocol": "GLOBAL",
+        "description": "Slots must appear in defined cycle and slot order",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "FR_SEQ_002": {
+        "protocol": "GLOBAL",
+        "description": "Cycle counter must increment consistently",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "cycle_counter": 1,
+                "_last_seq": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "cycle_counter": 1000,
+                "_last_seq": 0
+            }
+        ]
+    },
+    "FR_SEQ_003": {
+        "protocol": "GLOBAL",
+        "description": "Startup frame sequence must be valid",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "SECOC_SEQ_001": {
+        "protocol": "GLOBAL",
+        "description": "Freshness value must increase monotonically per sender",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "freshness_value": 1,
+                "_last_seq": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "freshness_value": 1000,
+                "_last_seq": 0
+            }
+        ]
+    },
+    "SECOC_SEQ_002": {
+        "protocol": "GLOBAL",
+        "description": "MAC must be present for all authenticated PDUs",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "SECOC_SEQ_003": {
+        "protocol": "GLOBAL",
+        "description": "Freshness synchronization after ECU reset",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "GLOBAL_V021": {
+        "protocol": "LIN",
+        "description": "Incorrect sync byte detected (Expected 0x55)",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Correct sync byte",
+                "sync_byte": "PASS_VALUE"
+            },
+            {
+                "type": "FAIL",
+                "description": "Incorrect sync byte",
+                "sync_byte": "0x55"
+            }
+        ]
+    },
+    "GLOBAL_V022": {
+        "protocol": "LIN",
+        "description": "LIN Frame checksum mismatch",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid checksum",
+                "checksum_valid": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid checksum",
+                "checksum_valid": false
+            }
+        ]
+    },
+    "GLOBAL_V023": {
+        "protocol": "LIN",
+        "description": "Slave did not respond to header",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Slave responded within 100ms",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Slave response timeout",
+                "action": "LIN_HEADER"
+            }
+        ]
+    },
+    "GLOBAL_V024": {
+        "protocol": "LIN",
+        "description": "Invalid bit timing detected",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Nominal bit timing",
+                "bit_timing_valid": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Bit timing error",
+                "bit_timing_valid": false
+            }
+        ]
+    },
+    "GLOBAL_V025": {
+        "protocol": "ETHERNET",
+        "description": "Frame on secure channel lacks SecTAG",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "SecTAG present",
+                "macsec_sectag": "PRESENT_VALUE"
+            },
+            {
+                "type": "FAIL",
+                "description": "SecTAG missing"
+            }
+        ]
+    },
+    "GLOBAL_V026": {
+        "protocol": "ETHERNET",
+        "description": "Integrity Check Value (ICV) validation failed",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "ICV valid",
+                "icv_valid": true
+            },
+            {
+                "type": "FAIL",
+                "description": "ICV invalid",
+                "icv_valid": false
+            }
+        ]
+    },
+    "GLOBAL_V027": {
+        "protocol": "ETHERNET",
+        "description": "Packet Number (PN) reuse detected",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "PN unique",
+                "pn_replay": false
+            },
+            {
+                "type": "FAIL",
+                "description": "PN reused",
+                "pn_replay": true
+            }
+        ]
+    },
+    "GLOBAL_V028": {
+        "protocol": "ETHERNET",
+        "description": "Packet Number approaching rollover limit",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "PN safe",
+                "pn_near_rollover": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "PN near rollover",
+                "pn_near_rollover": 11
+            }
+        ]
+    },
+    "GLOBAL_V029": {
+        "protocol": "IP",
+        "description": "Time-to-live reached zero",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid TTL",
+                "ttl": 1
+            },
+            {
+                "type": "FAIL",
+                "description": "Expired TTL",
+                "ttl": 0
+            }
+        ]
+    },
+    "GLOBAL_V030": {
+        "protocol": "IP",
+        "description": "DF bit set but packet too large",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "DF bit ok",
+                "df_violation": false
+            },
+            {
+                "type": "FAIL",
+                "description": "DF violation",
+                "df_violation": true
+            }
+        ]
+    },
+    "GLOBAL_V031": {
+        "protocol": "IP",
+        "description": "IP header checksum invalid",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid IP checksum",
+                "ip_checksum_valid": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid IP checksum",
+                "ip_checksum_valid": false
+            }
+        ]
+    },
+    "GLOBAL_V032": {
+        "protocol": "GLOBAL",
+        "description": "Same packet observed multiple times",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Unique packets",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Duplicate packet detected",
+                "packet_hash": "DUPLICATE_KEY",
+                "mac_address": "AA:BB:CC:00:00:01",
+                "_pre_seed_duplicate": true
+            }
+        ]
+    },
+    "GLOBAL_V033": {
+        "protocol": "ARP",
+        "description": "Multiple MACs claiming same IP",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "One MAC per IP",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Duplicate IP found",
+                "ip_address": "DUPLICATE_KEY",
+                "mac_address": "AA:BB:CC:00:00:01",
+                "_pre_seed_duplicate": true
+            }
+        ]
+    },
+    "GLOBAL_V034": {
+        "protocol": "ARP",
+        "description": "Excessive gratuitous ARP",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Normal ARP rate",
+                "gratuitous_arp_count": 5
+            },
+            {
+                "type": "FAIL",
+                "description": "ARP flood",
+                "gratuitous_arp_count": 20
+            }
+        ]
+    },
+    "GLOBAL_V035": {
+        "protocol": "ARP",
+        "description": "Malicious ARP replies",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid ARP",
+                "arp_is_malicious": false
+            },
+            {
+                "type": "FAIL",
+                "description": "Malicious ARP",
+                "arp_is_malicious": true
+            }
+        ]
+    },
+    "GLOBAL_V036": {
+        "protocol": "ARP",
+        "description": "Target did not respond to ARP request",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "ARP response received within 1s",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "ARP timeout after 1s",
+                "action": "ARP_REQUEST"
+            }
+        ]
+    },
+    "GLOBAL_V037": {
+        "protocol": "ICMP",
+        "description": "Excessive ICMP traffic (potential DoS)",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Normal ICMP rate",
+                "icmp_pps": 95
+            },
+            {
+                "type": "FAIL",
+                "description": "ICMP flood",
+                "icmp_pps": 110
+            }
+        ]
+    },
+    "GLOBAL_V038": {
+        "protocol": "ICMP",
+        "description": "Oversized ICMP packet",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid size",
+                "icmp_payload_len": 65534
+            },
+            {
+                "type": "FAIL",
+                "description": "Oversized payload",
+                "icmp_payload_len": 65545
+            }
+        ]
+    },
+    "GLOBAL_V039": {
+        "protocol": "ICMP",
+        "description": "ICMP broadcast amplification",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Unicast ICMP",
+                "is_broadcast_icmp": false
+            },
+            {
+                "type": "FAIL",
+                "description": "Broadcast ICMP",
+                "is_broadcast_icmp": true
+            }
+        ]
+    },
+    "GLOBAL_V040": {
+        "protocol": "ICMP",
+        "description": "Multiple destination unreachable errors",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Normal error rate",
+                "icmp_dest_unreachable_count": 5
+            },
+            {
+                "type": "FAIL",
+                "description": "Unreachable flood",
+                "icmp_dest_unreachable_count": 20
+            }
+        ]
+    },
+    "GLOBAL_V041": {
+        "protocol": "TCP",
+        "description": "Excessive SYN packets without completion",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Normal SYN rate",
+                "syn_no_complete_count": 45
+            },
+            {
+                "type": "FAIL",
+                "description": "SYN flood",
+                "syn_no_complete_count": 60
+            }
+        ]
+    },
+    "GLOBAL_V042": {
+        "protocol": "TCP",
+        "description": "Excessive RST packets",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Normal RST rate",
+                "tcp_rst_count": 15
+            },
+            {
+                "type": "FAIL",
+                "description": "RST flood",
+                "tcp_rst_count": 30
+            }
+        ]
+    },
+    "GLOBAL_V043": {
+        "protocol": "TCP",
+        "description": "High retransmission percentage",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Low retransmission",
+                "retransmission_percent": 4
+            },
+            {
+                "type": "FAIL",
+                "description": "High retransmission",
+                "retransmission_percent": 15
+            }
+        ]
+    },
+    "GLOBAL_V044": {
+        "protocol": "TCP",
+        "description": "Sequence number gaps",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Consecutive sequence",
+                "tcp_seq": 1,
+                "_last_seq": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Sequence gap",
+                "tcp_seq": 1000,
+                "_last_seq": 0
+            }
+        ]
+    },
+    "GLOBAL_V045": {
+        "protocol": "TCP",
+        "description": "Repeated acknowledgments (fast retransmit trigger)",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Normal ACKs",
+                "duplicate_ack_count": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Duplicate ACKs",
+                "duplicate_ack_count": 13
+            }
+        ]
+    },
+    "GLOBAL_V046": {
+        "protocol": "TCP",
+        "description": "Receiver window closed for extended period",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Normal window",
+                "tcp_window_zero_duration_ms": 4999
+            },
+            {
+                "type": "FAIL",
+                "description": "Stalled window",
+                "tcp_window_zero_duration_ms": 5010
+            }
+        ]
+    },
+    "GLOBAL_V047": {
+        "protocol": "TCP",
+        "description": "Too many connections in TIME-WAIT",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Few connections",
+                "time_wait_count": 95
+            },
+            {
+                "type": "FAIL",
+                "description": "TIME-WAIT exhaustion",
+                "time_wait_count": 110
+            }
+        ]
+    },
+    "GLOBAL_V048": {
+        "protocol": "UDP",
+        "description": "Excessive UDP traffic (potential DoS)",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Normal UDP rate",
+                "udp_pps": 195
+            },
+            {
+                "type": "FAIL",
+                "description": "UDP flood",
+                "udp_pps": 210
+            }
+        ]
+    },
+    "GLOBAL_V049": {
+        "protocol": "UDP",
+        "description": "Large datagrams requiring IP fragmentation",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "MTU compliant",
+                "udp_payload_len": 1471
+            },
+            {
+                "type": "FAIL",
+                "description": "Large datagram",
+                "udp_payload_len": 1482
+            }
+        ]
+    },
+    "GLOBAL_V050": {
+        "protocol": "ICMP",
+        "description": "ICMP port unreachable responses",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Normal error rate",
+                "icmp_port_unreachable_count": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Port unreachable flood",
+                "icmp_port_unreachable_count": 15
+            }
+        ]
+    },
+    "GLOBAL_V051": {
+        "protocol": "UDP",
+        "description": "UDP checksum validation failed",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid checksum",
+                "udp_checksum_valid": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid checksum",
+                "udp_checksum_valid": false
+            }
+        ]
+    },
+    "GLOBAL_V052": {
+        "protocol": "DOIP",
+        "description": "UDS message without routing activation",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Routing then UDS",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "UDS before Routing",
+                "action": "UDS_request"
+            }
+        ]
+    },
+    "GLOBAL_V053": {
+        "protocol": "DOIP",
+        "description": "Source address not registered",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Registered source",
+                "src_addr_registered": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Unregistered source",
+                "src_addr_registered": false
+            }
+        ]
+    },
+    "GLOBAL_V054": {
+        "protocol": "DOIP",
+        "description": "DoIP entity not responding to alive check",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Alive response within 500ms",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Alive check timeout",
+                "action": "alive_check_request"
+            }
+        ]
+    },
+    "GLOBAL_V055": {
+        "protocol": "DOIP",
+        "description": "DoIP version not supported",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Version 0x02 (ISO 13400-2:2012)",
+                "protocol_version": "PASS_VALUE"
+            },
+            {
+                "type": "FAIL",
+                "description": "Unsupported version 0x01",
+                "protocol_version": "0x02"
+            }
+        ]
+    },
+    "GLOBAL_V056": {
+        "protocol": "SECOC",
+        "description": "Authenticator (MAC) missing from a protected PDU",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "MAC present",
+                "mac": "PRESENT_VALUE",
+                "is_secoc": true
+            },
+            {
+                "type": "FAIL",
+                "description": "MAC missing",
+                "is_secoc": true
+            }
+        ]
+    },
+    "GLOBAL_V057": {
+        "protocol": "SECOC",
+        "description": "Freshness Value (FV) length mismatch or out of sequence",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Correct length",
+                "status": 0,
+                "is_secoc": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Length mismatch",
+                "freshness_len": "VALUE_A",
+                "expected_freshness_len": "VALUE_B",
+                "is_secoc": true
+            }
+        ]
+    },
+    "GLOBAL_V058": {
+        "protocol": "SECOC",
+        "description": "The observed MAC length does not match the ARXML policy",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Correct length",
+                "status": 0,
+                "is_secoc": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Length mismatch",
+                "mac_len": "VALUE_A",
+                "expected_mac_len": "VALUE_B",
+                "is_secoc": true
+            }
+        ]
+    },
+    "GLOBAL_V059": {
+        "protocol": "SECOC",
+        "description": "MAC verification failed - possible tampering",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "MAC valid",
+                "mac_valid": true,
+                "is_secoc": true
+            },
+            {
+                "type": "FAIL",
+                "description": "MAC invalid",
+                "mac_valid": false,
+                "is_secoc": true
+            }
+        ]
+    },
+    "GLOBAL_V060": {
+        "protocol": "SECOC",
+        "description": "Freshness value indicates replayed message",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "FV sequential",
+                "fv_replay_detected": false,
+                "is_secoc": true
+            },
+            {
+                "type": "FAIL",
+                "description": "FV reused",
+                "fv_replay_detected": true,
+                "is_secoc": true
+            }
+        ]
+    },
+    "GLOBAL_V061": {
+        "protocol": "SECOC",
+        "description": "Freshness counter approaching maximum value",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "FV safe",
+                "freshness_value": 4294967279,
+                "is_secoc": true
+            },
+            {
+                "type": "FAIL",
+                "description": "FV near rollover",
+                "freshness_value": 4294967290,
+                "is_secoc": true
+            }
+        ]
+    },
+    "ARP_V001": {
+        "protocol": "ARP",
+        "description": "ARP Request Timeout",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Reply received within 1s",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "No reply within 5s"
+            }
+        ]
+    },
+    "ARP_V002": {
+        "protocol": "ARP",
+        "description": "Gratuitous ARP Flood",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Low rate",
+                "gratuitous_arp_count": 5
+            },
+            {
+                "type": "FAIL",
+                "description": "High rate flood",
+                "gratuitous_arp_count": 20
+            }
+        ]
+    },
+    "ETH_ARP_SEQ_001": {
+        "protocol": "ARP",
+        "description": "ARP request must be followed by reply",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "REQUEST"
+            }
+        ]
+    },
+    "ETH_V011": {
+        "protocol": "ARP",
+        "description": "ARP Spoofing (Cache Poisoning)",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "ETH_TCP_SEQ_001": {
+        "protocol": "TCP",
+        "description": "TCP three-way handshake",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "state": "ACK"
+            }
+        ]
+    },
+    "ETH_TCP_SEQ_002": {
+        "protocol": "TCP",
+        "description": "Ordered segment delivery and sequence number continuity",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Consecutive sequence IDs"
+            },
+            {
+                "type": "FAIL",
+                "description": "Gap in sequence IDs"
+            }
+        ]
+    },
+    "ETH_TCP_SEQ_003": {
+        "protocol": "TCP",
+        "description": "TCP connection teardown sequence",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "state": "ACK"
+            }
+        ]
+    },
+    "TCP_V001": {
+        "protocol": "TCP",
+        "description": "TCP SYN Flood",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "TCP_V002": {
+        "protocol": "TCP",
+        "description": "TCP Reset Attack Detected",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Field is_rst matches True",
+                "is_rst": false
+            },
+            {
+                "type": "FAIL",
+                "description": "Field is_rst mismatch",
+                "is_rst": true
+            }
+        ]
+    },
+    "TCP_V003": {
+        "protocol": "TCP",
+        "description": "TCP Connection Storm / TIME-WAIT Exhaustion",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "syn_count": 95
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "syn_count": 110
+            }
+        ]
+    },
+    "ETH_UDP_SEQ_001": {
+        "protocol": "UDP",
+        "description": "UDP payload may follow any order, but session correlation via (src,dst)",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "TP_SEQ_001": {
+        "protocol": "ISO_TP",
+        "description": "Single frame or multi-frame sequence must be complete",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "state": "CF"
+            }
+        ]
+    },
+    "TP_SEQ_002": {
+        "protocol": "ISO_TP",
+        "description": "Consecutive frame sequence numbers must be monotonic",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Consecutive sequence IDs",
+                "cf_index": 1,
+                "_last_seq": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Gap in sequence IDs",
+                "cf_index": 1000,
+                "_last_seq": 0
+            }
+        ]
+    },
+    "TP_SEQ_003": {
+        "protocol": "ISO_TP",
+        "description": "Flow control must follow first frame",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "action": "TRIGGER_EVENT"
+            }
+        ]
+    },
+    "TP_V001": {
+        "protocol": "ISO_TP",
+        "description": "Flow Control Timeout",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "REQUEST"
+            }
+        ]
+    },
+    "TP_V002": {
+        "protocol": "ISO_TP",
+        "description": "STmin Violation",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "TP_V003": {
+        "protocol": "ISO_TP",
+        "description": "Consecutive Frame Missing",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "action": "TRIGGER_EVENT"
+            }
+        ]
+    },
+    "TP_V004": {
+        "protocol": "ISO_TP",
+        "description": "Flow Control WAIT Overflow",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "fc_wait_count": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "fc_wait_count": 13
+            }
+        ]
+    },
+    "TP_V005": {
+        "protocol": "ISO_TP",
+        "description": "Invalid PCI Type",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid enum SF",
+                "pci_type": "STRONG_CIPHER_AES_256"
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid enum 0xFF"
+            }
+        ]
+    },
+    "TP_V006": {
+        "protocol": "ISO_TP",
+        "description": "Sequence Number Rollover Error",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Consecutive sequence IDs"
+            },
+            {
+                "type": "FAIL",
+                "description": "Gap in sequence IDs"
+            }
+        ]
+    },
+    "IKE_V001": {
+        "protocol": "ISAKMP",
+        "description": "Handshake Init Storming",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "init_retries": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "init_retries": 15
+            }
+        ]
+    },
+    "IKE_V002": {
+        "protocol": "ISAKMP",
+        "description": "IKE_AUTH Timeout",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "REQUEST"
+            }
+        ]
+    },
+    "IKE_V003": {
+        "protocol": "ISAKMP",
+        "description": "Invalid Payload Type",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "payload_type": "i"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "ISAKMP_SEQ_001": {
+        "protocol": "ISAKMP",
+        "description": "IKE Phase 1 exchange sequence",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid state sequence",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid state sequence",
+                "state": "STATE_B"
+            }
+        ]
+    },
+    "ISAKMP_SEQ_002": {
+        "protocol": "ISAKMP",
+        "description": "IKE Phase 2 child SA establishment",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "CREATE_CHILD_SA"
+            }
+        ]
+    },
+    "CANFD_V001": {
+        "protocol": "CAN_FD",
+        "description": "BRS Flag Inconsistency",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid size",
+                "brs": "PASS_VALUE_NOT_consistent_with_data_phase"
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid size",
+                "brs": "consistent_with_data_phase"
+            }
+        ]
+    },
+    "CANFD_V002": {
+        "protocol": "CAN_FD",
+        "description": "ESI Error State Indicator Active",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Field esi matches 1",
+                "esi": "PASS_VALUE_NOT_1"
+            },
+            {
+                "type": "FAIL",
+                "description": "Field esi mismatch",
+                "esi": 1
+            }
+        ]
+    },
+    "CANFD_V003": {
+        "protocol": "CAN_FD",
+        "description": "Invalid DLC for CAN FD",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "CANFD_V004": {
+        "protocol": "CAN_FD",
+        "description": "Data Phase Bitrate Mismatch",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "FR_V001": {
+        "protocol": "FLEXRAY",
+        "description": "Static Slot Violation",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Slot within static segment"
+            },
+            {
+                "type": "FAIL",
+                "description": "Slot outside static segment"
+            }
+        ]
+    },
+    "FR_V002": {
+        "protocol": "FLEXRAY",
+        "description": "Cycle Count Mismatch",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Sequential cycle counts",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Cycle skip detected"
+            }
+        ]
+    },
+    "FR_V003": {
+        "protocol": "FLEXRAY",
+        "description": "Missing Sync Frame",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "REQUEST"
+            }
+        ]
+    },
+    "FR_V004": {
+        "protocol": "FLEXRAY",
+        "description": "Header CRC Error",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "FR_V005": {
+        "protocol": "FLEXRAY",
+        "description": "Frame CRC Error",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "FR_V006": {
+        "protocol": "FLEXRAY",
+        "description": "Startup Frame Missing",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Consecutive sequence IDs"
+            },
+            {
+                "type": "FAIL",
+                "description": "Gap in sequence IDs"
+            }
+        ]
+    },
+    "FR_V007": {
+        "protocol": "FLEXRAY",
+        "description": "Clock Synchronization Drift",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "FR_V008": {
+        "protocol": "FLEXRAY",
+        "description": "Dynamic Segment Overflow",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "payload_len": 2000
+            }
+        ]
+    },
+    "DOIP_V002": {
+        "protocol": "DOIP",
+        "description": "Vehicle Identification Request Flood",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "DOIP_V005": {
+        "protocol": "DOIP",
+        "description": "Alive Check Timeout",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "alive_check_request"
+            }
+        ]
+    },
+    "DOIP_V006": {
+        "protocol": "DOIP",
+        "description": "Routing Activation Denied",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Field response_code matches 0x10",
+                "response_code": "PASS_VALUE"
+            },
+            {
+                "type": "FAIL",
+                "description": "Field response_code mismatch",
+                "response_code": "0x10"
+            }
+        ]
+    },
+    "DOIP_V007": {
+        "protocol": "DOIP",
+        "description": "Diagnostic Message NACK",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "ACK received"
+            },
+            {
+                "type": "FAIL",
+                "description": "NACK received"
+            }
+        ]
+    },
+    "SECOC_V002": {
+        "protocol": "SECOC",
+        "description": "Freshness Value Out of Sync",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "FV in sync",
+                "is_secoc": true
+            },
+            {
+                "type": "FAIL",
+                "description": "FV desynchronized",
+                "is_secoc": true
+            }
+        ]
+    },
+    "SECOC_V003": {
+        "protocol": "SECOC",
+        "description": "Replay Attack (Same MAC/FV)",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Unique freshness values",
+                "status": 0,
+                "is_secoc": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Reused freshness value",
+                "is_secoc": true
+            }
+        ]
+    },
+    "SECOC_V005": {
+        "protocol": "SECOC",
+        "description": "Freshness Counter Approaching Max",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "freshness_value": 4294967279,
+                "is_secoc": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "freshness_value": 4294967290,
+                "is_secoc": true
+            }
+        ]
+    },
+    "SECOC_V006": {
+        "protocol": "SECOC",
+        "description": "MAC Length Mismatch",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0,
+                "is_secoc": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "payload_len": 2000,
+                "is_secoc": true
+            }
+        ]
+    },
+    "MACSEC_V001": {
+        "protocol": "MACSEC",
+        "description": "ICV Validation Failed",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0,
+                "is_macsec": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "icv_valid": false,
+                "is_macsec": true
+            }
+        ]
+    },
+    "MACSEC_V002": {
+        "protocol": "MACSEC",
+        "description": "Packet Number Replay",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0,
+                "is_macsec": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "is_macsec": true
+            }
+        ]
+    },
+    "MACSEC_V003": {
+        "protocol": "MACSEC",
+        "description": "Packet Number Approaching Exhaustion",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "packet_number": 4026531839,
+                "is_macsec": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "packet_number": 4026531850,
+                "is_macsec": true
+            }
+        ]
+    },
+    "MACSEC_V004": {
+        "protocol": "MACSEC",
+        "description": "Secure Channel Identifier Mismatch",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid size",
+                "sci": "PASS_VALUE_NOT_config_value",
+                "is_macsec": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid size",
+                "sci": "config_value",
+                "is_macsec": true
+            }
+        ]
+    },
+    "MACSEC_V005": {
+        "protocol": "MACSEC",
+        "description": "Unsupported Cipher Suite",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "cipher_suite": "GCM-AES-128",
+                "is_macsec": true
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "is_macsec": true
+            }
+        ]
+    },
+    "IPSEC_V001": {
+        "protocol": "IPSEC",
+        "description": "ESP Sequence Number Desync",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Consecutive sequence IDs",
+                "sequence_number": 1,
+                "_last_seq": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Gap in sequence IDs",
+                "sequence_number": 1000,
+                "_last_seq": 0
+            }
+        ]
+    },
+    "IPSEC_V002": {
+        "protocol": "IPSEC",
+        "description": "SA Negotiation Timeout",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "action": "REQUEST"
+            }
+        ]
+    },
+    "IPSEC_V003": {
+        "protocol": "IPSEC",
+        "description": "Authentication Failed",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "icv_valid": false
+            }
+        ]
+    },
+    "IPSEC_V004": {
+        "protocol": "IPSEC",
+        "description": "Decryption Failed",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "decrypt_valid": false
+            }
+        ]
+    },
+    "TLS_V001": {
+        "protocol": "TLS",
+        "description": "Handshake Failed",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "TLS_V002": {
+        "protocol": "TLS",
+        "description": "Weak Cipher Suite Negotiated",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "cipher_suite": "STRONG_CIPHER_AES_256"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "cipher_suite": "TLS_RSA_"
+            }
+        ]
+    },
+    "TLS_V003": {
+        "protocol": "TLS",
+        "description": "Certificate Validation Failed",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "cert_valid": false
+            }
+        ]
+    },
+    "TLS_V004": {
+        "protocol": "TLS",
+        "description": "Protocol Version Downgrade",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "version": "TLS_1_0"
+            }
+        ]
+    },
+    "TSN_V001": {
+        "protocol": "TSN",
+        "description": "Scheduled Traffic Outside Window",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass"
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "TSN_V002": {
+        "protocol": "TSN",
+        "description": "Frame Preemption Error",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "TSN_V003": {
+        "protocol": "TSN",
+        "description": "Stream Reservation Failure",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    },
+    "ICMP_V001": {
+        "protocol": "ICMP",
+        "description": "ICMP Flood",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "icmp_echo_count": 95
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "icmp_echo_count": 110
+            }
+        ]
+    },
+    "ICMP_V002": {
+        "protocol": "ICMP",
+        "description": "Destination Unreachable Rate",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "icmp_unreachable_count": 5
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "icmp_unreachable_count": 20
+            }
+        ]
+    },
+    "ICMP_V003": {
+        "protocol": "ICMP",
+        "description": "Oversized ICMP Packet",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Valid size",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Invalid size",
+                "payload_len": 66035
+            }
+        ]
+    },
+    "IP_V001": {
+        "protocol": "IP",
+        "description": "Time-to-live reached zero",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "ttl": 1
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "ttl": 0
+            }
+        ]
+    },
+    "IP_V002": {
+        "protocol": "IP",
+        "description": "DF bit set violation",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail",
+                "flags_df": 1
+            }
+        ]
+    },
+    "IP_V003": {
+        "protocol": "IP",
+        "description": "IP header checksum invalid",
+        "scenarios": [
+            {
+                "type": "PASS",
+                "description": "Generic pass",
+                "status": 0
+            },
+            {
+                "type": "FAIL",
+                "description": "Generic fail"
+            }
+        ]
+    }
+}

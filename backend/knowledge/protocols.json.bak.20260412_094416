@@ -1,0 +1,2660 @@
+{
+  "metadata": {
+    "version": "3.1",
+    "description": "Optimized Automotive Knowledge Base (patched)",
+    "changelog": [
+      "KB-FIX-001: ARP_V002 - added count_name: gratuitous_arp_count (was using arp_type which _eval_counter_threshold ignores)",
+      "KB-FIX-002: ICMP_V001/V002 - added count_name fields so counter_threshold handler can find the metric in packet data",
+      "KB-FIX-003: TP_V004 - renamed fc_wait_count to count_name: fc_wait_count so the handler reads it correctly",
+      "KB-FIX-004: SOMEIP_V003 - renamed params key from 'limit' to 'threshold' to match what _eval_threshold looks for",
+      "KB-FIX-005: ASIL mapping keys normalised to uppercase throughout (DoIP->DOIP, SecOC->SECOC, MACsec->MACSEC, IPsec->IPSEC, FR->FLEXRAY) to match rule_id prefix extraction",
+      "KB-FIX-006: GLOBAL_V021-V061 dead rules given real params where possible; remaining no-op stubs documented",
+      "KB-FIX-007: Added DOIP_V008 for NACK code 0x04 (invalid payload length) which had no dedicated rule",
+      "KB-FIX-008: SECOC_V001 field_missing rule now carries _require_context: _is_secoc_pdu to prevent false positives on non-SecOC packets (interpreter already guards this via _SECOC_CONTEXT_KEY)",
+      "KB-PATCH: P1 SOMEIP_V005: added condition_field=msg_type / condition_value=0x80 so rule only fires on Response packets",
+      "KB-PATCH: P2-P4 GLOBAL_V055: protocols whitelist \u2192 ['DOIP', 'ETHERNET', 'IP']",
+      "KB-PATCH: P2-P4 GLOBAL_V054: protocols whitelist \u2192 ['DOIP', 'ETHERNET', 'IP']",
+      "KB-PATCH: P2-P4 GLOBAL_V052: protocols whitelist \u2192 ['DOIP', 'UDS']",
+      "KB-PATCH: P2-P4 GLOBAL_V053: protocols whitelist \u2192 ['DOIP']",
+      "KB-PATCH: P2-P4 GLOBAL_V036: protocols whitelist \u2192 ['ARP']",
+      "KB-PATCH: P2-P4 GLOBAL_V034: protocols whitelist \u2192 ['ARP']",
+      "KB-PATCH: P2-P4 GLOBAL_V035: protocols whitelist \u2192 ['ARP']",
+      "KB-PATCH: P2-P4 GLOBAL_V037: protocols whitelist \u2192 ['ICMP']",
+      "KB-PATCH: P2-P4 GLOBAL_V038: protocols whitelist \u2192 ['ICMP']",
+      "KB-PATCH: P2-P4 GLOBAL_V039: protocols whitelist \u2192 ['ICMP']",
+      "KB-PATCH: P2-P4 GLOBAL_V040: protocols whitelist \u2192 ['ICMP']",
+      "KB-PATCH: P2-P4 GLOBAL_V050: protocols whitelist \u2192 ['ICMP']",
+      "KB-PATCH: P2-P4 GLOBAL_V041: protocols whitelist \u2192 ['TCP']",
+      "KB-PATCH: P2-P4 GLOBAL_V042: protocols whitelist \u2192 ['TCP']",
+      "KB-PATCH: P2-P4 GLOBAL_V043: protocols whitelist \u2192 ['TCP']",
+      "KB-PATCH: P2-P4 GLOBAL_V044: protocols whitelist \u2192 ['TCP']",
+      "KB-PATCH: P2-P4 GLOBAL_V045: protocols whitelist \u2192 ['TCP']",
+      "KB-PATCH: P2-P4 GLOBAL_V046: protocols whitelist \u2192 ['TCP']",
+      "KB-PATCH: P2-P4 GLOBAL_V047: protocols whitelist \u2192 ['TCP']",
+      "KB-PATCH: P2-P4 GLOBAL_V048: protocols whitelist \u2192 ['UDP']",
+      "KB-PATCH: P2-P4 GLOBAL_V049: protocols whitelist \u2192 ['UDP']",
+      "KB-PATCH: P2-P4 GLOBAL_V051: protocols whitelist \u2192 ['UDP']",
+      "KB-PATCH: P2-P4 GLOBAL_V056: protocols whitelist \u2192 ['SECOC', 'CAN']",
+      "KB-PATCH: P2-P4 GLOBAL_V057: protocols whitelist \u2192 ['SECOC', 'CAN']",
+      "KB-PATCH: P2-P4 GLOBAL_V058: protocols whitelist \u2192 ['SECOC', 'CAN']",
+      "KB-PATCH: P2-P4 GLOBAL_V059: protocols whitelist \u2192 ['SECOC', 'CAN']",
+      "KB-PATCH: P2-P4 GLOBAL_V060: protocols whitelist \u2192 ['SECOC', 'CAN']",
+      "KB-PATCH: P2-P4 GLOBAL_V061: protocols whitelist \u2192 ['SECOC', 'CAN']",
+      "KB-PATCH: P2-P4 GLOBAL_V025: protocols whitelist \u2192 ['ETHERNET', 'MACSEC']",
+      "KB-PATCH: P2-P4 GLOBAL_V026: protocols whitelist \u2192 ['ETHERNET', 'MACSEC']",
+      "KB-PATCH: P2-P4 GLOBAL_V027: protocols whitelist \u2192 ['ETHERNET', 'MACSEC']",
+      "KB-PATCH: P2-P4 GLOBAL_V028: protocols whitelist \u2192 ['ETHERNET', 'MACSEC']",
+      "KB-PATCH: P2-P4 GLOBAL_V029: protocols whitelist \u2192 ['IP']",
+      "KB-PATCH: P2-P4 GLOBAL_V030: protocols whitelist \u2192 ['IP']",
+      "KB-PATCH: P2-P4 GLOBAL_V031: protocols whitelist \u2192 ['IP']",
+      "KB-PATCH: P2-P4 GLOBAL_V021: protocols whitelist \u2192 ['LIN']",
+      "KB-PATCH: P2-P4 GLOBAL_V022: protocols whitelist \u2192 ['LIN']",
+      "KB-PATCH: P2-P4 GLOBAL_V023: protocols whitelist \u2192 ['LIN']",
+      "KB-PATCH: P2-P4 GLOBAL_V024: protocols whitelist \u2192 ['LIN']"
+    ]
+  },
+  "rule_registry": {
+    "CAN": [
+      {
+        "id": "CAN_SEQ_001",
+        "description": "Cyclic messages must appear within expected interval",
+        "logic": "cyclic_window",
+        "params": {
+          "frame_id": "dynamic",
+          "expected_interval_ms": "from_default_cycle_times",
+          "tolerance_percent": 20
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "CAN_SEQ_002",
+        "description": "Event-driven messages must follow triggering condition",
+        "logic": "event_sequence",
+        "params": {
+          "trigger": "specific_signal_change",
+          "response_frame": "event_frame_id",
+          "max_delay_ms": 50
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "CAN_SEQ_003",
+        "description": "Network Management sequence validation",
+        "logic": "nm_state_machine",
+        "params": {
+          "allowed_transitions": [
+            "BusSleep->PrepareBusSleep",
+            "NetworkMode->NormalOperation"
+          ]
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "CAN_V001",
+        "description": "Cyclic Jitter Check",
+        "logic": "jitter",
+        "params": {
+          "threshold_factor": 1.2
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "CAN_V002",
+        "description": "Bus Off Detection",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "bus_off_count",
+          "threshold": 1
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "CAN_V003",
+        "description": "Error Active to Passive Transition",
+        "logic": "state_change",
+        "params": {
+          "from_state": "ERROR_ACTIVE",
+          "to_state": "ERROR_PASSIVE"
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "CAN_V004",
+        "description": "DLC Mismatch (Fixed vs Actual)",
+        "logic": "field_mismatch",
+        "field": "dlc",
+        "reference": "expected_dlc",
+        "severity": "WARNING"
+      },
+      {
+        "id": "CAN_V005",
+        "description": "Stuffing Error Rate Exceeded",
+        "logic": "threshold_comparison",
+        "params": {
+          "metric": "stuffing_error_per_sec",
+          "operator": ">",
+          "value": 10
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "CAN_V006",
+        "description": "Bus Load Warning Threshold",
+        "logic": "threshold_comparison",
+        "params": {
+          "metric": "bus_load_percent",
+          "operator": ">",
+          "value": 60
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "CAN_V007",
+        "description": "Bus Load Critical Threshold",
+        "logic": "threshold_comparison",
+        "params": {
+          "metric": "bus_load_percent",
+          "operator": ">",
+          "value": 80
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "CAN_V008",
+        "description": "ACK Error Detection",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "ack_errors",
+          "threshold": 5,
+          "window_sec": 10
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "CAN_V009",
+        "description": "Form Error Detection",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "form_errors",
+          "threshold": 3
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "CAN_V010",
+        "description": "Bit Error Detection",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "bit_errors",
+          "threshold": 5
+        },
+        "severity": "ERROR"
+      }
+    ],
+    "LIN": [
+      {
+        "id": "LIN_V001",
+        "logic": "pattern_match",
+        "params": {
+          "field": "sync_byte",
+          "expected": "0x55",
+          "negate": true
+        },
+        "severity": "ERROR",
+        "description": "LIN Sync Error (Expected 0x55)"
+      }
+    ],
+    "GLOBAL": [
+      {
+        "id": "DOIP_SEQ_001",
+        "description": "Routing activation request must precede diagnostic messages",
+        "logic": "activation_sequence",
+        "params": {
+          "activation_payload_type": "0x0005",
+          "allowed_after": [
+            "0x0005_response_positive"
+          ],
+          "timeout_s": 5
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "DOIP_SEQ_002",
+        "description": "Vehicle identification request/response pairing",
+        "logic": "request_response",
+        "params": {
+          "request_payload_type": "0x0001",
+          "response_payload_type": "0x0004",
+          "timeout_ms": 2000
+        },
+        "severity": "INFO"
+      },
+      {
+        "id": "DOIP_SEQ_003",
+        "description": "Alive check sequence",
+        "logic": "heartbeat_pair",
+        "params": {
+          "request": "0x0007",
+          "response": "0x0008",
+          "interval_ms": 500
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "ETH_MACSEC_SEQ_001",
+        "description": "Packet numbers must be monotonically increasing",
+        "logic": "sequence_validation",
+        "params": {
+          "field": "packet_number",
+          "allow_wrap": false
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "ETH_V001",
+        "description": "MACsec SecTAG Missing on Secure VLAN",
+        "logic": "field_missing",
+        "field": "macsec_sectag",
+        "_require_context": "_is_macsec_vlan",
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "ETH_V002",
+        "description": "VLAN Tag Mismatch (Expected vs Actual)",
+        "logic": "field_match",
+        "field": "vlan_id",
+        "value": "dynamic",
+        "severity": "WARNING"
+      },
+      {
+        "id": "ETH_V003",
+        "description": "TCP Port Scan Detected",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "unique_dst_ports",
+          "threshold": 10,
+          "window_sec": 5
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "ETH_V004",
+        "description": "UDP Flood",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "udp_pkts_per_sec",
+          "threshold": 20
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "ETH_V005",
+        "description": "Ethernet CRC Error",
+        "logic": "crc_validation",
+        "field": "fcs",
+        "severity": "ERROR"
+      },
+      {
+        "id": "ETH_V006",
+        "description": "Broadcast Storm",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "broadcast_frames_per_sec",
+          "threshold": 100
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "ETH_V007",
+        "description": "Jumbo Frame on Non-Jumbo Interface",
+        "logic": "size_validation",
+        "params": {
+          "frame_size": ">1500",
+          "interface_mtu": 1500
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "ETH_V008",
+        "description": "ARP Spoofing Detected",
+        "logic": "duplicate_detection",
+        "params": {
+          "field": "ip_address",
+          "multiple_macs": true
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "ETH_V009",
+        "description": "LLDP Neighbor Change",
+        "logic": "state_change",
+        "params": {
+          "protocol": "LLDP",
+          "field": "neighbor_system_id"
+        },
+        "severity": "INFO"
+      },
+      {
+        "id": "ETH_V010",
+        "description": "STP Topology Change",
+        "logic": "event_detection",
+        "params": {
+          "protocol": "STP",
+          "event_type": "topology_change"
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "FR_SEQ_001",
+        "description": "Slots must appear in defined cycle and slot order",
+        "logic": "slot_schedule",
+        "params": {
+          "slot_assignment": "known_slot_map",
+          "cycle_repetition": "static"
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "FR_SEQ_002",
+        "description": "Cycle counter must increment consistently",
+        "logic": "counter_sequence",
+        "params": {
+          "field": "cycle_counter",
+          "max_gap": 1,
+          "wrap_at": 64
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "FR_SEQ_003",
+        "description": "Startup frame sequence must be valid",
+        "logic": "startup_validation",
+        "params": {
+          "startup_frames_required": 2,
+          "sync_frames_required": 2
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "SECOC_SEQ_001",
+        "description": "Freshness value must increase monotonically per sender",
+        "logic": "counter_sequence",
+        "params": {
+          "field": "freshness_value",
+          "max_gap": 0
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "SECOC_SEQ_002",
+        "description": "MAC must be present for all authenticated PDUs",
+        "logic": "field_presence",
+        "params": {
+          "required_fields": [
+            "mac"
+          ],
+          "condition": "security_level > 0"
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "SECOC_SEQ_003",
+        "description": "Freshness synchronization after ECU reset",
+        "logic": "sync_detection",
+        "params": {
+          "reset_marker": "freshness_reset_to_zero",
+          "sync_window_ms": 1000
+        },
+        "severity": "INFO"
+      },
+      {
+        "_note": "GLOBAL_V021-V061: Legacy stub rules. Where a concrete field+expected value can be determined they are filled in; otherwise they remain INFO-level stubs pending full parameterisation. Active coverage for these conditions is provided by protocol-specific rules (ETH_V008, SECOC_V001-V006, etc.).",
+        "id": "GLOBAL_V021",
+        "description": "Incorrect sync byte detected (Expected 0x55)",
+        "logic": "field_match",
+        "params": {
+          "field": "sync_byte",
+          "expected": "0x55",
+          "negate": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "LIN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V022",
+        "description": "LIN Frame checksum mismatch",
+        "logic": "field_validation",
+        "params": {
+          "field": "checksum_valid",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "LIN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V023",
+        "description": "Slave did not respond to header",
+        "logic": "timeout",
+        "params": {
+          "request": "LIN_HEADER",
+          "response": "LIN_RESPONSE",
+          "timeout_ms": 100
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "LIN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V024",
+        "description": "Invalid bit timing detected",
+        "logic": "field_validation",
+        "params": {
+          "field": "bit_timing_valid",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "LIN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V025",
+        "description": "Frame on secure channel lacks SecTAG",
+        "logic": "field_missing",
+        "field": "macsec_sectag",
+        "_require_context": "_is_macsec_vlan",
+        "severity": "WARNING",
+        "protocols": [
+          "ETHERNET",
+          "MACSEC"
+        ]
+      },
+      {
+        "id": "GLOBAL_V026",
+        "description": "Integrity Check Value (ICV) validation failed",
+        "logic": "field_match",
+        "params": {
+          "field": "icv_valid",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ETHERNET",
+          "MACSEC"
+        ]
+      },
+      {
+        "id": "GLOBAL_V027",
+        "description": "Packet Number (PN) reuse detected",
+        "logic": "field_match",
+        "params": {
+          "field": "pn_replay",
+          "expected": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ETHERNET",
+          "MACSEC"
+        ]
+      },
+      {
+        "id": "GLOBAL_V028",
+        "description": "Packet Number approaching rollover limit",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "pn_near_rollover",
+          "threshold": 1,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ETHERNET",
+          "MACSEC"
+        ]
+      },
+      {
+        "id": "GLOBAL_V029",
+        "description": "Time-to-live reached zero",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "ttl",
+          "operator": "==",
+          "value": 0
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "IP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V030",
+        "description": "DF bit set but packet too large",
+        "logic": "field_match",
+        "params": {
+          "field": "df_violation",
+          "expected": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "IP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V031",
+        "description": "IP header checksum invalid",
+        "logic": "field_match",
+        "params": {
+          "field": "ip_checksum_valid",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "IP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V032",
+        "description": "Same packet observed multiple times",
+        "logic": "duplicate_detection",
+        "params": {
+          "field": "packet_hash"
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "GLOBAL_V033",
+        "description": "Multiple MACs claiming same IP",
+        "logic": "duplicate_detection",
+        "params": {
+          "field": "ip_address",
+          "multiple_macs": true
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "GLOBAL_V034",
+        "description": "Excessive gratuitous ARP",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "gratuitous_arp_count",
+          "threshold": 10,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ARP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V035",
+        "description": "Malicious ARP replies",
+        "logic": "field_match",
+        "params": {
+          "field": "arp_is_malicious",
+          "expected": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ARP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V036",
+        "description": "Target did not respond to ARP request",
+        "logic": "timeout",
+        "params": {
+          "request": "ARP_REQUEST",
+          "response": "ARP_REPLY",
+          "timeout_ms": 1000
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ARP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V037",
+        "description": "Excessive ICMP traffic (potential DoS)",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "icmp_pps",
+          "threshold": 100,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ICMP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V038",
+        "description": "Oversized ICMP packet",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "icmp_payload_len",
+          "operator": ">",
+          "value": 65535
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ICMP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V039",
+        "description": "ICMP broadcast amplification",
+        "logic": "field_match",
+        "params": {
+          "field": "is_broadcast_icmp",
+          "expected": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ICMP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V040",
+        "description": "Multiple destination unreachable errors",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "icmp_dest_unreachable_count",
+          "threshold": 10,
+          "window_sec": 5
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ICMP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V041",
+        "description": "Excessive SYN packets without completion",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "syn_no_complete_count",
+          "threshold": 50,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V042",
+        "description": "Excessive RST packets",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "tcp_rst_count",
+          "threshold": 20,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V043",
+        "description": "High retransmission percentage",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "retransmission_percent",
+          "operator": ">",
+          "value": 5
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V044",
+        "description": "Sequence number gaps",
+        "logic": "sequence_number",
+        "params": {
+          "field": "tcp_seq",
+          "max_gap": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V045",
+        "description": "Repeated acknowledgments (fast retransmit trigger)",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "duplicate_ack_count",
+          "threshold": 3,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V046",
+        "description": "Receiver window closed for extended period",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "tcp_window_zero_duration_ms",
+          "operator": ">",
+          "value": 5000
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V047",
+        "description": "Too many connections in TIME-WAIT",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "time_wait_count",
+          "threshold": 100,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "TCP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V048",
+        "description": "Excessive UDP traffic (potential DoS)",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "udp_pps",
+          "threshold": 200,
+          "window_sec": 1
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V049",
+        "description": "Large datagrams requiring IP fragmentation",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "udp_payload_len",
+          "operator": ">",
+          "value": 1472
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V050",
+        "description": "ICMP port unreachable responses",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "icmp_port_unreachable_count",
+          "threshold": 5,
+          "window_sec": 5
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "ICMP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V051",
+        "description": "UDP checksum validation failed",
+        "logic": "field_match",
+        "params": {
+          "field": "udp_checksum_valid",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "UDP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V052",
+        "description": "UDS message without routing activation",
+        "logic": "sequence_violation",
+        "params": {
+          "expected_before": "routing_activated",
+          "actual": "UDS_request"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP",
+          "UDS"
+        ]
+      },
+      {
+        "id": "GLOBAL_V053",
+        "description": "Source address not registered",
+        "logic": "field_match",
+        "params": {
+          "field": "src_addr_registered",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V054",
+        "description": "DoIP entity not responding to alive check",
+        "logic": "timeout",
+        "params": {
+          "request": "alive_check_request",
+          "response": "alive_check_response",
+          "timeout_ms": 500
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP",
+          "ETHERNET",
+          "IP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V055",
+        "description": "DoIP version not supported",
+        "logic": "field_match",
+        "params": {
+          "field": "protocol_version",
+          "expected": "0x02",
+          "negate": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "DOIP",
+          "ETHERNET",
+          "IP"
+        ]
+      },
+      {
+        "id": "GLOBAL_V056",
+        "description": "Authenticator (MAC) missing from a protected PDU",
+        "logic": "field_missing",
+        "field": "mac",
+        "_require_context": "_is_secoc_pdu",
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V057",
+        "description": "Freshness Value (FV) length mismatch or out of sequence",
+        "logic": "field_mismatch",
+        "field": "freshness_len",
+        "reference": "expected_freshness_len",
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V058",
+        "description": "The observed MAC length does not match the ARXML policy",
+        "logic": "field_mismatch",
+        "field": "mac_len",
+        "reference": "expected_mac_len",
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V059",
+        "description": "MAC verification failed - possible tampering",
+        "logic": "field_match",
+        "params": {
+          "field": "mac_valid",
+          "expected": false
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V060",
+        "description": "Freshness value indicates replayed message",
+        "logic": "field_match",
+        "params": {
+          "field": "fv_replay_detected",
+          "expected": true
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      },
+      {
+        "id": "GLOBAL_V061",
+        "description": "Freshness counter approaching maximum value",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "freshness_value",
+          "operator": ">",
+          "value": "0xFFFFFFF0"
+        },
+        "severity": "WARNING",
+        "protocols": [
+          "SECOC",
+          "CAN"
+        ]
+      }
+    ],
+    "ARP": [
+      {
+        "id": "ARP_V001",
+        "description": "ARP Request Timeout",
+        "logic": "request_response_timeout",
+        "params": {
+          "request": "ARP_REQUEST",
+          "response": "ARP_REPLY",
+          "timeout_ms": 1000
+        },
+        "severity": "WARNING"
+      },
+      {
+        "_note": "KB-FIX-001: arp_type was not a recognised param for counter_threshold. count_name now points to the field the upstream auditor injects into packet data.",
+        "id": "ARP_V002",
+        "description": "Gratuitous ARP Flood",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "gratuitous_arp_count",
+          "threshold": 10,
+          "window_sec": 5
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "ETH_ARP_SEQ_001",
+        "description": "ARP request must be followed by reply",
+        "logic": "request_response",
+        "params": {
+          "request_op": 1,
+          "response_op": 2,
+          "timeout_ms": 1000
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "ETH_V011",
+        "description": "ARP Spoofing (Cache Poisoning)",
+        "logic": "conflict_detection",
+        "field": "ip_address",
+        "params": {
+          "ip_mac_consistency": false
+        },
+        "severity": "CRITICAL"
+      }
+    ],
+    "TCP": [
+      {
+        "id": "ETH_TCP_SEQ_001",
+        "description": "TCP three-way handshake",
+        "logic": "state_machine",
+        "params": {
+          "states": [
+            "SYN",
+            "SYN-ACK",
+            "ACK"
+          ],
+          "timeout_ms": 5000
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "ETH_TCP_SEQ_002",
+        "description": "Ordered segment delivery and sequence number continuity",
+        "logic": "sequence_number",
+        "params": {
+          "max_out_of_order": 3
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "ETH_TCP_SEQ_003",
+        "description": "TCP connection teardown sequence",
+        "logic": "state_machine",
+        "params": {
+          "states": [
+            "FIN",
+            "ACK",
+            "FIN",
+            "ACK"
+          ],
+          "timeout_ms": 60000
+        },
+        "severity": "INFO"
+      },
+      {
+        "id": "TCP_V001",
+        "description": "TCP SYN Flood",
+        "logic": "frequency_counter",
+        "params": {
+          "threshold": 10,
+          "window_sec": 1
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "TCP_V002",
+        "description": "TCP Reset Attack Detected",
+        "severity": "CRITICAL",
+        "logic": "field_match",
+        "params": {
+          "field": "is_rst",
+          "expected": true
+        }
+      },
+      {
+        "id": "TCP_V003",
+        "description": "TCP Connection Storm / TIME-WAIT Exhaustion",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "syn_count",
+          "threshold": 100,
+          "window_sec": 1
+        },
+        "severity": "CRITICAL"
+      }
+    ],
+    "UDP": [
+      {
+        "id": "ETH_UDP_SEQ_001",
+        "description": "UDP payload may follow any order, but session correlation via (src,dst)",
+        "logic": "correlation",
+        "params": {
+          "correlation_fields": [
+            "src_ip",
+            "dst_ip",
+            "src_port",
+            "dst_port"
+          ]
+        },
+        "severity": "INFO"
+      }
+    ],
+    "SOMEIP": [
+      {
+        "id": "ETH_SOMEIP_SEQ_001",
+        "description": "Service Discovery: OfferService before any request or notification",
+        "logic": "state_machine",
+        "params": {
+          "states": [
+            "OFFERED",
+            "REQUEST",
+            "NOTIFICATION"
+          ],
+          "allowed_transitions": [
+            "OFFERED->REQUEST",
+            "OFFERED->NOTIFICATION"
+          ]
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "ETH_SOMEIP_SEQ_002",
+        "description": "Subscription must be acknowledged",
+        "logic": "request_response",
+        "params": {
+          "request": "SUBSCRIBE",
+          "response": "SUBSCRIBE_ACK",
+          "timeout_ms": 1000
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "ETH_SOMEIP_SEQ_003",
+        "description": "Service offer repetition phase timing",
+        "logic": "timing_pattern",
+        "params": {
+          "initial_offers": 3,
+          "delay_pattern": "exponential_backoff"
+        },
+        "severity": "INFO"
+      },
+      {
+        "id": "SOMEIP_V000",
+        "description": "SOME/IP-SD Flood / High Frequency",
+        "logic": "frequency_counter",
+        "params": {
+          "threshold": 10,
+          "window_sec": 1
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "SOMEIP_V001",
+        "description": "Unauthorized Safety Service Offering",
+        "logic": "field_match",
+        "params": {
+          "field": "service_id",
+          "expected": "0x7777"
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "SOMEIP_V001_SEQ",
+        "description": "Service Not Offered Before Request",
+        "logic": "sequence_violation",
+        "params": {
+          "expected_before": "SD_OFFER_SERVICE",
+          "actual": "SOMEIP_REQUEST"
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "SOMEIP_V002",
+        "description": "Eventgroup Subscription Violation",
+        "logic": "state_transition",
+        "params": {
+          "invalid_transition": [
+            "SUBSCRIBED",
+            "OFFERED"
+          ],
+          "allowed": [
+            "OFFERED",
+            "SUBSCRIBE"
+          ]
+        },
+        "severity": "WARNING"
+      },
+      {
+        "_note": "KB-FIX-004: Original used 'limit' as the threshold key. _eval_threshold looks for 'threshold' or 'value', so 'limit' was silently ignored and the rule never fired. Renamed to 'threshold'.",
+        "id": "SOMEIP_V003",
+        "description": "Return Code Not OK",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "return_code",
+          "operator": ">",
+          "threshold": 0
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "SOMEIP_V004",
+        "description": "Unknown Service Error",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "return_code",
+          "operator": "==",
+          "threshold": 2
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "SOMEIP_V004_VER",
+        "description": "Protocol Version Mismatch",
+        "severity": "ERROR",
+        "logic": "field_comparison",
+        "params": {
+          "field": "protocol_version",
+          "reference": "expected_protocol_version"
+        }
+      },
+      {
+        "id": "SOMEIP_V005",
+        "description": "SOME/IP RPC Error: Timeout (0x06)",
+        "severity": "WARNING",
+        "logic": "field_match",
+        "params": {
+          "field": "return_code",
+          "expected": 6,
+          "operator": "==",
+          "condition_field": "msg_type",
+          "condition_value": 128
+        }
+      },
+      {
+        "id": "SOMEIP_V006",
+        "description": "Message Type Invalid",
+        "logic": "enum_validation",
+        "field": "message_type",
+        "valid_values": [
+          "0x00",
+          "0x01",
+          "0x02",
+          "0x80",
+          "0x81"
+        ],
+        "severity": "ERROR"
+      },
+      {
+        "id": "SOMEIP_V007",
+        "description": "Service Discovery TTL Expired",
+        "logic": "timeout",
+        "params": {
+          "ttl_field": "ttl_ms",
+          "last_offer_timestamp": "dynamic",
+          "timeout_ms": 3000
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "SOMEIP_V008",
+        "description": "Malformed Message",
+        "logic": "return_code_match",
+        "params": {
+          "return_code": "0x09"
+        },
+        "severity": "ERROR"
+      }
+    ],
+    "PTP": [
+      {
+        "id": "ETH_PTP_SEQ_001",
+        "description": "Announce messages must be sent periodically by the grandmaster",
+        "logic": "cyclic_window",
+        "params": {
+          "message_type": "ANNOUNCE",
+          "expected_interval_ms": 1000,
+          "tolerance_percent": 30
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "ETH_PTP_SEQ_002",
+        "description": "Sync message must be followed by Follow_Up within expected interval",
+        "logic": "pair_sequence",
+        "params": {
+          "first": "SYNC",
+          "second": "FOLLOW_UP",
+          "max_delta_ms": 5
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "ETH_PTP_SEQ_003",
+        "description": "Delay_Req must be followed by Delay_Resp",
+        "logic": "request_response",
+        "params": {
+          "request": "DELAY_REQ",
+          "response": "DELAY_RESP",
+          "timeout_ms": 100
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "ETH_PTP_SEQ_004",
+        "description": "PTP message sequence numbers must be monotonic per port and message type",
+        "logic": "sequence_number",
+        "params": {
+          "field": "sequence_id",
+          "max_gap": 0
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "ETH_PTP_SEQ_005",
+        "description": "Grandmaster priority and clock quality must remain stable",
+        "logic": "state_machine",
+        "params": {
+          "field": "grandmaster_priority",
+          "allowed_changes": [
+            "INITIAL",
+            "ELECTION"
+          ]
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "ETH_PTP_SEQ_006",
+        "description": "PTP port state transitions must follow best master clock algorithm",
+        "logic": "state_machine",
+        "params": {
+          "states": [
+            "INITIALIZING",
+            "LISTENING",
+            "MASTER",
+            "SLAVE",
+            "PASSIVE",
+            "UNCALIBRATED",
+            "PRE_MASTER"
+          ],
+          "allowed_transitions": [
+            "INITIALIZING->LISTENING",
+            "LISTENING->MASTER",
+            "LISTENING->SLAVE",
+            "LISTENING->PASSIVE",
+            "SLAVE->UNCALIBRATED",
+            "UNCALIBRATED->SLAVE",
+            "MASTER->LISTENING",
+            "SLAVE->LISTENING"
+          ]
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "ETH_PTP_SEQ_007",
+        "description": "Path delay measurement sequence",
+        "logic": "request_response_pair",
+        "params": {
+          "request": "PDELAY_REQ",
+          "response1": "PDELAY_RESP",
+          "response2": "PDELAY_RESP_FOLLOW_UP",
+          "timeout_ms": 100
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "PTP_V001",
+        "description": "gPTP Sync Jitter Anomaly",
+        "logic": "threshold_comparison",
+        "input": "jitter_us",
+        "operator": ">",
+        "value": 500,
+        "severity": "WARNING"
+      },
+      {
+        "id": "PTP_V002",
+        "description": "Follow_Up Timeout After Sync",
+        "logic": "pair_timeout",
+        "params": {
+          "request": "SYNC",
+          "response": "FOLLOW_UP",
+          "timeout_ms": 5
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "PTP_V003",
+        "description": "Announce Message Timeout",
+        "logic": "cyclic_timeout",
+        "params": {
+          "message_type": "ANNOUNCE",
+          "timeout_ms": 3000
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "PTP_V004",
+        "description": "Grandmaster Change Detected",
+        "logic": "field_change",
+        "params": {
+          "field": "grandmaster_id"
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "PTP_V005",
+        "description": "Delay Response Timeout",
+        "logic": "request_response_timeout",
+        "params": {
+          "request": "DELAY_REQ",
+          "response": "DELAY_RESP",
+          "timeout_ms": 100
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "PTP_V006",
+        "description": "Sequence ID Discontinuity",
+        "logic": "sequence_gap",
+        "params": {
+          "field": "sequence_id",
+          "max_gap": 1
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "PTP_V007",
+        "description": "Port State Transition Invalid",
+        "logic": "state_machine_violation",
+        "params": {
+          "field": "port_state",
+          "allowed_transitions": "bmca_rules"
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "PTP_V008",
+        "description": "Sync Interval Violation",
+        "logic": "cyclic_violation",
+        "params": {
+          "message_type": "SYNC",
+          "expected_interval_ms": 125,
+          "tolerance_percent": 25
+        },
+        "severity": "WARNING"
+      }
+    ],
+    "UDS": [
+      {
+        "id": "UDS_SEQ_001",
+        "description": "Security access must be unlocked before protected services",
+        "logic": "state_machine",
+        "params": {
+          "required_state": "SECURITY_UNLOCKED",
+          "protected_services": [
+            "0x22",
+            "0x2E",
+            "0x31",
+            "0x34",
+            "0x35",
+            "0x36"
+          ],
+          "unlock_service": "0x27"
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "UDS_SEQ_002",
+        "description": "TesterPresent must be sent periodically to maintain session",
+        "logic": "heartbeat",
+        "params": {
+          "service": "0x3E",
+          "max_interval_ms": 5000
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "UDS_SEQ_003",
+        "description": "Diagnostic session change must be acknowledged",
+        "logic": "request_response",
+        "params": {
+          "request": "0x10",
+          "response_positive": "0x50",
+          "timeout_ms": 50
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "UDS_SEQ_004",
+        "description": "Security access seed-key sequence",
+        "logic": "pair_sequence",
+        "params": {
+          "first": "0x27_odd (request_seed)",
+          "second": "0x27_even (send_key)",
+          "timeout_s": 5
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "UDS_SEQ_005",
+        "description": "Memory download/upload sequence",
+        "logic": "state_machine",
+        "params": {
+          "states": [
+            "RequestDownload/Upload",
+            "TransferData",
+            "RequestTransferExit"
+          ],
+          "strict_order": true
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "UDS_V001",
+        "description": "NRC Negative Response Monitoring",
+        "logic": "field_match",
+        "field": "nrc_byte",
+        "value": "dynamic",
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "UDS_V002",
+        "description": "Security Access Timeout Control",
+        "logic": "sequence_timeout",
+        "params": {
+          "start_sid": "0x27",
+          "end_sid": "0x67",
+          "timeout_s": 5.0
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "UDS_V003",
+        "description": "P2 / P2* Timing Violation",
+        "logic": "timing_violation",
+        "params": {
+          "max_p2_ms": 100,
+          "max_p2star_ms": 5000,
+          "request": "any",
+          "response": "any"
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "UDS_V004",
+        "description": "Security Access Excessive Attempts",
+        "logic": "frequency_counter",
+        "params": {
+          "threshold": 3,
+          "window_sec": 10
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "UDS_V005",
+        "description": "Session Drop (Missing TesterPresent)",
+        "logic": "timeout",
+        "params": {
+          "service": "0x3E",
+          "timeout_s": 5
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "UDS_V006",
+        "description": "Invalid SubFunction for Session",
+        "logic": "field_match",
+        "field": "subfunction",
+        "value": "dynamic",
+        "severity": "WARNING"
+      },
+      {
+        "id": "UDS_V007",
+        "description": "Suppress Positive Response Incorrectly Used",
+        "logic": "bit_check",
+        "params": {
+          "field": "subfunction",
+          "bit": 7,
+          "allowed_services": [
+            "0x10",
+            "0x11",
+            "0x3E",
+            "0x28"
+          ]
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "UDS_V008",
+        "description": "Invalid DID Requested",
+        "logic": "range_validation",
+        "params": {
+          "service": "0x22",
+          "did_ranges": "known_did_list"
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "UDS_V009",
+        "description": "Transfer Data Block Sequence Error",
+        "logic": "sequence_validation",
+        "params": {
+          "service": "0x36",
+          "block_sequence_counter": "monotonic"
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "UDS_V010",
+        "description": "ECU Reset Without Session Change",
+        "logic": "sequence_validation",
+        "params": {
+          "service": "0x11",
+          "required_session": "!= 0x01"
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "UDS_V011",
+        "description": "Security Access Brute Force",
+        "logic": "frequency_counter",
+        "params": {
+          "threshold": 5,
+          "window_sec": 1,
+          "input": "sid",
+          "trigger": 39
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "UDS_V012",
+        "description": "State/Session Violation: Illegal Service in Programming",
+        "logic": "field_match",
+        "params": {
+          "field": "service",
+          "value": "0x27",
+          "allowed_sessions": [
+            "0x01",
+            "0x03"
+          ]
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "UDS_V013",
+        "description": "NRC 0x24: Request Sequence Error",
+        "severity": "WARNING",
+        "logic": "field_match",
+        "params": {
+          "field": "nrc",
+          "expected": "0x24"
+        }
+      },
+      {
+        "id": "UDS_V014",
+        "description": "NRC 0x22: Conditions Not Correct",
+        "severity": "INFO",
+        "logic": "field_match",
+        "params": {
+          "field": "nrc",
+          "expected": "0x22"
+        }
+      },
+      {
+        "id": "UDS_V015",
+        "description": "NRC 0x33: Security Access Denied",
+        "severity": "WARNING",
+        "logic": "field_match",
+        "params": {
+          "field": "nrc",
+          "expected": "0x33"
+        }
+      }
+    ],
+    "ISO_TP": [
+      {
+        "id": "TP_SEQ_001",
+        "description": "Single frame or multi-frame sequence must be complete",
+        "logic": "state_machine",
+        "params": {
+          "states": [
+            "SF",
+            "FF",
+            "FC",
+            "CF"
+          ],
+          "allowed_transitions": [
+            "SF->END",
+            "FF->FC",
+            "FC->CF",
+            "CF->CF",
+            "CF->END"
+          ]
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "TP_SEQ_002",
+        "description": "Consecutive frame sequence numbers must be monotonic",
+        "logic": "sequence_number",
+        "params": {
+          "field": "cf_index",
+          "max_gap": 1,
+          "wrap_limit": 16
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "TP_SEQ_003",
+        "description": "Flow control must follow first frame",
+        "logic": "pair_sequence",
+        "params": {
+          "first": "FF",
+          "second": "FC",
+          "timeout_ms": 100
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "TP_V001",
+        "description": "Flow Control Timeout",
+        "logic": "timeout",
+        "params": {
+          "expected_frame": "FlowControl",
+          "timeout_ms": 100
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "TP_V002",
+        "description": "STmin Violation",
+        "logic": "threshold_comparison",
+        "params": {
+          "metric": "cf_interval_ms",
+          "operator": "<",
+          "value": "requested_stmin_ms"
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "TP_V003",
+        "description": "Consecutive Frame Missing",
+        "logic": "sequence_violation",
+        "params": {
+          "expected_sequence": "CF[1..n]",
+          "missing_threshold": 2
+        },
+        "severity": "ERROR"
+      },
+      {
+        "_note": "KB-FIX-003: fc_wait_count was used as a key name but _eval_counter_threshold reads params.count_name. Restructured so count_name points to the auditor-injected field name.",
+        "id": "TP_V004",
+        "description": "Flow Control WAIT Overflow",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "fc_wait_count",
+          "threshold": 3
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "TP_V005",
+        "description": "Invalid PCI Type",
+        "logic": "enum_validation",
+        "field": "pci_type",
+        "valid_values": [
+          "SF",
+          "FF",
+          "CF",
+          "FC"
+        ],
+        "severity": "ERROR"
+      },
+      {
+        "id": "TP_V006",
+        "description": "Sequence Number Rollover Error",
+        "logic": "sequence_validation",
+        "params": {
+          "sn_field": "cf_sequence",
+          "max_value": 15,
+          "wrap_expected": true
+        },
+        "severity": "WARNING"
+      }
+    ],
+    "ISAKMP": [
+      {
+        "id": "IKE_V001",
+        "description": "Handshake Init Storming",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "init_retries",
+          "threshold": 5
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "IKE_V002",
+        "description": "IKE_AUTH Timeout",
+        "logic": "timeout",
+        "params": {
+          "exchange_type": "IKE_AUTH",
+          "timeout_ms": 2000
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "IKE_V003",
+        "description": "Invalid Payload Type",
+        "logic": "enum_validation",
+        "params": {
+          "field": "payload_type",
+          "valid_values": "ike_payload_types"
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "ISAKMP_SEQ_001",
+        "description": "IKE Phase 1 exchange sequence",
+        "logic": "state_machine",
+        "params": {
+          "exchanges": [
+            "IKE_SA_INIT",
+            "IKE_AUTH"
+          ],
+          "timeout_s": 30
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "ISAKMP_SEQ_002",
+        "description": "IKE Phase 2 child SA establishment",
+        "logic": "request_response",
+        "params": {
+          "request": "CREATE_CHILD_SA",
+          "response": "CREATE_CHILD_SA_RESP",
+          "timeout_s": 30
+        },
+        "severity": "ERROR"
+      }
+    ],
+    "CAN_FD": [
+      {
+        "id": "CANFD_V001",
+        "description": "BRS Flag Inconsistency",
+        "logic": "field_validation",
+        "field": "brs",
+        "expected": "consistent_with_data_phase",
+        "severity": "ERROR"
+      },
+      {
+        "id": "CANFD_V002",
+        "description": "ESI Error State Indicator Active",
+        "logic": "field_match",
+        "field": "esi",
+        "value": 1,
+        "severity": "WARNING"
+      },
+      {
+        "id": "CANFD_V003",
+        "description": "Invalid DLC for CAN FD",
+        "logic": "range_check",
+        "field": "dlc",
+        "valid_values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          16,
+          20,
+          24,
+          32,
+          48,
+          64
+        ],
+        "severity": "ERROR"
+      },
+      {
+        "id": "CANFD_V004",
+        "description": "Data Phase Bitrate Mismatch",
+        "logic": "timing_validation",
+        "params": {
+          "expected_bitrate": "data_bitrate_config",
+          "tolerance_percent": 5
+        },
+        "severity": "ERROR"
+      }
+    ],
+    "FLEXRAY": [
+      {
+        "id": "FR_V001",
+        "description": "Cycle Counter Out of Sync",
+        "logic": "threshold_comparison",
+        "params": {
+          "cycle_diff_max": 2,
+          "operator": ">",
+          "value": 2
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "FR_V002",
+        "description": "Slot Timing Violation",
+        "logic": "timing_jitter",
+        "params": {
+          "slot_id": "dynamic",
+          "max_jitter_us": 50
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "FR_V003",
+        "description": "Missing Sync Frame",
+        "logic": "timeout",
+        "params": {
+          "frame_id": "sync_frame_id",
+          "timeout_cycles": 5,
+          "timeout_ms": 25
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "FR_V004",
+        "description": "Header CRC Error",
+        "logic": "crc_validation",
+        "field": "header_crc",
+        "severity": "ERROR"
+      },
+      {
+        "id": "FR_V005",
+        "description": "Frame CRC Error",
+        "logic": "crc_validation",
+        "field": "frame_crc",
+        "severity": "ERROR"
+      },
+      {
+        "id": "FR_V006",
+        "description": "Startup Frame Missing",
+        "logic": "sequence_validation",
+        "params": {
+          "required_frame": "startup",
+          "phase": "network_startup"
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "FR_V007",
+        "description": "Clock Synchronization Drift",
+        "logic": "threshold_comparison",
+        "params": {
+          "metric": "clock_offset_us",
+          "operator": ">",
+          "value": 100
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "FR_V008",
+        "description": "Dynamic Segment Overflow",
+        "logic": "slot_count_validation",
+        "params": {
+          "max_dynamic_slots": "configuration_dependent"
+        },
+        "severity": "ERROR"
+      }
+    ],
+    "DOIP": [
+      {
+        "id": "DOIP_V001",
+        "description": "Routing Activation Missing Before UDS",
+        "logic": "sequence_violation",
+        "params": {
+          "expected_before": "routing_activated",
+          "actual": "UDS_request"
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "DOIP_V002",
+        "description": "Vehicle Identification Request Flood",
+        "logic": "frequency_counter",
+        "params": {
+          "threshold": 10,
+          "window_sec": 1
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "DOIP_V003",
+        "description": "Reserved Header Byte Violation",
+        "logic": "field_match",
+        "params": {
+          "field": "reserved_violation",
+          "expected": true
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "DOIP_V003_LEN",
+        "description": "Invalid Payload Length",
+        "severity": "WARNING",
+        "logic": "field_mismatch",
+        "params": {
+          "field": "payload_len",
+          "reference": "header_payload_len"
+        }
+      },
+      {
+        "id": "DOIP_V004",
+        "description": "Protocol Version Mismatch",
+        "logic": "field_match",
+        "field": "protocol_version",
+        "expected": "0x02",
+        "negate": true,
+        "severity": "ERROR"
+      },
+      {
+        "id": "DOIP_V005",
+        "description": "Alive Check Timeout",
+        "logic": "timeout",
+        "params": {
+          "request": "alive_check_request",
+          "response": "alive_check_response",
+          "timeout_ms": 500
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "DOIP_V006",
+        "description": "Routing Activation Denied",
+        "logic": "field_match",
+        "params": {
+          "field": "response_code",
+          "expected": "0x10",
+          "negate": true
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "DOIP_V007",
+        "description": "Diagnostic Message NACK",
+        "logic": "payload_type_match",
+        "params": {
+          "payload_type": "0x8003"
+        },
+        "severity": "WARNING"
+      },
+      {
+        "_note": "KB-FIX-007: New rule for NACK code 0x04 (invalid payload length in header). Previously had no dedicated detection.",
+        "id": "DOIP_V008",
+        "description": "DoIP Generic Header NACK - Invalid Payload Length",
+        "logic": "field_match",
+        "params": {
+          "field": "nack_code",
+          "expected": "0x04"
+        },
+        "severity": "WARNING"
+      }
+    ],
+    "SECOC": [
+      {
+        "_note": "KB-FIX-008: field_missing on 'mac' fires on all non-SecOC packets unless the interpreter guards on _is_secoc_pdu. The _require_context annotation is here for documentation; enforcement is in _eval_field_missing.",
+        "id": "SECOC_V001",
+        "description": "Missing MAC in Protected PDU",
+        "logic": "field_missing",
+        "field": "mac",
+        "_require_context": "_is_secoc_pdu",
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "SECOC_V002",
+        "description": "Freshness Value Out of Sync",
+        "logic": "threshold_comparison",
+        "params": {
+          "expected_range": "known_freshness_window",
+          "operator": "out_of_range"
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "SECOC_V003",
+        "description": "Replay Attack (Same MAC/FV)",
+        "logic": "pattern_match",
+        "params": {
+          "duplicate_mac_fv": true,
+          "window_ms": 1000
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "SECOC_V004",
+        "description": "MAC Authentication Failed",
+        "logic": "mac_verification",
+        "params": {
+          "algorithm": "CMAC-AES-128"
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "SECOC_V005",
+        "description": "Freshness Counter Approaching Max",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "freshness_value",
+          "operator": ">",
+          "value": "0xFFFFFFF0"
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "SECOC_V006",
+        "description": "MAC Length Mismatch",
+        "logic": "length_validation",
+        "params": {
+          "field": "mac",
+          "expected_length_bits": "config_dependent"
+        },
+        "severity": "ERROR"
+      }
+    ],
+    "MACSEC": [
+      {
+        "id": "MACSEC_V001",
+        "description": "ICV Validation Failed",
+        "logic": "icv_check",
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "MACSEC_V002",
+        "description": "Packet Number Replay",
+        "logic": "replay_detection",
+        "params": {
+          "pn_window": 64
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "MACSEC_V003",
+        "description": "Packet Number Approaching Exhaustion",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "packet_number",
+          "operator": ">",
+          "value": 4026531840
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "MACSEC_V004",
+        "description": "Secure Channel Identifier Mismatch",
+        "logic": "field_validation",
+        "params": {
+          "field": "sci",
+          "expected": "config_value"
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "MACSEC_V005",
+        "description": "Unsupported Cipher Suite",
+        "logic": "enum_validation",
+        "params": {
+          "field": "cipher_suite",
+          "supported": [
+            "GCM-AES-128",
+            "GCM-AES-256"
+          ]
+        },
+        "severity": "ERROR"
+      }
+    ],
+    "IPSEC": [
+      {
+        "id": "IPSEC_V001",
+        "description": "ESP Sequence Number Desync",
+        "logic": "sequence_validation",
+        "params": {
+          "protocol": "ESP",
+          "field": "sequence_number",
+          "window_size": 64
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "IPSEC_V002",
+        "description": "SA Negotiation Timeout",
+        "logic": "timeout",
+        "params": {
+          "phase": "IKE_SA_INIT",
+          "timeout_s": 30
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "IPSEC_V003",
+        "description": "Authentication Failed",
+        "logic": "hmac_validation",
+        "params": {
+          "algorithm": "HMAC-SHA256"
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "IPSEC_V004",
+        "description": "Decryption Failed",
+        "logic": "decryption_validation",
+        "params": {
+          "algorithm": "AES-GCM"
+        },
+        "severity": "CRITICAL"
+      }
+    ],
+    "TLS": [
+      {
+        "id": "TLS_V001",
+        "description": "Handshake Failed",
+        "logic": "alert_detection",
+        "params": {
+          "alert_level": "fatal"
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "TLS_V002",
+        "description": "Weak Cipher Suite Negotiated",
+        "logic": "enum_validation",
+        "params": {
+          "field": "cipher_suite",
+          "weak_ciphers": [
+            "TLS_RSA_*",
+            "DES",
+            "3DES",
+            "RC4"
+          ]
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "TLS_V003",
+        "description": "Certificate Validation Failed",
+        "logic": "cert_validation",
+        "params": {
+          "check_expiry": true,
+          "check_chain": true,
+          "check_revocation": false
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "TLS_V004",
+        "description": "Protocol Version Downgrade",
+        "logic": "version_check",
+        "params": {
+          "min_version": "TLS 1.2"
+        },
+        "severity": "WARNING"
+      }
+    ],
+    "TSN": [
+      {
+        "id": "TSN_V001",
+        "description": "Scheduled Traffic Outside Window",
+        "logic": "timing_validation",
+        "params": {
+          "protocol": "802.1Qbv",
+          "check_gate_state": true
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "TSN_V002",
+        "description": "Frame Preemption Error",
+        "logic": "preemption_validation",
+        "params": {
+          "protocol": "802.1Qbu"
+        },
+        "severity": "ERROR"
+      },
+      {
+        "id": "TSN_V003",
+        "description": "Stream Reservation Failure",
+        "logic": "srp_validation",
+        "params": {
+          "protocol": "802.1Qat"
+        },
+        "severity": "WARNING"
+      }
+    ],
+    "ICMP": [
+      {
+        "_note": "KB-FIX-002: Added count_name so _eval_counter_threshold can find the correct field in packet data. icmp_type is metadata for the auditor, not the counter field name.",
+        "id": "ICMP_V001",
+        "description": "ICMP Flood",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "icmp_echo_count",
+          "icmp_type": 8,
+          "threshold": 100,
+          "window_sec": 1
+        },
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "ICMP_V002",
+        "description": "Destination Unreachable Rate",
+        "logic": "counter_threshold",
+        "params": {
+          "count_name": "icmp_unreachable_count",
+          "icmp_type": 3,
+          "threshold": 10,
+          "window_sec": 5
+        },
+        "severity": "WARNING"
+      },
+      {
+        "id": "ICMP_V003",
+        "description": "Oversized ICMP Packet",
+        "logic": "size_validation",
+        "params": {
+          "max_size": 65535
+        },
+        "severity": "WARNING"
+      }
+    ],
+    "IP": [
+      {
+        "id": "IP_V001",
+        "logic": "threshold_comparison",
+        "params": {
+          "field": "ttl",
+          "operator": "==",
+          "value": 0
+        },
+        "severity": "WARNING",
+        "description": "Time-to-live reached zero"
+      },
+      {
+        "id": "IP_V002",
+        "logic": "pattern_match",
+        "params": {
+          "field": "flags_df",
+          "expected": 1
+        },
+        "severity": "WARNING",
+        "description": "DF bit set violation"
+      },
+      {
+        "id": "IP_V003",
+        "logic": "checksum_validation",
+        "params": {},
+        "severity": "ERROR",
+        "description": "IP header checksum invalid"
+      }
+    ]
+  },
+  "port_mappings": {
+    "13400": "DoIP",
+    "30490": "SOME/IP",
+    "30501": "SOME/IP",
+    "3490": "DLT",
+    "10001": "XCP",
+    "10002": "FlexRay",
+    "10003": "LIN",
+    "53": "DNS",
+    "80": "HTTP",
+    "443": "HTTPS",
+    "22": "SSH",
+    "123": "NTP"
+  },
+  "asil_mapping": {
+    "_note": "KB-FIX-005: All keys normalised to UPPERCASE to match rule_id prefix extraction (e.g. DOIP_V001 -> proto='DOIP'). Mixed-case originals (DoIP, SecOC, MACsec, IPsec, FR) caused silent ASIL downgrade to QM for every finding from those protocols.",
+    "UDS": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "DOIP": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "SOMEIP": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "CAN": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "SECOC": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "PTP": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "TLS": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "IPSEC": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "MACSEC": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "ARP": {
+      "CRITICAL": "ASIL-B",
+      "ERROR": "ASIL-A",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "ICMP": {
+      "CRITICAL": "ASIL-A",
+      "ERROR": "QM",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "TCP": {
+      "CRITICAL": "ASIL-A",
+      "ERROR": "QM",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "UDP": {
+      "CRITICAL": "ASIL-A",
+      "ERROR": "QM",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "ETH": {
+      "CRITICAL": "ASIL-B",
+      "ERROR": "ASIL-A",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "FLEXRAY": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "FR": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "LIN": {
+      "CRITICAL": "ASIL-B",
+      "ERROR": "ASIL-A",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "CANFD": {
+      "CRITICAL": "ASIL-D",
+      "ERROR": "ASIL-B",
+      "WARNING": "ASIL-A",
+      "INFO": "QM"
+    },
+    "ISO_TP": {
+      "CRITICAL": "ASIL-B",
+      "ERROR": "ASIL-A",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "TP": {
+      "CRITICAL": "ASIL-B",
+      "ERROR": "ASIL-A",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "IKE": {
+      "CRITICAL": "ASIL-A",
+      "ERROR": "QM",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "ISAKMP": {
+      "CRITICAL": "ASIL-A",
+      "ERROR": "QM",
+      "WARNING": "QM",
+      "INFO": "QM"
+    },
+    "GLOBAL": {
+      "CRITICAL": "ASIL-B",
+      "ERROR": "ASIL-A",
+      "WARNING": "QM",
+      "INFO": "QM"
+    }
+  },
+  "thresholds": {
+    "arp_gratuitous_per_sec": 10,
+    "icmp_per_sec": 100,
+    "icmp_echo_per_sec": 50,
+    "syn_per_sec": 50,
+    "rst_per_sec": 20,
+    "time_wait_max": 100,
+    "udp_per_sec": 200,
+    "udp_pkts_per_sec": 20,
+    "broadcast_frames_per_sec": 100,
+    "unique_dst_ports": 10,
+    "macsec_pn_rollover": 4026531840
+  },
+  "attack_patterns": {
+    "description": "Common automotive network attack signatures",
+    "patterns": {
+      "fuzzing_attack": {
+        "indicators": [
+          "Rapid DLC changes on same CAN ID",
+          "Random payload patterns",
+          "High variance in message content"
+        ],
+        "severity": "HIGH"
+      },
+      "replay_attack": {
+        "indicators": [
+          "Identical message content repeated",
+          "SecOC freshness value reuse",
+          "Timestamp inconsistencies"
+        ],
+        "severity": "CRITICAL"
+      },
+      "dos_attack": {
+        "indicators": [
+          "Bus load > 90%",
+          "Message flood from single source",
+          "Error frame storm"
+        ],
+        "severity": "CRITICAL"
+      },
+      "masquerade_attack": {
+        "indicators": [
+          "Same CAN ID from multiple sources",
+          "MAC address spoofing",
+          "UDS diagnostic requests from unauthorized tester"
+        ],
+        "severity": "CRITICAL"
+      },
+      "mitm_attack": {
+        "indicators": [
+          "Gateway message modification",
+          "Unexpected routing changes",
+          "ARP spoofing patterns"
+        ],
+        "severity": "CRITICAL"
+      },
+      "diagnostic_exploit": {
+        "indicators": [
+          "Rapid security access attempts",
+          "Programming session activation in driving condition",
+          "Memory dump requests"
+        ],
+        "severity": "HIGH"
+      }
+    }
+  },
+  "compliance_standards": {
+    "description": "Automotive cybersecurity and functional safety standards",
+    "standards": {
+      "ISO_21434": {
+        "title": "Road vehicles - Cybersecurity engineering",
+        "scope": "Cybersecurity risk management for automotive systems"
+      },
+      "SAE_J3061": {
+        "title": "Cybersecurity Guidebook for Cyber-Physical Vehicle Systems",
+        "scope": "Cybersecurity best practices"
+      },
+      "ISO_26262": {
+        "title": "Road vehicles - Functional safety",
+        "scope": "Safety lifecycle for automotive E/E systems"
+      },
+      "UNECE_WP29_R155": {
+        "title": "Uniform provisions concerning cybersecurity and software update management",
+        "scope": "Regulatory cybersecurity requirements"
+      },
+      "AUTOSAR_SecOC": {
+        "title": "Secure Onboard Communication",
+        "scope": "Message authentication framework"
+      },
+      "ISO_14229": {
+        "title": "Unified Diagnostic Services (UDS)",
+        "scope": "Diagnostic protocol standard"
+      },
+      "ISO_13400": {
+        "title": "Diagnostics over IP (DoIP)",
+        "scope": "IP-based diagnostic communication"
+      },
+      "IEEE_802_1AE": {
+        "title": "MAC Security (MACsec)",
+        "scope": "Ethernet layer 2 security"
+      }
+    }
+  },
+  "iso_specs": {
+    "L2": {
+      "can": {
+        "description": "ISO 11898 CAN baseline configurations",
+        "default_cycle_times": {
+          "0x123": {
+            "cycle_ms": 10,
+            "dlc": 8,
+            "name": "EngineData"
+          },
+          "0x456": {
+            "cycle_ms": 20,
+            "dlc": 8,
+            "name": "Transmission"
+          },
+          "0x789": {
+            "cycle_ms": 100,
+            "dlc": 6,
+            "name": "ChassisCtrl"
+          }
+        }
+      }
+    },
+    "L4": {
+      "doip": {
+        "nrc_codes": {
+          "0x10": {
+            "meaning": "General Reject"
+          },
+          "0x22": {
+            "meaning": "Conditions Not Correct"
+          },
+          "0x31": {
+            "meaning": "Request Out of Range"
+          },
+          "0x33": {
+            "meaning": "Security Access Denied"
+          },
+          "0x7F": {
+            "meaning": "Service Not Supported"
+          }
+        }
+      }
+    }
+  }
+}

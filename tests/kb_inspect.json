@@ -1,0 +1,274 @@
+{
+  "top_keys": [
+    "iso_layers",
+    "protocols",
+    "expert_highlights",
+    "methodology",
+    "port_mappings",
+    "asil_mapping",
+    "active_rules",
+    "sequence_validation",
+    "attack_patterns",
+    "compliance_standards"
+  ],
+  "active_rules_keys": [
+    "CAN",
+    "CAN_FD",
+    "LIN",
+    "FlexRay",
+    "DoIP",
+    "SOMEIP",
+    "UDS",
+    "SecOC",
+    "ISO_TP",
+    "PTP",
+    "MACsec",
+    "IPsec",
+    "ISAKMP",
+    "TLS",
+    "TSN",
+    "ARP",
+    "ICMP"
+  ],
+  "protocols_keys": [
+    "TCP",
+    "UDP",
+    "ISO_TP",
+    "CAN",
+    "CAN_FD",
+    "LIN",
+    "FlexRay",
+    "Ethernet",
+    "UDS",
+    "SOMEIP",
+    "DoIP",
+    "ISAKMP",
+    "IPsec",
+    "MACSEC",
+    "PTP",
+    "SecOC",
+    "AVB_AVTP"
+  ],
+  "iso_layers_keys": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L7"
+  ],
+  "sequence_val_keys": [
+    "CAN",
+    "LIN",
+    "FlexRay",
+    "Ethernet",
+    "DoIP",
+    "UDS",
+    "ISO_TP",
+    "SecOC",
+    "ISAKMP"
+  ],
+  "port_mappings": {
+    "13400": "DoIP",
+    "30490": "SOME/IP",
+    "30501": "SOME/IP",
+    "3490": "DLT",
+    "10001": "XCP",
+    "53": "DNS",
+    "80": "HTTP",
+    "443": "HTTPS",
+    "22": "SSH",
+    "123": "NTP"
+  },
+  "active_rules_counts": {
+    "CAN": 10,
+    "CAN_FD": 4,
+    "LIN": 7,
+    "FlexRay": 8,
+    "DoIP": 7,
+    "SOMEIP": 9,
+    "UDS": 11,
+    "SecOC": 6,
+    "ISO_TP": 6,
+    "PTP": 8,
+    "MACsec": 5,
+    "IPsec": 4,
+    "ISAKMP": 3,
+    "TLS": 4,
+    "TSN": 3,
+    "ARP": 3,
+    "ICMP": 3
+  },
+  "protocols_struct": {
+    "TCP": {
+      "keys": [
+        "flood_threshold",
+        "scan_threshold",
+        "large_pkt_threshold",
+        "retransmission_threshold_percent",
+        "window_size_min",
+        "syn_timeout_ms"
+      ],
+      "has_rules": false
+    },
+    "UDP": {
+      "keys": [
+        "flood_threshold",
+        "packet_loss_threshold_percent",
+        "fragmentation_threshold"
+      ],
+      "has_rules": false
+    },
+    "ISO_TP": {
+      "keys": [
+        "fc_timeout_ms",
+        "st_min_violation_percent",
+        "max_flow_wait",
+        "default_st_min",
+        "max_cf_per_block",
+        "default_block_size"
+      ],
+      "has_rules": false
+    },
+    "CAN": {
+      "keys": [
+        "bus_load_warning_percent",
+        "bus_load_critical_percent",
+        "error_passive_threshold",
+        "bus_off_threshold",
+        "stuffing_error_threshold"
+      ],
+      "has_rules": false
+    },
+    "CAN_FD": {
+      "keys": [
+        "brs_error_check",
+        "esi_error_active_threshold",
+        "padding_byte",
+        "max_dlc",
+        "arbitration_bitrate",
+        "data_bitrate_max"
+      ],
+      "has_rules": false
+    },
+    "LIN": {
+      "keys": [
+        "sync_byte",
+        "break_delimiter_min",
+        "interbyte_space_max",
+        "response_timeout_ms"
+      ],
+      "has_rules": false
+    },
+    "FlexRay": {
+      "keys": [
+        "max_payload_bytes",
+        "cycle_duration_us",
+        "static_slot_duration_us",
+        "max_clock_drift_ppm"
+      ],
+      "has_rules": false
+    },
+    "Ethernet": {
+      "keys": [
+        "mtu_default",
+        "jumbo_frame_size",
+        "broadcast_storm_threshold",
+        "arp_rate_limit"
+      ],
+      "has_rules": false
+    },
+    "UDS": {
+      "keys": [
+        "security_timeout_s",
+        "session_timeout_s",
+        "tester_present_interval_ms",
+        "p2_server_max_ms",
+        "p2_star_server_max_ms",
+        "security_access_max_attempts"
+      ],
+      "has_rules": false
+    },
+    "SOMEIP": {
+      "keys": [
+        "initial_delay_min_ms",
+        "initial_delay_max_ms",
+        "repetitions_base_delay_ms",
+        "repetitions_max",
+        "ttl_default_ms",
+        "cyclic_offer_delay_ms"
+      ],
+      "has_rules": false
+    },
+    "DoIP": {
+      "keys": [
+        "tcp_port",
+        "udp_port",
+        "alive_check_interval_ms",
+        "general_inactivity_time_ms",
+        "initial_inactivity_time_ms",
+        "protocol_version"
+      ],
+      "has_rules": false
+    },
+    "ISAKMP": {
+      "keys": [
+        "max_init_retries",
+        "auth_timeout_ms",
+        "phase1_timeout_s",
+        "phase2_timeout_s"
+      ],
+      "has_rules": false
+    },
+    "IPsec": {
+      "keys": [
+        "esp_protocol",
+        "ah_protocol",
+        "encryption_algorithms",
+        "authentication_algorithms",
+        "replay_window_size"
+      ],
+      "has_rules": false
+    },
+    "MACSEC": {
+      "keys": [
+        "pn_exhaustion_warning",
+        "sci_length_bytes",
+        "confidentiality_offset",
+        "key_rotation_threshold"
+      ],
+      "has_rules": false
+    },
+    "PTP": {
+      "keys": [
+        "sync_interval_ms",
+        "announce_interval_ms",
+        "delay_req_interval_ms",
+        "max_sync_jitter_us",
+        "announce_timeout_ms",
+        "domain_number_default",
+        "follow_up_correction_ns"
+      ],
+      "has_rules": false
+    },
+    "SecOC": {
+      "keys": [
+        "mac_length_bits_default",
+        "freshness_length_bits_default",
+        "auth_algorithm",
+        "freshness_sync_tolerance"
+      ],
+      "has_rules": false
+    },
+    "AVB_AVTP": {
+      "keys": [
+        "description",
+        "stream_reservation_protocol",
+        "forwarding_and_queuing",
+        "timing_sync",
+        "max_transit_delay_us",
+        "bandwidth_reservation_percent"
+      ],
+      "has_rules": false
+    }
+  }
+}

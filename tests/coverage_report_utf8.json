@@ -1,0 +1,4201 @@
+﻿{
+  "passed": 201,
+  "failed": 183,
+  "details": [
+    {
+      "pcap": "FAIL_ARP_V001.pcap",
+      "rule_id": "ARP_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ARP_V001 NOT detected in FAIL scenario! Found: []",
+      "triggered_rules": []
+    },
+    {
+      "pcap": "FAIL_ARP_V002.pcap",
+      "rule_id": "ARP_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ARP_V002 NOT detected in FAIL scenario! Found: []",
+      "triggered_rules": []
+    },
+    {
+      "pcap": "FAIL_CANFD_V001.pcap",
+      "rule_id": "CANFD_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CANFD_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CANFD_V002.pcap",
+      "rule_id": "CANFD_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CANFD_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CANFD_V003.pcap",
+      "rule_id": "CANFD_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CANFD_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CANFD_V004.pcap",
+      "rule_id": "CANFD_V004",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CANFD_V004 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CAN_SEQ_002.pcap",
+      "rule_id": "CAN_SEQ_002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CAN_SEQ_002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CAN_SEQ_003.pcap",
+      "rule_id": "CAN_SEQ_003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CAN_SEQ_003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CAN_V001.pcap",
+      "rule_id": "CAN_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CAN_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CAN_V002.pcap",
+      "rule_id": "CAN_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CAN_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CAN_V003.pcap",
+      "rule_id": "CAN_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CAN_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CAN_V004.pcap",
+      "rule_id": "CAN_V004",
+      "expected_type": "FAIL",
+      "status": "PASS",
+      "message": "Rule CAN_V004 detected as expected.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CAN_V004"
+      ]
+    },
+    {
+      "pcap": "FAIL_CAN_V005.pcap",
+      "rule_id": "CAN_V005",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CAN_V005 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CAN_V006.pcap",
+      "rule_id": "CAN_V006",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CAN_V006 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CAN_V007.pcap",
+      "rule_id": "CAN_V007",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CAN_V007 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CAN_V008.pcap",
+      "rule_id": "CAN_V008",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CAN_V008 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CAN_V009.pcap",
+      "rule_id": "CAN_V009",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CAN_V009 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_CAN_V010.pcap",
+      "rule_id": "CAN_V010",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule CAN_V010 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_DOIP_SEQ_001.pcap",
+      "rule_id": "DOIP_SEQ_001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule DOIP_SEQ_001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_DOIP_SEQ_002.pcap",
+      "rule_id": "DOIP_SEQ_002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule DOIP_SEQ_002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_DOIP_SEQ_003.pcap",
+      "rule_id": "DOIP_SEQ_003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule DOIP_SEQ_003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_DOIP_V001.pcap",
+      "rule_id": "DOIP_V001",
+      "expected_type": "FAIL",
+      "status": "PASS",
+      "message": "Rule DOIP_V001 detected as expected.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "UDS_V003",
+        "DOIP_V001",
+        "DOIP_V003",
+        "GLOBAL_V052"
+      ]
+    },
+    {
+      "pcap": "FAIL_DOIP_V002.pcap",
+      "rule_id": "DOIP_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule DOIP_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_DOIP_V003.pcap",
+      "rule_id": "DOIP_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule DOIP_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'DOIP_V003_LEN']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "DOIP_V003_LEN"
+      ]
+    },
+    {
+      "pcap": "FAIL_DOIP_V004.pcap",
+      "rule_id": "DOIP_V004",
+      "expected_type": "FAIL",
+      "status": "PASS",
+      "message": "Rule DOIP_V004 detected as expected.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "DOIP_V004",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "FAIL_DOIP_V005.pcap",
+      "rule_id": "DOIP_V005",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule DOIP_V005 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_DOIP_V006.pcap",
+      "rule_id": "DOIP_V006",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule DOIP_V006 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_DOIP_V007.pcap",
+      "rule_id": "DOIP_V007",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule DOIP_V007 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_ARP_SEQ_001.pcap",
+      "rule_id": "ETH_ARP_SEQ_001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_ARP_SEQ_001 NOT detected in FAIL scenario! Found: []",
+      "triggered_rules": []
+    },
+    {
+      "pcap": "FAIL_ETH_MACSEC_SEQ_001.pcap",
+      "rule_id": "ETH_MACSEC_SEQ_001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_MACSEC_SEQ_001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_PTP_SEQ_001.pcap",
+      "rule_id": "ETH_PTP_SEQ_001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_PTP_SEQ_001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'PTP_V002', 'PTP_V001', 'PTP_V008', 'PTP_V001', 'PTP_V008']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002",
+        "PTP_V001",
+        "PTP_V008",
+        "PTP_V001",
+        "PTP_V008"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_PTP_SEQ_003.pcap",
+      "rule_id": "ETH_PTP_SEQ_003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_PTP_SEQ_003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'PTP_V002']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_PTP_SEQ_004.pcap",
+      "rule_id": "ETH_PTP_SEQ_004",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_PTP_SEQ_004 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'PTP_V002']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_PTP_SEQ_007.pcap",
+      "rule_id": "ETH_PTP_SEQ_007",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_PTP_SEQ_007 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'PTP_V002']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_SOMEIP_SEQ_001.pcap",
+      "rule_id": "ETH_SOMEIP_SEQ_001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_SOMEIP_SEQ_001 NOT detected in FAIL scenario! Found: []",
+      "triggered_rules": []
+    },
+    {
+      "pcap": "FAIL_ETH_SOMEIP_SEQ_002.pcap",
+      "rule_id": "ETH_SOMEIP_SEQ_002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_SOMEIP_SEQ_002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'GLOBAL_V055']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_SOMEIP_SEQ_003.pcap",
+      "rule_id": "ETH_SOMEIP_SEQ_003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_SOMEIP_SEQ_003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'GLOBAL_V055']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_TCP_SEQ_001.pcap",
+      "rule_id": "ETH_TCP_SEQ_001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_TCP_SEQ_001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_TCP_SEQ_002.pcap",
+      "rule_id": "ETH_TCP_SEQ_002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_TCP_SEQ_002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_TCP_SEQ_003.pcap",
+      "rule_id": "ETH_TCP_SEQ_003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_TCP_SEQ_003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_UDP_SEQ_001.pcap",
+      "rule_id": "ETH_UDP_SEQ_001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_UDP_SEQ_001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_V001.pcap",
+      "rule_id": "ETH_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_V002.pcap",
+      "rule_id": "ETH_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_V003.pcap",
+      "rule_id": "ETH_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_V004.pcap",
+      "rule_id": "ETH_V004",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_V004 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_V005.pcap",
+      "rule_id": "ETH_V005",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_V005 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_V006.pcap",
+      "rule_id": "ETH_V006",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_V006 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_V007.pcap",
+      "rule_id": "ETH_V007",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_V007 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_V008.pcap",
+      "rule_id": "ETH_V008",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_V008 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_V009.pcap",
+      "rule_id": "ETH_V009",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_V009 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_V010.pcap",
+      "rule_id": "ETH_V010",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_V010 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ETH_V011.pcap",
+      "rule_id": "ETH_V011",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ETH_V011 NOT detected in FAIL scenario! Found: []",
+      "triggered_rules": []
+    },
+    {
+      "pcap": "FAIL_FR_SEQ_001.pcap",
+      "rule_id": "FR_SEQ_001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule FR_SEQ_001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_FR_SEQ_002.pcap",
+      "rule_id": "FR_SEQ_002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule FR_SEQ_002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_FR_SEQ_003.pcap",
+      "rule_id": "FR_SEQ_003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule FR_SEQ_003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_FR_V001.pcap",
+      "rule_id": "FR_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule FR_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_FR_V002.pcap",
+      "rule_id": "FR_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule FR_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_FR_V003.pcap",
+      "rule_id": "FR_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule FR_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_FR_V004.pcap",
+      "rule_id": "FR_V004",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule FR_V004 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_FR_V005.pcap",
+      "rule_id": "FR_V005",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule FR_V005 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_FR_V006.pcap",
+      "rule_id": "FR_V006",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule FR_V006 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_FR_V007.pcap",
+      "rule_id": "FR_V007",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule FR_V007 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_FR_V008.pcap",
+      "rule_id": "FR_V008",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule FR_V008 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V021.pcap",
+      "rule_id": "GLOBAL_V021",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V021 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V022.pcap",
+      "rule_id": "GLOBAL_V022",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V022 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V023.pcap",
+      "rule_id": "GLOBAL_V023",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V023 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V024.pcap",
+      "rule_id": "GLOBAL_V024",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V024 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V025.pcap",
+      "rule_id": "GLOBAL_V025",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V025 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V026.pcap",
+      "rule_id": "GLOBAL_V026",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V026 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V027.pcap",
+      "rule_id": "GLOBAL_V027",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V027 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V028.pcap",
+      "rule_id": "GLOBAL_V028",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V028 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V029.pcap",
+      "rule_id": "GLOBAL_V029",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V029 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V030.pcap",
+      "rule_id": "GLOBAL_V030",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V030 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V031.pcap",
+      "rule_id": "GLOBAL_V031",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V031 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V032.pcap",
+      "rule_id": "GLOBAL_V032",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V032 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V033.pcap",
+      "rule_id": "GLOBAL_V033",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V033 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V034.pcap",
+      "rule_id": "GLOBAL_V034",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V034 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V035.pcap",
+      "rule_id": "GLOBAL_V035",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V035 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V036.pcap",
+      "rule_id": "GLOBAL_V036",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V036 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V037.pcap",
+      "rule_id": "GLOBAL_V037",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V037 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V038.pcap",
+      "rule_id": "GLOBAL_V038",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V038 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V039.pcap",
+      "rule_id": "GLOBAL_V039",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V039 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V040.pcap",
+      "rule_id": "GLOBAL_V040",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V040 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V041.pcap",
+      "rule_id": "GLOBAL_V041",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V041 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V042.pcap",
+      "rule_id": "GLOBAL_V042",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V042 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V043.pcap",
+      "rule_id": "GLOBAL_V043",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V043 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V044.pcap",
+      "rule_id": "GLOBAL_V044",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V044 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V045.pcap",
+      "rule_id": "GLOBAL_V045",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V045 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V046.pcap",
+      "rule_id": "GLOBAL_V046",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V046 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V047.pcap",
+      "rule_id": "GLOBAL_V047",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V047 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V048.pcap",
+      "rule_id": "GLOBAL_V048",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V048 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V049.pcap",
+      "rule_id": "GLOBAL_V049",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V049 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V050.pcap",
+      "rule_id": "GLOBAL_V050",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V050 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V051.pcap",
+      "rule_id": "GLOBAL_V051",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V051 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V052.pcap",
+      "rule_id": "GLOBAL_V052",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V052 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V053.pcap",
+      "rule_id": "GLOBAL_V053",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V053 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V054.pcap",
+      "rule_id": "GLOBAL_V054",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V054 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V055.pcap",
+      "rule_id": "GLOBAL_V055",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V055 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V056.pcap",
+      "rule_id": "GLOBAL_V056",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V056 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V057.pcap",
+      "rule_id": "GLOBAL_V057",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V057 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V058.pcap",
+      "rule_id": "GLOBAL_V058",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V058 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V059.pcap",
+      "rule_id": "GLOBAL_V059",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V059 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V060.pcap",
+      "rule_id": "GLOBAL_V060",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V060 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_GLOBAL_V061.pcap",
+      "rule_id": "GLOBAL_V061",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule GLOBAL_V061 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ICMP_V001.pcap",
+      "rule_id": "ICMP_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ICMP_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ICMP_V002.pcap",
+      "rule_id": "ICMP_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ICMP_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ICMP_V003.pcap",
+      "rule_id": "ICMP_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ICMP_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_IKE_V001.pcap",
+      "rule_id": "IKE_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule IKE_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_IKE_V002.pcap",
+      "rule_id": "IKE_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule IKE_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_IKE_V003.pcap",
+      "rule_id": "IKE_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule IKE_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_IPSEC_V001.pcap",
+      "rule_id": "IPSEC_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule IPSEC_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_IPSEC_V002.pcap",
+      "rule_id": "IPSEC_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule IPSEC_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_IPSEC_V003.pcap",
+      "rule_id": "IPSEC_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule IPSEC_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_IPSEC_V004.pcap",
+      "rule_id": "IPSEC_V004",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule IPSEC_V004 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_IP_V001.pcap",
+      "rule_id": "IP_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule IP_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_IP_V002.pcap",
+      "rule_id": "IP_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule IP_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_IP_V003.pcap",
+      "rule_id": "IP_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule IP_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ISAKMP_SEQ_001.pcap",
+      "rule_id": "ISAKMP_SEQ_001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ISAKMP_SEQ_001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_ISAKMP_SEQ_002.pcap",
+      "rule_id": "ISAKMP_SEQ_002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule ISAKMP_SEQ_002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_LIN_V001.pcap",
+      "status": "ERROR",
+      "message": "audit_lin() missing 1 required positional argument: 'payload'"
+    },
+    {
+      "pcap": "FAIL_MACSEC_V001.pcap",
+      "rule_id": "MACSEC_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule MACSEC_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_MACSEC_V002.pcap",
+      "rule_id": "MACSEC_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule MACSEC_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_MACSEC_V003.pcap",
+      "rule_id": "MACSEC_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule MACSEC_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_MACSEC_V004.pcap",
+      "rule_id": "MACSEC_V004",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule MACSEC_V004 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_MACSEC_V005.pcap",
+      "rule_id": "MACSEC_V005",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule MACSEC_V005 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_PTP_V001.pcap",
+      "rule_id": "PTP_V001",
+      "expected_type": "FAIL",
+      "status": "PASS",
+      "message": "Rule PTP_V001 detected as expected.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002",
+        "PTP_V001",
+        "PTP_V001"
+      ]
+    },
+    {
+      "pcap": "FAIL_PTP_V002.pcap",
+      "rule_id": "PTP_V002",
+      "expected_type": "FAIL",
+      "status": "PASS",
+      "message": "Rule PTP_V002 detected as expected.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "FAIL_PTP_V003.pcap",
+      "rule_id": "PTP_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule PTP_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'PTP_V002']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "FAIL_PTP_V004.pcap",
+      "rule_id": "PTP_V004",
+      "expected_type": "FAIL",
+      "status": "PASS",
+      "message": "Rule PTP_V004 detected as expected.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V004"
+      ]
+    },
+    {
+      "pcap": "FAIL_PTP_V005.pcap",
+      "rule_id": "PTP_V005",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule PTP_V005 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'PTP_V002']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "FAIL_PTP_V006.pcap",
+      "rule_id": "PTP_V006",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule PTP_V006 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'PTP_V002']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "FAIL_PTP_V008.pcap",
+      "rule_id": "PTP_V008",
+      "expected_type": "FAIL",
+      "status": "PASS",
+      "message": "Rule PTP_V008 detected as expected.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002",
+        "PTP_V001",
+        "PTP_V008"
+      ]
+    },
+    {
+      "pcap": "FAIL_SECOC_SEQ_001.pcap",
+      "rule_id": "SECOC_SEQ_001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SECOC_SEQ_001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_SECOC_SEQ_002.pcap",
+      "rule_id": "SECOC_SEQ_002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SECOC_SEQ_002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_SECOC_SEQ_003.pcap",
+      "rule_id": "SECOC_SEQ_003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SECOC_SEQ_003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_SECOC_V001.pcap",
+      "rule_id": "SECOC_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SECOC_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'CANFD_V001']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CANFD_V001"
+      ]
+    },
+    {
+      "pcap": "FAIL_SECOC_V002.pcap",
+      "rule_id": "SECOC_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SECOC_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'CANFD_V001']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CANFD_V001"
+      ]
+    },
+    {
+      "pcap": "FAIL_SECOC_V003.pcap",
+      "rule_id": "SECOC_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SECOC_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'CANFD_V001']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CANFD_V001"
+      ]
+    },
+    {
+      "pcap": "FAIL_SECOC_V004.pcap",
+      "rule_id": "SECOC_V004",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SECOC_V004 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'CANFD_V001']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CANFD_V001"
+      ]
+    },
+    {
+      "pcap": "FAIL_SECOC_V005.pcap",
+      "rule_id": "SECOC_V005",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SECOC_V005 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'CANFD_V001']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CANFD_V001"
+      ]
+    },
+    {
+      "pcap": "FAIL_SECOC_V006.pcap",
+      "rule_id": "SECOC_V006",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SECOC_V006 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'CANFD_V001']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CANFD_V001"
+      ]
+    },
+    {
+      "pcap": "FAIL_SOMEIP_V000.pcap",
+      "rule_id": "SOMEIP_V000",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SOMEIP_V000 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'GLOBAL_V055']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "FAIL_SOMEIP_V001.pcap",
+      "rule_id": "SOMEIP_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SOMEIP_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'GLOBAL_V055']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "FAIL_SOMEIP_V002.pcap",
+      "rule_id": "SOMEIP_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SOMEIP_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'GLOBAL_V055']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "FAIL_SOMEIP_V003.pcap",
+      "rule_id": "SOMEIP_V003",
+      "expected_type": "FAIL",
+      "status": "PASS",
+      "message": "Rule SOMEIP_V003 detected as expected.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055",
+        "SOMEIP_V003"
+      ]
+    },
+    {
+      "pcap": "FAIL_SOMEIP_V004.pcap",
+      "rule_id": "SOMEIP_V004",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SOMEIP_V004 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'GLOBAL_V055']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "FAIL_SOMEIP_V006.pcap",
+      "rule_id": "SOMEIP_V006",
+      "expected_type": "FAIL",
+      "status": "PASS",
+      "message": "Rule SOMEIP_V006 detected as expected.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055",
+        "SOMEIP_V006"
+      ]
+    },
+    {
+      "pcap": "FAIL_SOMEIP_V007.pcap",
+      "rule_id": "SOMEIP_V007",
+      "expected_type": "FAIL",
+      "status": "PASS",
+      "message": "Rule SOMEIP_V007 detected as expected.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "FAIL_SOMEIP_V008.pcap",
+      "rule_id": "SOMEIP_V008",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule SOMEIP_V008 NOT detected in FAIL scenario! Found: ['SOMEIP_V007', 'GLOBAL_V055']",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "FAIL_TCP_V001.pcap",
+      "rule_id": "TCP_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TCP_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TCP_V002.pcap",
+      "rule_id": "TCP_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TCP_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TCP_V003.pcap",
+      "rule_id": "TCP_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TCP_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TLS_V001.pcap",
+      "rule_id": "TLS_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TLS_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TLS_V002.pcap",
+      "rule_id": "TLS_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TLS_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TLS_V003.pcap",
+      "rule_id": "TLS_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TLS_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TLS_V004.pcap",
+      "rule_id": "TLS_V004",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TLS_V004 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TP_SEQ_001.pcap",
+      "rule_id": "TP_SEQ_001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TP_SEQ_001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TP_SEQ_002.pcap",
+      "rule_id": "TP_SEQ_002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TP_SEQ_002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TP_SEQ_003.pcap",
+      "rule_id": "TP_SEQ_003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TP_SEQ_003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TP_V001.pcap",
+      "rule_id": "TP_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TP_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TP_V002.pcap",
+      "rule_id": "TP_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TP_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TP_V003.pcap",
+      "rule_id": "TP_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TP_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TP_V004.pcap",
+      "rule_id": "TP_V004",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TP_V004 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TP_V005.pcap",
+      "rule_id": "TP_V005",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TP_V005 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TP_V006.pcap",
+      "rule_id": "TP_V006",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TP_V006 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TSN_V001.pcap",
+      "rule_id": "TSN_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TSN_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TSN_V002.pcap",
+      "rule_id": "TSN_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TSN_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_TSN_V003.pcap",
+      "rule_id": "TSN_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule TSN_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_SEQ_001.pcap",
+      "rule_id": "UDS_SEQ_001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_SEQ_001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_SEQ_002.pcap",
+      "rule_id": "UDS_SEQ_002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_SEQ_002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_SEQ_003.pcap",
+      "rule_id": "UDS_SEQ_003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_SEQ_003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_SEQ_004.pcap",
+      "rule_id": "UDS_SEQ_004",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_SEQ_004 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_SEQ_005.pcap",
+      "rule_id": "UDS_SEQ_005",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_SEQ_005 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V001.pcap",
+      "rule_id": "UDS_V001",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V001 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V002.pcap",
+      "rule_id": "UDS_V002",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V002 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V003.pcap",
+      "rule_id": "UDS_V003",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V003 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V004.pcap",
+      "rule_id": "UDS_V004",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V004 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V005.pcap",
+      "rule_id": "UDS_V005",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V005 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V006.pcap",
+      "rule_id": "UDS_V006",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V006 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V007.pcap",
+      "rule_id": "UDS_V007",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V007 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V008.pcap",
+      "rule_id": "UDS_V008",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V008 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V009.pcap",
+      "rule_id": "UDS_V009",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V009 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V010.pcap",
+      "rule_id": "UDS_V010",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V010 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V011.pcap",
+      "rule_id": "UDS_V011",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V011 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V012.pcap",
+      "rule_id": "UDS_V012",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V012 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V013.pcap",
+      "rule_id": "UDS_V013",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V013 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V014.pcap",
+      "rule_id": "UDS_V014",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V014 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "FAIL_UDS_V015.pcap",
+      "rule_id": "UDS_V015",
+      "expected_type": "FAIL",
+      "status": "FAIL",
+      "message": "Rule UDS_V015 NOT detected in FAIL scenario! Found: ['SOMEIP_V007']",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ARP_V001.pcap",
+      "rule_id": "ARP_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ARP_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": []
+    },
+    {
+      "pcap": "PASS_ARP_V002.pcap",
+      "rule_id": "ARP_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ARP_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": []
+    },
+    {
+      "pcap": "PASS_CANFD_V001.pcap",
+      "rule_id": "CANFD_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CANFD_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CANFD_V002.pcap",
+      "rule_id": "CANFD_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CANFD_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CANFD_V003.pcap",
+      "rule_id": "CANFD_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CANFD_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CANFD_V004.pcap",
+      "rule_id": "CANFD_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CANFD_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CAN_SEQ_002.pcap",
+      "rule_id": "CAN_SEQ_002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CAN_SEQ_002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CAN_SEQ_003.pcap",
+      "rule_id": "CAN_SEQ_003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CAN_SEQ_003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CAN_V001.pcap",
+      "rule_id": "CAN_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CAN_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CAN_V002.pcap",
+      "rule_id": "CAN_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CAN_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CAN_V003.pcap",
+      "rule_id": "CAN_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CAN_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CAN_V004.pcap",
+      "rule_id": "CAN_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CAN_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CAN_V005.pcap",
+      "rule_id": "CAN_V005",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CAN_V005 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CAN_V006.pcap",
+      "rule_id": "CAN_V006",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CAN_V006 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CAN_V007.pcap",
+      "rule_id": "CAN_V007",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CAN_V007 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CAN_V008.pcap",
+      "rule_id": "CAN_V008",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CAN_V008 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CAN_V009.pcap",
+      "rule_id": "CAN_V009",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CAN_V009 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_CAN_V010.pcap",
+      "rule_id": "CAN_V010",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule CAN_V010 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_DOIP_SEQ_001.pcap",
+      "rule_id": "DOIP_SEQ_001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule DOIP_SEQ_001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_DOIP_SEQ_002.pcap",
+      "rule_id": "DOIP_SEQ_002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule DOIP_SEQ_002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_DOIP_SEQ_003.pcap",
+      "rule_id": "DOIP_SEQ_003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule DOIP_SEQ_003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_DOIP_V001.pcap",
+      "rule_id": "DOIP_V001",
+      "expected_type": "PASS",
+      "status": "FAIL",
+      "message": "Rule DOIP_V001 WRONGLY detected in PASS scenario!",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "UDS_V003",
+        "DOIP_V001",
+        "DOIP_V003",
+        "GLOBAL_V052"
+      ]
+    },
+    {
+      "pcap": "PASS_DOIP_V002.pcap",
+      "rule_id": "DOIP_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule DOIP_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_DOIP_V003.pcap",
+      "rule_id": "DOIP_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule DOIP_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_DOIP_V004.pcap",
+      "rule_id": "DOIP_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule DOIP_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_DOIP_V005.pcap",
+      "rule_id": "DOIP_V005",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule DOIP_V005 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_DOIP_V006.pcap",
+      "rule_id": "DOIP_V006",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule DOIP_V006 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_DOIP_V007.pcap",
+      "rule_id": "DOIP_V007",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule DOIP_V007 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_ARP_SEQ_001.pcap",
+      "rule_id": "ETH_ARP_SEQ_001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_ARP_SEQ_001 correctly ignored in PASS scenario.",
+      "triggered_rules": []
+    },
+    {
+      "pcap": "PASS_ETH_MACSEC_SEQ_001.pcap",
+      "rule_id": "ETH_MACSEC_SEQ_001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_MACSEC_SEQ_001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_PTP_SEQ_001.pcap",
+      "rule_id": "ETH_PTP_SEQ_001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_PTP_SEQ_001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002",
+        "PTP_V001",
+        "PTP_V008",
+        "PTP_V001",
+        "PTP_V008"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_PTP_SEQ_003.pcap",
+      "rule_id": "ETH_PTP_SEQ_003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_PTP_SEQ_003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_PTP_SEQ_004.pcap",
+      "rule_id": "ETH_PTP_SEQ_004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_PTP_SEQ_004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_PTP_SEQ_007.pcap",
+      "rule_id": "ETH_PTP_SEQ_007",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_PTP_SEQ_007 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_SOMEIP_SEQ_001.pcap",
+      "rule_id": "ETH_SOMEIP_SEQ_001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_SOMEIP_SEQ_001 correctly ignored in PASS scenario.",
+      "triggered_rules": []
+    },
+    {
+      "pcap": "PASS_ETH_SOMEIP_SEQ_002.pcap",
+      "rule_id": "ETH_SOMEIP_SEQ_002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_SOMEIP_SEQ_002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_SOMEIP_SEQ_003.pcap",
+      "rule_id": "ETH_SOMEIP_SEQ_003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_SOMEIP_SEQ_003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_TCP_SEQ_001.pcap",
+      "rule_id": "ETH_TCP_SEQ_001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_TCP_SEQ_001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_TCP_SEQ_002.pcap",
+      "rule_id": "ETH_TCP_SEQ_002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_TCP_SEQ_002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_TCP_SEQ_003.pcap",
+      "rule_id": "ETH_TCP_SEQ_003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_TCP_SEQ_003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_UDP_SEQ_001.pcap",
+      "rule_id": "ETH_UDP_SEQ_001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_UDP_SEQ_001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_V001.pcap",
+      "rule_id": "ETH_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_V002.pcap",
+      "rule_id": "ETH_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_V003.pcap",
+      "rule_id": "ETH_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_V004.pcap",
+      "rule_id": "ETH_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_V005.pcap",
+      "rule_id": "ETH_V005",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_V005 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_V006.pcap",
+      "rule_id": "ETH_V006",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_V006 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_V007.pcap",
+      "rule_id": "ETH_V007",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_V007 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_V008.pcap",
+      "rule_id": "ETH_V008",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_V008 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_V009.pcap",
+      "rule_id": "ETH_V009",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_V009 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_V010.pcap",
+      "rule_id": "ETH_V010",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_V010 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ETH_V011.pcap",
+      "rule_id": "ETH_V011",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ETH_V011 correctly ignored in PASS scenario.",
+      "triggered_rules": []
+    },
+    {
+      "pcap": "PASS_FR_SEQ_001.pcap",
+      "rule_id": "FR_SEQ_001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule FR_SEQ_001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_FR_SEQ_002.pcap",
+      "rule_id": "FR_SEQ_002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule FR_SEQ_002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_FR_SEQ_003.pcap",
+      "rule_id": "FR_SEQ_003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule FR_SEQ_003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_FR_V001.pcap",
+      "rule_id": "FR_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule FR_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_FR_V002.pcap",
+      "rule_id": "FR_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule FR_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_FR_V003.pcap",
+      "rule_id": "FR_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule FR_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_FR_V004.pcap",
+      "rule_id": "FR_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule FR_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_FR_V005.pcap",
+      "rule_id": "FR_V005",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule FR_V005 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_FR_V006.pcap",
+      "rule_id": "FR_V006",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule FR_V006 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_FR_V007.pcap",
+      "rule_id": "FR_V007",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule FR_V007 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_FR_V008.pcap",
+      "rule_id": "FR_V008",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule FR_V008 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V021.pcap",
+      "rule_id": "GLOBAL_V021",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V021 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V022.pcap",
+      "rule_id": "GLOBAL_V022",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V022 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V023.pcap",
+      "rule_id": "GLOBAL_V023",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V023 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V024.pcap",
+      "rule_id": "GLOBAL_V024",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V024 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V025.pcap",
+      "rule_id": "GLOBAL_V025",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V025 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V026.pcap",
+      "rule_id": "GLOBAL_V026",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V026 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V027.pcap",
+      "rule_id": "GLOBAL_V027",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V027 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V028.pcap",
+      "rule_id": "GLOBAL_V028",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V028 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V029.pcap",
+      "rule_id": "GLOBAL_V029",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V029 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V030.pcap",
+      "rule_id": "GLOBAL_V030",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V030 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V031.pcap",
+      "rule_id": "GLOBAL_V031",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V031 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V032.pcap",
+      "rule_id": "GLOBAL_V032",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V032 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V033.pcap",
+      "rule_id": "GLOBAL_V033",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V033 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V034.pcap",
+      "rule_id": "GLOBAL_V034",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V034 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V035.pcap",
+      "rule_id": "GLOBAL_V035",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V035 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V036.pcap",
+      "rule_id": "GLOBAL_V036",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V036 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V037.pcap",
+      "rule_id": "GLOBAL_V037",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V037 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V038.pcap",
+      "rule_id": "GLOBAL_V038",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V038 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V039.pcap",
+      "rule_id": "GLOBAL_V039",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V039 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V040.pcap",
+      "rule_id": "GLOBAL_V040",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V040 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V041.pcap",
+      "rule_id": "GLOBAL_V041",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V041 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V042.pcap",
+      "rule_id": "GLOBAL_V042",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V042 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V043.pcap",
+      "rule_id": "GLOBAL_V043",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V043 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V044.pcap",
+      "rule_id": "GLOBAL_V044",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V044 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V045.pcap",
+      "rule_id": "GLOBAL_V045",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V045 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V046.pcap",
+      "rule_id": "GLOBAL_V046",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V046 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V047.pcap",
+      "rule_id": "GLOBAL_V047",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V047 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V048.pcap",
+      "rule_id": "GLOBAL_V048",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V048 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V049.pcap",
+      "rule_id": "GLOBAL_V049",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V049 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V050.pcap",
+      "rule_id": "GLOBAL_V050",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V050 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V051.pcap",
+      "rule_id": "GLOBAL_V051",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V051 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V052.pcap",
+      "rule_id": "GLOBAL_V052",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V052 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V053.pcap",
+      "rule_id": "GLOBAL_V053",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V053 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V054.pcap",
+      "rule_id": "GLOBAL_V054",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V054 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V055.pcap",
+      "rule_id": "GLOBAL_V055",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V055 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V056.pcap",
+      "rule_id": "GLOBAL_V056",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V056 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V057.pcap",
+      "rule_id": "GLOBAL_V057",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V057 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V058.pcap",
+      "rule_id": "GLOBAL_V058",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V058 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V059.pcap",
+      "rule_id": "GLOBAL_V059",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V059 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V060.pcap",
+      "rule_id": "GLOBAL_V060",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V060 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_GLOBAL_V061.pcap",
+      "rule_id": "GLOBAL_V061",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule GLOBAL_V061 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ICMP_V001.pcap",
+      "rule_id": "ICMP_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ICMP_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ICMP_V002.pcap",
+      "rule_id": "ICMP_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ICMP_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ICMP_V003.pcap",
+      "rule_id": "ICMP_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ICMP_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_IKE_V001.pcap",
+      "rule_id": "IKE_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule IKE_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_IKE_V002.pcap",
+      "rule_id": "IKE_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule IKE_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_IKE_V003.pcap",
+      "rule_id": "IKE_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule IKE_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_IPSEC_V001.pcap",
+      "rule_id": "IPSEC_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule IPSEC_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_IPSEC_V002.pcap",
+      "rule_id": "IPSEC_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule IPSEC_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_IPSEC_V003.pcap",
+      "rule_id": "IPSEC_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule IPSEC_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_IPSEC_V004.pcap",
+      "rule_id": "IPSEC_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule IPSEC_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_IP_V001.pcap",
+      "rule_id": "IP_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule IP_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_IP_V002.pcap",
+      "rule_id": "IP_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule IP_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_IP_V003.pcap",
+      "rule_id": "IP_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule IP_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ISAKMP_SEQ_001.pcap",
+      "rule_id": "ISAKMP_SEQ_001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ISAKMP_SEQ_001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_ISAKMP_SEQ_002.pcap",
+      "rule_id": "ISAKMP_SEQ_002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule ISAKMP_SEQ_002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_LIN_V001.pcap",
+      "status": "ERROR",
+      "message": "audit_lin() missing 1 required positional argument: 'payload'"
+    },
+    {
+      "pcap": "PASS_MACSEC_V001.pcap",
+      "rule_id": "MACSEC_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule MACSEC_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_MACSEC_V002.pcap",
+      "rule_id": "MACSEC_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule MACSEC_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_MACSEC_V003.pcap",
+      "rule_id": "MACSEC_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule MACSEC_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_MACSEC_V004.pcap",
+      "rule_id": "MACSEC_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule MACSEC_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_MACSEC_V005.pcap",
+      "rule_id": "MACSEC_V005",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule MACSEC_V005 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_PTP_V001.pcap",
+      "rule_id": "PTP_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule PTP_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "PASS_PTP_V002.pcap",
+      "rule_id": "PTP_V002",
+      "expected_type": "PASS",
+      "status": "FAIL",
+      "message": "Rule PTP_V002 WRONGLY detected in PASS scenario!",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "PASS_PTP_V003.pcap",
+      "rule_id": "PTP_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule PTP_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "PASS_PTP_V004.pcap",
+      "rule_id": "PTP_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule PTP_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_PTP_V005.pcap",
+      "rule_id": "PTP_V005",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule PTP_V005 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "PASS_PTP_V006.pcap",
+      "rule_id": "PTP_V006",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule PTP_V006 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "PASS_PTP_V008.pcap",
+      "rule_id": "PTP_V008",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule PTP_V008 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002"
+      ]
+    },
+    {
+      "pcap": "PASS_SECOC_SEQ_001.pcap",
+      "rule_id": "SECOC_SEQ_001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SECOC_SEQ_001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_SECOC_SEQ_002.pcap",
+      "rule_id": "SECOC_SEQ_002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SECOC_SEQ_002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_SECOC_SEQ_003.pcap",
+      "rule_id": "SECOC_SEQ_003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SECOC_SEQ_003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_SECOC_V001.pcap",
+      "rule_id": "SECOC_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SECOC_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CANFD_V001"
+      ]
+    },
+    {
+      "pcap": "PASS_SECOC_V002.pcap",
+      "rule_id": "SECOC_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SECOC_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CANFD_V001"
+      ]
+    },
+    {
+      "pcap": "PASS_SECOC_V003.pcap",
+      "rule_id": "SECOC_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SECOC_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CANFD_V001"
+      ]
+    },
+    {
+      "pcap": "PASS_SECOC_V004.pcap",
+      "rule_id": "SECOC_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SECOC_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CANFD_V001"
+      ]
+    },
+    {
+      "pcap": "PASS_SECOC_V005.pcap",
+      "rule_id": "SECOC_V005",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SECOC_V005 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CANFD_V001"
+      ]
+    },
+    {
+      "pcap": "PASS_SECOC_V006.pcap",
+      "rule_id": "SECOC_V006",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SECOC_V006 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "CANFD_V001"
+      ]
+    },
+    {
+      "pcap": "PASS_SOMEIP_V000.pcap",
+      "rule_id": "SOMEIP_V000",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SOMEIP_V000 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "PASS_SOMEIP_V001.pcap",
+      "rule_id": "SOMEIP_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SOMEIP_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "PASS_SOMEIP_V002.pcap",
+      "rule_id": "SOMEIP_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SOMEIP_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "PASS_SOMEIP_V003.pcap",
+      "rule_id": "SOMEIP_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SOMEIP_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "PASS_SOMEIP_V004.pcap",
+      "rule_id": "SOMEIP_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SOMEIP_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "PASS_SOMEIP_V005.pcap",
+      "rule_id": "SOMEIP_V005",
+      "expected_type": "PASS",
+      "status": "FAIL",
+      "message": "Rule SOMEIP_V005 WRONGLY detected in PASS scenario!",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055",
+        "SOMEIP_V003",
+        "SOMEIP_V005"
+      ]
+    },
+    {
+      "pcap": "PASS_SOMEIP_V006.pcap",
+      "rule_id": "SOMEIP_V006",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SOMEIP_V006 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "PASS_SOMEIP_V007.pcap",
+      "rule_id": "SOMEIP_V007",
+      "expected_type": "PASS",
+      "status": "FAIL",
+      "message": "Rule SOMEIP_V007 WRONGLY detected in PASS scenario!",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "PASS_SOMEIP_V008.pcap",
+      "rule_id": "SOMEIP_V008",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule SOMEIP_V008 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "PASS_TCP_V001.pcap",
+      "rule_id": "TCP_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TCP_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TCP_V002.pcap",
+      "rule_id": "TCP_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TCP_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TCP_V003.pcap",
+      "rule_id": "TCP_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TCP_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TLS_V001.pcap",
+      "rule_id": "TLS_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TLS_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TLS_V002.pcap",
+      "rule_id": "TLS_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TLS_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TLS_V003.pcap",
+      "rule_id": "TLS_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TLS_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TLS_V004.pcap",
+      "rule_id": "TLS_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TLS_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TP_SEQ_001.pcap",
+      "rule_id": "TP_SEQ_001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TP_SEQ_001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TP_SEQ_002.pcap",
+      "rule_id": "TP_SEQ_002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TP_SEQ_002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TP_SEQ_003.pcap",
+      "rule_id": "TP_SEQ_003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TP_SEQ_003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TP_V001.pcap",
+      "rule_id": "TP_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TP_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TP_V002.pcap",
+      "rule_id": "TP_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TP_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TP_V003.pcap",
+      "rule_id": "TP_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TP_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TP_V004.pcap",
+      "rule_id": "TP_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TP_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TP_V005.pcap",
+      "rule_id": "TP_V005",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TP_V005 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TP_V006.pcap",
+      "rule_id": "TP_V006",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TP_V006 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TSN_V001.pcap",
+      "rule_id": "TSN_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TSN_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TSN_V002.pcap",
+      "rule_id": "TSN_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TSN_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_TSN_V003.pcap",
+      "rule_id": "TSN_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule TSN_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_SEQ_001.pcap",
+      "rule_id": "UDS_SEQ_001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_SEQ_001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_SEQ_002.pcap",
+      "rule_id": "UDS_SEQ_002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_SEQ_002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_SEQ_003.pcap",
+      "rule_id": "UDS_SEQ_003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_SEQ_003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_SEQ_004.pcap",
+      "rule_id": "UDS_SEQ_004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_SEQ_004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_SEQ_005.pcap",
+      "rule_id": "UDS_SEQ_005",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_SEQ_005 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V001.pcap",
+      "rule_id": "UDS_V001",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V001 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V002.pcap",
+      "rule_id": "UDS_V002",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V002 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V003.pcap",
+      "rule_id": "UDS_V003",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V003 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V004.pcap",
+      "rule_id": "UDS_V004",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V004 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V005.pcap",
+      "rule_id": "UDS_V005",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V005 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V006.pcap",
+      "rule_id": "UDS_V006",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V006 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V007.pcap",
+      "rule_id": "UDS_V007",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V007 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V008.pcap",
+      "rule_id": "UDS_V008",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V008 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V009.pcap",
+      "rule_id": "UDS_V009",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V009 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V010.pcap",
+      "rule_id": "UDS_V010",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V010 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V011.pcap",
+      "rule_id": "UDS_V011",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V011 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V012.pcap",
+      "rule_id": "UDS_V012",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V012 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V013.pcap",
+      "rule_id": "UDS_V013",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V013 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V014.pcap",
+      "rule_id": "UDS_V014",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V014 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "PASS_UDS_V015.pcap",
+      "rule_id": "UDS_V015",
+      "expected_type": "PASS",
+      "status": "PASS",
+      "message": "Rule UDS_V015 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007"
+      ]
+    },
+    {
+      "pcap": "can_canfd_mixed.pcap",
+      "rule_id": "canfd_mixed",
+      "expected_type": "can",
+      "status": "PASS",
+      "message": "Rule canfd_mixed correctly ignored in PASS scenario.",
+      "triggered_rules": []
+    },
+    {
+      "pcap": "can_jitter.pcap",
+      "rule_id": "jitter",
+      "expected_type": "can",
+      "status": "PASS",
+      "message": "Rule jitter correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001",
+        "DOIP_V002",
+        "SOMEIP_V000",
+        "TCP_V001"
+      ]
+    },
+    {
+      "pcap": "compliance_canfd.pcap",
+      "rule_id": "canfd",
+      "expected_type": "compliance",
+      "status": "PASS",
+      "message": "Rule canfd correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "DOIP_V003",
+        "DOIP_V003_LEN",
+        "DOIP_V004",
+        "GLOBAL_V055",
+        "DOIP_V003",
+        "DOIP_V003_LEN",
+        "DOIP_V004",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "compliance_master.pcap",
+      "rule_id": "master",
+      "expected_type": "compliance",
+      "status": "PASS",
+      "message": "Rule master correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "DOIP_V003",
+        "DOIP_V003_LEN",
+        "DOIP_V004",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "master_test_suite.pcap",
+      "rule_id": "test_suite",
+      "expected_type": "master",
+      "status": "PASS",
+      "message": "Rule test_suite correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "PTP_V002",
+        "DOIP_V003",
+        "DOIP_V003_LEN",
+        "DOIP_V004",
+        "GLOBAL_V055",
+        "DOIP_V003",
+        "DOIP_V003_LEN",
+        "DOIP_V004",
+        "GLOBAL_V055",
+        "PTP_V001",
+        "PTP_V008",
+        "DOIP_V003",
+        "DOIP_V003_LEN",
+        "DOIP_V004",
+        "GLOBAL_V055"
+      ]
+    },
+    {
+      "pcap": "secoc_fail.pcap",
+      "rule_id": "fail",
+      "expected_type": "secoc",
+      "status": "PASS",
+      "message": "Rule fail correctly ignored in PASS scenario.",
+      "triggered_rules": []
+    },
+    {
+      "pcap": "uds_nrc_33.pcap",
+      "rule_id": "nrc_33",
+      "expected_type": "uds",
+      "status": "PASS",
+      "message": "Rule nrc_33 correctly ignored in PASS scenario.",
+      "triggered_rules": [
+        "SOMEIP_V007",
+        "UDS_V003",
+        "DOIP_V001",
+        "DOIP_V003",
+        "DOIP_V003_LEN",
+        "GLOBAL_V052",
+        "DOIP_V001",
+        "DOIP_V003",
+        "GLOBAL_V052",
+        "UDS_V001",
+        "UDS_V015"
+      ]
+    }
+  ]
+}

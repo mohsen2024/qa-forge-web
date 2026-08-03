@@ -1,0 +1,52 @@
+{
+  "protocols": [
+    "DoIP",
+    "XCP",
+    "CAN",
+    "ISAKMP",
+    "MACsec",
+    "SOME/IP",
+    "PTP",
+    "IPsec (ESP)",
+    "TCP",
+    "DLT",
+    "UDP"
+  ],
+  "samples": [
+    {
+      "protocol": "ETH",
+      "severity": "CRITICAL",
+      "message": "MACsec SecTAG Missing on Secure VLAN"
+    },
+    {
+      "protocol": "TCP",
+      "severity": "WARNING",
+      "message": "Potential Resource Exhaustion (Low Window Size)"
+    },
+    {
+      "protocol": "SOMEIP",
+      "severity": "WARNING",
+      "message": "Return Code Not OK: 0x5678"
+    },
+    {
+      "protocol": "DoIP",
+      "severity": "CRITICAL",
+      "message": "Routing Activation Missing"
+    },
+    {
+      "protocol": "MACsec",
+      "severity": "INFO",
+      "message": "Security Layer Detected: MACsec"
+    },
+    {
+      "protocol": "UDS",
+      "severity": "CRITICAL",
+      "message": "Session Violation"
+    },
+    {
+      "protocol": "UDP",
+      "severity": "CRITICAL",
+      "message": "UDP Flood / DDoS Activity Detection"
+    }
+  ]
+}

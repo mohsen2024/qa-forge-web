@@ -1,0 +1,9 @@
+[FAIL] CAN_V001: CAN Jitter (Periodicity Violation)
+[FAIL] SOMEIP_V000: SOME/IP-SD Flood / High Frequency
+[FAIL] DOIP_V001: Routing Activation Missing Before UDS
+[FAIL] UDS_V012: State/Session Violation
+[FAIL] SECOC_V004: SecOC MAC Failure
+[FAIL] PTP_V001: gPTP Sync Jitter
+[FAIL] TCP_V001: TCP SYN Flood
+[FAIL] ETH_V008: ARP Spoofing
+Final Score: 0/8 Ground Truth Anomalies Detected.

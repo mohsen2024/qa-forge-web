@@ -1,0 +1,13 @@
+{
+  "canfd_debug": {
+    "found": false
+  },
+  "total_packets": 4000,
+  "total_findings": 4,
+  "findings": [
+    "SECOC - Replay Attack (Same MAC/FV)",
+    "CAN (0x123) - Bus Off Detection",
+    "CAN (0x100) - Bus Off Detection",
+    "CAN (0x11B1900) - Bus Off Detection"
+  ]
+}

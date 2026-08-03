@@ -1,0 +1,23 @@
+{
+  "protocols": [
+    "SOME/IP",
+    "TCP",
+    "DoIP",
+    "PTP",
+    "UDP",
+    "IPsec (ESP)",
+    "DLT",
+    "ISAKMP",
+    "XCP",
+    "MACsec",
+    "CAN"
+  ],
+  "rule_hits": {
+    "MANUAL_AUDIT": 14
+  },
+  "summary": {
+    "total_packets_parsed": 4000,
+    "unique_conversations": 9,
+    "expert_findings": 14
+  }
+}

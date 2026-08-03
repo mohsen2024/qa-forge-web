@@ -1,0 +1,15 @@
+2024-05-10 08:22:01.001 [ECU_GW] INFO System Boot complete.
+2024-05-10 08:22:05.123 [ECU_GW] DEBUG DoIP Node activated on 192.168.1.10.
+2024-05-10 08:23:45.000 [ECU_TCU] Det_ReportError(Module=0x15, Instance=0x01, Api=0x04, Error=0x07)
+2024-05-10 08:30:12.445 [ECU_VCU] FATAL Unhandled Kernel Panic: Memory access violation.
+    Stack Trace:
+    0x004F32A --- vcu_main.c:112
+    0x004F991 --- vcu_memory.c:450
+    0x005A122 --- kernel_exec.c:12
+    Reason: Dereferencing NULL pointer at 0x000000.
+2024-05-10 08:35:00.100 [ECU_GW] WARNING NRC_0x7F: Service Not Supported in Active Session.
+2024-05-10 08:44:11.999 [ECU_TCU] exception Exception: Transmission Over-Temperature.
+    Module: TCU_Thermal_Monitor
+    Threshold: 110C
+    Current: 124C
+    Action: Entering Limp Mode.

@@ -1,0 +1,401 @@
+{
+  "SOMEIP": [
+    {
+      "id": "SOMEIP_V001",
+      "description": "Service Not Offered Before Request",
+      "logic": "sequence_violation",
+      "params": {
+        "expected_before": "OfferService",
+        "actual": "Request"
+      },
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "SOMEIP_V002",
+      "description": "Eventgroup Subscription Violation",
+      "logic": "state_transition",
+      "params": {
+        "invalid_transition": [
+          "SUBSCRIBED",
+          "OFFERED"
+        ],
+        "allowed": [
+          "OFFERED",
+          "SUBSCRIBE"
+        ]
+      },
+      "severity": "WARNING"
+    },
+    {
+      "id": "SOMEIP_V003",
+      "description": "Return Code Not OK",
+      "logic": "field_match",
+      "field": "return_code",
+      "value": "!= 0x00",
+      "severity": "WARNING"
+    },
+    {
+      "id": "SOMEIP_V004",
+      "description": "Protocol Version Mismatch",
+      "logic": "field_validation",
+      "field": "protocol_version",
+      "expected": "0x01",
+      "severity": "ERROR"
+    },
+    {
+      "id": "SOMEIP_V005",
+      "description": "Interface Version Mismatch",
+      "logic": "field_comparison",
+      "field": "interface_version",
+      "reference": "service_definition",
+      "severity": "ERROR"
+    },
+    {
+      "id": "SOMEIP_V006",
+      "description": "Message Type Invalid",
+      "logic": "enum_validation",
+      "field": "message_type",
+      "valid_values": [
+        "0x00",
+        "0x01",
+        "0x02",
+        "0x80",
+        "0x81"
+      ],
+      "severity": "ERROR"
+    },
+    {
+      "id": "SOMEIP_V007",
+      "description": "Service Discovery TTL Expired",
+      "logic": "timeout",
+      "params": {
+        "ttl_field": "ttl_ms",
+        "last_offer_timestamp": "dynamic"
+      },
+      "severity": "WARNING"
+    },
+    {
+      "id": "SOMEIP_V008",
+      "description": "Malformed Message",
+      "logic": "return_code_match",
+      "params": {
+        "return_code": "0x09"
+      },
+      "severity": "ERROR"
+    }
+  ],
+  "PTP": [
+    {
+      "id": "PTP_V001",
+      "description": "gPTP Sync Jitter Anomaly",
+      "logic": "threshold_comparison",
+      "input": "jitter_us",
+      "operator": ">",
+      "value": 500,
+      "severity": "WARNING"
+    },
+    {
+      "id": "PTP_V002",
+      "description": "Follow_Up Timeout After Sync",
+      "logic": "pair_timeout",
+      "params": {
+        "first": "SYNC",
+        "second": "FOLLOW_UP",
+        "timeout_ms": 5
+      },
+      "severity": "ERROR"
+    },
+    {
+      "id": "PTP_V003",
+      "description": "Announce Message Timeout",
+      "logic": "cyclic_timeout",
+      "params": {
+        "message_type": "ANNOUNCE",
+        "timeout_ms": 3000
+      },
+      "severity": "WARNING"
+    },
+    {
+      "id": "PTP_V004",
+      "description": "Grandmaster Change Detected",
+      "logic": "field_change",
+      "params": {
+        "field": "grandmaster_id"
+      },
+      "severity": "WARNING"
+    },
+    {
+      "id": "PTP_V005",
+      "description": "Delay Response Timeout",
+      "logic": "request_response_timeout",
+      "params": {
+        "request": "DELAY_REQ",
+        "response": "DELAY_RESP",
+        "timeout_ms": 100
+      },
+      "severity": "ERROR"
+    },
+    {
+      "id": "PTP_V006",
+      "description": "Sequence ID Discontinuity",
+      "logic": "sequence_gap",
+      "params": {
+        "field": "sequence_id",
+        "max_gap": 1
+      },
+      "severity": "WARNING"
+    },
+    {
+      "id": "PTP_V007",
+      "description": "Port State Transition Invalid",
+      "logic": "state_machine_violation",
+      "params": {
+        "field": "port_state",
+        "allowed_transitions": "bmca_rules"
+      },
+      "severity": "ERROR"
+    },
+    {
+      "id": "PTP_V008",
+      "description": "Sync Interval Violation",
+      "logic": "cyclic_violation",
+      "params": {
+        "message_type": "SYNC",
+        "expected_interval_ms": 125,
+        "tolerance_percent": 20
+      },
+      "severity": "WARNING"
+    }
+  ],
+  "DoIP": [
+    {
+      "id": "DOIP_V001",
+      "description": "Routing Activation Missing Before UDS",
+      "logic": "sequence_violation",
+      "params": {
+        "expected_before": "0x0005 (RoutingActivation)",
+        "actual": "UDS_request"
+      },
+      "severity": "ERROR"
+    },
+    {
+      "id": "DOIP_V002",
+      "description": "Vehicle Identification Request Flood",
+      "logic": "counter_threshold",
+      "params": {
+        "payload_type": "0x0001",
+        "threshold": 10,
+        "window_sec": 1
+      },
+      "severity": "WARNING"
+    },
+    {
+      "id": "DOIP_V003",
+      "description": "Invalid Payload Length",
+      "logic": "field_mismatch",
+      "field": "payload_length",
+      "reference": "actual_length",
+      "severity": "ERROR"
+    },
+    {
+      "id": "DOIP_V004",
+      "description": "Protocol Version Mismatch",
+      "logic": "field_match",
+      "field": "protocol_version",
+      "expected": "0x02",
+      "severity": "ERROR"
+    },
+    {
+      "id": "DOIP_V005",
+      "description": "Alive Check Timeout",
+      "logic": "timeout",
+      "params": {
+        "request": "alive_check_request",
+        "response": "alive_check_response",
+        "timeout_ms": 500
+      },
+      "severity": "WARNING"
+    },
+    {
+      "id": "DOIP_V006",
+      "description": "Routing Activation Denied",
+      "logic": "response_code_check",
+      "params": {
+        "payload_type": "0x0006",
+        "response_code": "!= 0x10"
+      },
+      "severity": "ERROR"
+    },
+    {
+      "id": "DOIP_V007",
+      "description": "Diagnostic Message NACK",
+      "logic": "payload_type_match",
+      "params": {
+        "payload_type": "0x8003"
+      },
+      "severity": "WARNING"
+    }
+  ],
+  "CAN": [
+    {
+      "id": "CAN_V001",
+      "description": "Cyclic Jitter Check",
+      "logic": "jitter",
+      "params": {
+        "threshold_factor": 1.5
+      },
+      "severity": "WARNING"
+    },
+    {
+      "id": "CAN_V002",
+      "description": "Bus Off Detection",
+      "logic": "counter_threshold",
+      "params": {
+        "count_name": "bus_off_count",
+        "threshold": 1
+      },
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "CAN_V003",
+      "description": "Error Active to Passive Transition",
+      "logic": "state_change",
+      "params": {
+        "from_state": "ERROR_ACTIVE",
+        "to_state": "ERROR_PASSIVE"
+      },
+      "severity": "WARNING"
+    },
+    {
+      "id": "CAN_V004",
+      "description": "DLC Mismatch (Fixed vs Actual)",
+      "logic": "field_mismatch",
+      "field": "dlc",
+      "reference": "known_dlc_map",
+      "severity": "WARNING"
+    },
+    {
+      "id": "CAN_V005",
+      "description": "Stuffing Error Rate Exceeded",
+      "logic": "threshold_comparison",
+      "params": {
+        "metric": "stuffing_error_per_sec",
+        "operator": ">",
+        "value": 10
+      },
+      "severity": "WARNING"
+    },
+    {
+      "id": "CAN_V006",
+      "description": "Bus Load Warning Threshold",
+      "logic": "threshold_comparison",
+      "params": {
+        "metric": "bus_load_percent",
+        "operator": ">",
+        "value": 60
+      },
+      "severity": "WARNING"
+    },
+    {
+      "id": "CAN_V007",
+      "description": "Bus Load Critical Threshold",
+      "logic": "threshold_comparison",
+      "params": {
+        "metric": "bus_load_percent",
+        "operator": ">",
+        "value": 80
+      },
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "CAN_V008",
+      "description": "ACK Error Detection",
+      "logic": "counter_threshold",
+      "params": {
+        "count_name": "ack_errors",
+        "threshold": 5,
+        "window_sec": 10
+      },
+      "severity": "ERROR"
+    },
+    {
+      "id": "CAN_V009",
+      "description": "Form Error Detection",
+      "logic": "counter_threshold",
+      "params": {
+        "count_name": "form_errors",
+        "threshold": 3
+      },
+      "severity": "ERROR"
+    },
+    {
+      "id": "CAN_V010",
+      "description": "Bit Error Detection",
+      "logic": "counter_threshold",
+      "params": {
+        "count_name": "bit_errors",
+        "threshold": 5
+      },
+      "severity": "ERROR"
+    }
+  ],
+  "SecOC": [
+    {
+      "id": "SECOC_V001",
+      "description": "Missing MAC in Protected PDU",
+      "logic": "field_missing",
+      "field": "mac",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "SECOC_V002",
+      "description": "Freshness Value Out of Sync",
+      "logic": "threshold_comparison",
+      "params": {
+        "expected_range": "known_freshness_window",
+        "operator": "out_of_range"
+      },
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "SECOC_V003",
+      "description": "Replay Attack (Same MAC/FV)",
+      "logic": "pattern_match",
+      "params": {
+        "duplicate_mac_fv": true,
+        "window_ms": 1000
+      },
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "SECOC_V004",
+      "description": "MAC Authentication Failed",
+      "logic": "mac_verification",
+      "params": {
+        "algorithm": "CMAC-AES-128"
+      },
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "SECOC_V005",
+      "description": "Freshness Counter Approaching Max",
+      "logic": "threshold_comparison",
+      "params": {
+        "field": "freshness_value",
+        "operator": ">",
+        "value": "0xFFFFFFF0"
+      },
+      "severity": "WARNING"
+    },
+    {
+      "id": "SECOC_V006",
+      "description": "MAC Length Mismatch",
+      "logic": "length_validation",
+      "params": {
+        "field": "mac",
+        "expected_length_bits": "config_dependent"
+      },
+      "severity": "ERROR"
+    }
+  ]
+}
