@@ -37,6 +37,26 @@ class Job(SQLModel, table=True):
     finished_at: Optional[str] = None
 
 
+class AsyncTask(SQLModel, table=True):
+    """Persistent store for background async tasks (expert_audit, log_anomaly)."""
+    id: str = Field(primary_key=True)          # UUID string
+    tool: str                                   # "expert_audit" | "log_anomaly"
+    status: str = "RUNNING"                    # RUNNING | COMPLETED | FAILED
+    progress: int = 0                          # 0–100
+    step_label: str = "Queued..."
+    result_json: Optional[str] = None          # JSON-encoded results on COMPLETED
+    error: Optional[str] = None
+    created_at: str = Field(default_factory=lambda: datetime.utcnow().isoformat())
+    updated_at: str = Field(default_factory=lambda: datetime.utcnow().isoformat())
+
+class SystemSettings(SQLModel, table=True):
+    id: int = Field(default=1, primary_key=True)
+    llm_provider: str = "ollama"
+    llm_model: str = "mistral:7b"
+    llm_base_url: str = "http://localhost:11434"
+    openai_api_key: Optional[str] = None
+    anthropic_api_key: Optional[str] = None
+
 def init_db():
     SQLModel.metadata.create_all(engine)
 
@@ -97,3 +117,44 @@ def delete_job(job_id: int) -> bool:
             session.commit()
             return True
         return False
+
+
+def upsert_task(task_id: str, tool: str, **kwargs) -> None:
+    """Create or update an AsyncTask record."""
+    with Session(engine) as session:
+        task = session.get(AsyncTask, task_id)
+        if task is None:
+            task = AsyncTask(id=task_id, tool=tool)
+        for k, v in kwargs.items():
+            setattr(task, k, v)
+        task.updated_at = datetime.utcnow().isoformat()
+        session.add(task)
+        session.commit()
+
+
+def get_task(task_id: str) -> Optional["AsyncTask"]:
+    """Retrieve an AsyncTask by ID."""
+    with Session(engine) as session:
+        return session.get(AsyncTask, task_id)
+
+
+def delete_stale_tasks(tool: str, older_than_seconds: int = 3600) -> int:
+    """Delete COMPLETED/FAILED tasks older than the TTL. Returns count deleted."""
+    from datetime import timezone
+    cutoff = datetime.now(timezone.utc).timestamp() - older_than_seconds
+    deleted = 0
+    with Session(engine) as session:
+        stmt = select(AsyncTask).where(
+            AsyncTask.tool == tool,
+            AsyncTask.status.in_(["COMPLETED", "FAILED"]),
+        )
+        for task in session.exec(stmt).all():
+            try:
+                task_time = datetime.fromisoformat(task.updated_at).timestamp()
+                if task_time < cutoff:
+                    session.delete(task)
+                    deleted += 1
+            except Exception:
+                pass
+        session.commit()
+    return deleted

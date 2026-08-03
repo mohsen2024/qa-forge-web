@@ -9,6 +9,8 @@ import uuid
 from backend.tools.automotive_qa_pipeline import AutomotiveQAPipeline
 from backend.core.session_manager import SessionManager
 from backend.core.config import settings
+from backend.db import upsert_task, get_task as db_get_task, delete_stale_tasks
+import json as _json
 
 logger = logging.getLogger(__name__)
 
@@ -31,6 +33,7 @@ def _evict_stale_tasks() -> None:
         task_store.pop(k, None)
     if stale:
         logger.debug("Evicted %d stale tasks from task_store.", len(stale))
+    delete_stale_tasks("expert_audit", older_than_seconds=settings.task_ttl_s)
 
 
 @router.post("/run")
@@ -86,6 +89,7 @@ async def run_expert_audit(
         "progress": 0,
         "step_label": "Queued...",
     }
+    upsert_task(task_id, "expert_audit", status="RUNNING", progress=0, step_label="Queued...")
 
     # Offload the entire parsing and AI logic to the background
     background_tasks.add_task(
@@ -144,6 +148,7 @@ async def _audit_worker_task(
             task_store[task_id]["progress"] = pct
             task_store[task_id]["step_label"] = label
             logger.info("Task %s Progress: %d%% — %s", task_id, pct, label)
+            upsert_task(task_id, "expert_audit", progress=pct, step_label=label)
 
         coro = pipeline.run_full_audit(
             arxml_path=arxml_temp or "",
@@ -167,6 +172,11 @@ async def _audit_worker_task(
             "progress": 100,
             "step_label": "Audit Complete",
         }
+        upsert_task(
+            task_id, "expert_audit",
+            status="COMPLETED", progress=100, step_label="Audit Complete",
+            result_json=_json.dumps(results, default=str),
+        )
 
     except asyncio.TimeoutError:
         logger.error("Background audit task %s timed out.", task_id)
@@ -175,6 +185,7 @@ async def _audit_worker_task(
             "timestamp": time.time(),
             "error": "Audit pipeline timed out. The operation exceeded the maximum allowed time.",
         }
+        upsert_task(task_id, "expert_audit", status="FAILED", error="Audit pipeline timed out. The operation exceeded the maximum allowed time.")
     except Exception:
         logger.exception("Background audit task %s failed.", task_id)
         task_store[task_id] = {
@@ -182,6 +193,7 @@ async def _audit_worker_task(
             "timestamp": time.time(),
             "error": "Audit pipeline encountered an internal error. Check server logs.",
         }
+        upsert_task(task_id, "expert_audit", status="FAILED", error="Audit pipeline encountered an internal error. Check server logs.")
     finally:
         # FIX-BUG-4: Clean up ALL temp files, including arxml_temp
         # (arxml_temp is None if ownership was transferred to the session)
@@ -200,7 +212,17 @@ async def get_audit_status(task_id: str):
 
     task = task_store.get(task_id)
     if not task:
-        return {"status": "FAILED", "error": "Task not found — server may have restarted"}
+        db_task = db_get_task(task_id)
+        if db_task:
+            task = {
+                "status": db_task.status,
+                "progress": db_task.progress,
+                "step_label": db_task.step_label,
+                "error": db_task.error,
+                "results": _json.loads(db_task.result_json) if db_task.result_json else None,
+            }
+        else:
+            return {"status": "FAILED", "error": "Task not found — server may have restarted"}
     return task
 
 

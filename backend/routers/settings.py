@@ -58,6 +58,21 @@ async def update_llm_config(config: LLMConfig):
         app_settings.openai_api_key = config.openai_api_key
     if config.anthropic_api_key and config.anthropic_api_key != "***":
         app_settings.anthropic_api_key = config.anthropic_api_key
+        
+    from backend.db import engine, SystemSettings
+    from sqlmodel import Session
+    with Session(engine) as session:
+        db_settings = session.get(SystemSettings, 1)
+        if not db_settings:
+            db_settings = SystemSettings(id=1)
+        db_settings.llm_provider = app_settings.llm_provider
+        db_settings.llm_model = app_settings.llm_model
+        db_settings.llm_base_url = app_settings.llm_base_url
+        db_settings.openai_api_key = app_settings.openai_api_key
+        db_settings.anthropic_api_key = app_settings.anthropic_api_key
+        session.add(db_settings)
+        session.commit()
+        
     return {"status": "updated"}
 
 

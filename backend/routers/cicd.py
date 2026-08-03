@@ -1,5 +1,6 @@
 from fastapi import APIRouter, UploadFile, File
 from backend.tools.cicd_analyzer.pipeline_linter import CicdLinter
+from backend.core.config import settings as _cicd_cfg
 
 router = APIRouter(prefix="/cicd", tags=["CI/CD Pipeline Analyzer"])
 
@@ -19,6 +20,8 @@ async def analyze_pipeline(file: UploadFile = File(...)):
         
     try:
         raw_bytes = await file.read()
+        if len(raw_bytes) > _cicd_cfg.max_upload_mb * 1024 * 1024:
+            return {"error": f"File exceeds the {_cicd_cfg.max_upload_mb} MB upload limit."}
         content = raw_bytes.decode("utf-8", errors="replace")
         
         # Deep PyYAML scan

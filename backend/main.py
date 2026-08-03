@@ -47,6 +47,24 @@ from backend.routers import rag as rag_router
 async def lifespan(app: FastAPI):
     logger.info("QA Forge Backend starting up…")
     init_db()
+    
+    # Apply DB settings to config
+    from backend.db import engine, SystemSettings
+    from sqlmodel import Session
+    from backend.core.config import settings
+    try:
+        with Session(engine) as session:
+            db_settings = session.get(SystemSettings, 1)
+            if db_settings:
+                settings.llm_provider = db_settings.llm_provider
+                settings.llm_model = db_settings.llm_model
+                settings.llm_base_url = db_settings.llm_base_url
+                if db_settings.openai_api_key: settings.openai_api_key = db_settings.openai_api_key
+                if db_settings.anthropic_api_key: settings.anthropic_api_key = db_settings.anthropic_api_key
+                logger.info("Loaded settings from DB.")
+    except Exception as e:
+        logger.warning("Failed to load DB settings: %s", e)
+        
     # Initialise RAG training queue table
     try:
         from backend.rag.training_manager import init_training_db
@@ -112,6 +130,28 @@ app.include_router(rag_router.router,   prefix="/api")
 @app.get("/api/health")
 async def health():
     return {"status": "ok", "version": "1.0.0"}
+
+@app.get("/api/health/extended")
+async def health_extended():
+    from backend.core.config import settings
+    from backend.db import get_jobs
+    
+    # Check upload dir size
+    upload_size = 0
+    if os.path.exists("uploads"):
+        for f in os.listdir("uploads"):
+            fp = os.path.join("uploads", f)
+            if os.path.isfile(fp):
+                upload_size += os.path.getsize(fp)
+                
+    recent_jobs = len(get_jobs(limit=100))
+    
+    return {
+        "status": "ok",
+        "llm_provider": settings.llm_provider,
+        "recent_jobs": recent_jobs,
+        "upload_size_mb": round(upload_size / (1024 * 1024), 2),
+    }
 
 
 # ── Serve Frontend SPA ─────────────────────────────────────

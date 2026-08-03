@@ -3,7 +3,10 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeou
 from fastapi import APIRouter, UploadFile, File, Form, BackgroundTasks
 from fastapi.responses import FileResponse
 from typing import Optional
+import logging
 import httpx
+
+logger = logging.getLogger(__name__)
 
 from backend.core.config import settings as app_settings
 from backend.db import create_job, update_job, get_jobs
@@ -20,7 +23,7 @@ _GENERATION_TIMEOUT_S: float = app_settings.llm_timeout + 30.0
 
 
 def _run_generation(job_id: int, content: str, input_type: str, framework: str, max_cases: int, asil_level: str = ""):
-    print(f"DEBUG(TestGen): Starting generation for Job {job_id} (len={len(content)}, timeout={_GENERATION_TIMEOUT_S}s)")
+    logger.debug("Starting generation for Job %s (len=%d, timeout=%ss)", job_id, len(content), _GENERATION_TIMEOUT_S)
     start = time.time()
     raw = ""
     try:
@@ -42,9 +45,9 @@ def _run_generation(job_id: int, content: str, input_type: str, framework: str, 
                     asil_level=asil_level,
                     top_k=5,
                 )
-                print(f"DEBUG(TestGen): RAG retrieved {len(retrieved_chunks)} chunks for Job {job_id}")
+                logger.debug("RAG retrieved %d chunks for Job %s", len(retrieved_chunks), job_id)
         except Exception as _rag_exc:
-            print(f"DEBUG(TestGen): RAG skipped — {_rag_exc}")
+            logger.debug("RAG skipped — %s", _rag_exc)
 
         prompt = PromptLibrary.build_test_gen_prompt(
             content, input_type, framework, max_cases, asil_level,
@@ -71,14 +74,14 @@ def _run_generation(job_id: int, content: str, input_type: str, framework: str, 
         data, parse_err = SafeParser.extract_json(raw)
 
         if data:
-            print(f"DEBUG(TestGen): Job {job_id} succeeded. Generated {len(data.get('test_cases', []))} cases.")
+            logger.debug("Job %s succeeded. Generated %d cases.", job_id, len(data.get("test_cases", [])))
             update_job(job_id, "done", result_json=json.dumps(data), raw_response=raw, duration=time.time() - start)
         else:
-            print(f"DEBUG(TestGen): Job {job_id} failed parsing JSON: {parse_err}")
+            logger.debug("Job %s failed parsing JSON: %s", job_id, parse_err)
             update_job(job_id, "error", error_message=parse_err, raw_response=raw, duration=time.time() - start)
 
     except Exception as e:
-        print(f"DEBUG: Gen error type: {type(e).__name__}, content: {str(e)}")
+        logger.debug("Gen error type: %s, content: %s", type(e).__name__, e)
         update_job(job_id, "error", error_message=str(e), raw_response=raw, duration=time.time() - start)
 
 
@@ -108,7 +111,7 @@ async def generate_test_cases(
         return {"error": "Provide either a file or natural language instructions."}
 
     job = create_job("test_gen", input_file=fname)
-    print(f"DEBUG(TestGen): Created Job {job.id} for input='{fname or 'text'}'")
+    logger.debug("Created Job %s for input='%s'", job.id, fname or "text")
     background_tasks.add_task(_run_generation, job.id, full_text, input_type, framework, max_cases, asil_level)
     return {"job_id": job.id, "status": "running"}
 

@@ -12,12 +12,23 @@ Routes:
 """
 import logging
 import os
+import re
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException, UploadFile, File, Form
 from pydantic import BaseModel
 
 logger = logging.getLogger(__name__)
+
+# ── Filename sanitisation (mirrors pcap.py / log_anomaly.py) ──────────────────
+_SAFE_FILENAME_RE = re.compile(r"[^a-zA-Z0-9_. -]")
+
+
+def _sanitize_filename(raw: str) -> str:
+    """Strip directory traversal sequences and disallow unsafe characters."""
+    name = os.path.basename(raw.replace("\\", "/").replace("\x00", ""))
+    name = _SAFE_FILENAME_RE.sub("_", name)
+    return name or "upload"
 
 router = APIRouter(prefix="/rag", tags=["RAG Training"])
 
@@ -113,7 +124,7 @@ async def stage_document(
     )
     os.makedirs(docs_dir, exist_ok=True)
 
-    save_path = os.path.join(docs_dir, file.filename)
+    save_path = os.path.join(docs_dir, _sanitize_filename(file.filename))
     content = await file.read()
     with open(save_path, "wb") as f:
         f.write(content)

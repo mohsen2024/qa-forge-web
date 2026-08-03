@@ -3,6 +3,7 @@ import re
 import time
 import json
 import asyncio
+import logging
 from queue import Queue
 from typing import Optional
 from fastapi import APIRouter, UploadFile, File
@@ -11,6 +12,9 @@ from backend.tools.automotive_pcap.pcap_reader import PcapAnalyzer
 from backend.tools.arxml_fibex.signal_decoder import ArxmlAnalyzer
 from backend.core.session_manager import SessionManager
 from backend.core.prompts import PromptLibrary
+from backend.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/pcap", tags=["Automotive PCAP Analyzer"])
 
@@ -33,7 +37,7 @@ async def status():
 
 @router.post("/analyze")
 async def analyze_pcap(file: UploadFile = File(...), arxml_file: Optional[UploadFile] = File(None)):
-    print(f"DEBUG(PcapRouter): Received /analyze request for filename='{file.filename}'")
+    logger.debug("Received /analyze request for filename='%s'", file.filename)
     if not file.filename.endswith((".pcap", ".pcapng")):
         return {"error": "Invalid file format. Please upload a .pcap or .pcapng network capture file."}
 
@@ -50,6 +54,8 @@ async def analyze_pcap(file: UploadFile = File(...), arxml_file: Optional[Upload
     try:
         # Write to temporary file for scapy aiofiles
         raw_bytes = await file.read()
+        if len(raw_bytes) > settings.max_upload_mb * 1024 * 1024:
+            return {"error": f"File exceeds the {settings.max_upload_mb} MB upload limit."}
         async with aiofiles.open(temp_filepath, "wb") as f:
             await f.write(raw_bytes)
             
@@ -64,16 +70,16 @@ async def analyze_pcap(file: UploadFile = File(...), arxml_file: Optional[Upload
             arxml_data = SessionManager.get_session().arxml_catalogue
 
         # Parse using our engine - increased limit to support larger demo captures
-        result = PcapAnalyzer.analyze_pcap(temp_filepath, max_packets=4000, arxml_data=arxml_data)
+        result = await asyncio.to_thread(PcapAnalyzer.analyze_pcap, temp_filepath, max_packets=4000, arxml_data=arxml_data)
         
         pkts = len(result.get("packets", []))
         findings = len(result.get("findings", []))
-        print(f"DEBUG(PcapRouter): Analysis complete. Found {pkts} packets and {findings} findings.")
+        logger.debug("Analysis complete. Found %d packets and %d findings.", pkts, findings)
         
         return result
         
     except Exception as e:
-        print(f"ERROR(PcapRouter): /analyze failed: {str(e)}")
+        logger.error("/analyze failed: %s", str(e))
         return {"error": str(e)}
     finally:
         # Cleanup temp files
@@ -88,7 +94,7 @@ async def generate_ai_audit(payload: dict):
     from backend.core.config import settings as app_settings
     
     findings_count = len(payload.get("findings", []))
-    print(f"DEBUG(PcapRouter): Received /ai-audit request with {findings_count} findings")
+    logger.debug("Received /ai-audit request with %d findings", findings_count)
     
     findings = payload.get("findings", [])
     summary = payload.get("summary", {})
@@ -119,11 +125,11 @@ async def generate_ai_audit(payload: dict):
 
         # RCA can take a while — give it a generous timeout
         insight = llm.complete(prompt, system=system, model_override=model_override, timeout=360)
-        print(f"DEBUG(PcapRouter): /ai-audit successful. Insight length={len(insight)}")
+        logger.debug("/ai-audit successful. Insight length=%d", len(insight))
         return {"insight": insight}
         
     except Exception as e:
-        print(f"ERROR(PcapRouter): /ai-audit failed: {str(e)}")
+        logger.error("/ai-audit failed: %s", str(e))
         return {"error": f"AI RCA Failed: {str(e)}"}
 
 
@@ -143,7 +149,7 @@ async def generate_ai_audit_stream(payload: dict):
     summary = payload.get("summary", {})
     packets = payload.get("packets", [])
     
-    print(f"DEBUG(PcapRouter): Starting /ai-audit-stream with {len(findings)} findings")
+    logger.debug("Starting /ai-audit-stream with %d findings", len(findings))
 
     if not findings:
         async def _trivial():
@@ -248,7 +254,7 @@ async def analyze_full_stack(
         # but the static method might need a tweak to support the cicd_temp path.
         # For now, we perform the PCAP analysis and then manually inject CICD findings if needed.
         
-        result = PcapAnalyzer.analyze_pcap(pcap_temp, max_packets=4000, arxml_data=arxml_data)
+        result = await asyncio.to_thread(PcapAnalyzer.analyze_pcap, pcap_temp, max_packets=4000, arxml_data=arxml_data)
         
         # BUG-003 FIX: 'expert' is never a key in analyze_pcap's return dict.
         # The 'expert' in result guard was always False, making CI/CD auditing dead code.

@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./output:/app/output
+      - qaforge_db:/app/
+    environment:
+      - QAF_LLM_PROVIDER=ollama
+      - QAF_LLM_BASE_URL=http://ollama:11434
+      - QAF_LLM_MODEL=mistral:7b
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  qaforge_db:
+  ollama_data:

@@ -3,6 +3,7 @@ from backend.tools.coverage_viz.parsers.coverage_xml_parser import CoverageParse
 from backend.tools.coverage_viz.visualizer import CoverageVisualizer
 from backend.tools.coverage_viz.visualizer import CoverageViz as SignalCoverageViz
 from backend.core.session_manager import SessionManager
+from backend.core.config import settings as _coverage_cfg
 
 router = APIRouter(prefix="/coverage", tags=["Test Coverage Visualizer"])
 
@@ -22,6 +23,8 @@ async def analyze_coverage(file: UploadFile = File(...)):
         
     try:
         raw_bytes = await file.read()
+        if len(raw_bytes) > _coverage_cfg.max_upload_mb * 1024 * 1024:
+            return {"error": f"File exceeds the {_coverage_cfg.max_upload_mb} MB upload limit."}
         content = raw_bytes.decode("utf-8", errors="replace")
         
         # 1. Parse Raw Data
@@ -56,6 +59,8 @@ async def get_asil_gap_analysis(file: UploadFile = File(...)):
 
     try:
         raw_bytes = await file.read()
+        if len(raw_bytes) > _coverage_cfg.max_upload_mb * 1024 * 1024:
+            return {"error": f"File exceeds the {_coverage_cfg.max_upload_mb} MB upload limit."}
         content = raw_bytes.decode("utf-8", errors="replace")
 
         parsed_data = CoverageParser.parse_cobertura_xml(content)

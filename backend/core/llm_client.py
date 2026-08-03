@@ -1,6 +1,10 @@
 from abc import ABC, abstractmethod
 from typing import Optional
 import httpx
+import time
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class BaseLLMClient(ABC):
@@ -18,7 +22,7 @@ class OllamaClient(BaseLLMClient):
 
     def complete(self, prompt: str, system: str = "", json_mode: bool = False, model_override: str = None, timeout: int = None) -> str:
         actual_model = model_override or self.model
-        print(f"DEBUG(Ollama): Requesting completion from model='{actual_model}' prompt_len={len(prompt)}")
+        logger.debug("Requesting completion from model='%s' prompt_len=%d", actual_model, len(prompt))
         payload = {
             "model": actual_model,
             "prompt": prompt,
@@ -32,13 +36,32 @@ class OllamaClient(BaseLLMClient):
         if json_mode:
             payload["format"] = "json"
             
-        import time
-        start = time.time()
-        resp = httpx.post(f"{self.base_url}/api/generate", json=payload, timeout=timeout or self.timeout)
-        resp.raise_for_status()
-        duration = time.time() - start
-        print(f"DEBUG(Ollama): Completed in {duration:.2f}s")
-        return resp.json()["response"]
+        from backend.core.config import settings as _cfg
+        max_retries = _cfg.llm_max_retries
+        delay = _cfg.llm_retry_delay
+        last_exc: Exception = None
+        for attempt in range(max_retries + 1):
+            try:
+                start = time.time()
+                resp = httpx.post(
+                    f"{self.base_url}/api/generate",
+                    json=payload,
+                    timeout=timeout or self.timeout,
+                )
+                resp.raise_for_status()
+                duration = time.time() - start
+                logger.debug("Ollama completed in %.2fs (attempt %d)", duration, attempt + 1)
+                return resp.json()["response"]
+            except (httpx.TimeoutException, httpx.ConnectError) as exc:
+                last_exc = exc
+                if attempt < max_retries:
+                    logger.warning(
+                        "Ollama call failed (attempt %d/%d): %s — retrying in %.1fs",
+                        attempt + 1, max_retries + 1, exc, delay,
+                    )
+                    time.sleep(delay)
+                    delay *= 2.0  # exponential back-off
+        raise last_exc
 
     def complete_stream(self, prompt: str, system: str = "", model_override: str = None, timeout: int = None):
         """Generator that yields text chunks from the Ollama streaming API."""
@@ -93,7 +116,7 @@ class OpenAIClient(BaseLLMClient):
     def complete(self, prompt: str, system: str = "", json_mode: bool = False,
                   model_override: str = None, timeout: int = None) -> str:
         actual_model = model_override or self.model
-        print(f"DEBUG(OpenAI): Requesting completion from model='{actual_model}' prompt_len={len(prompt)}")
+        logger.debug("Requesting completion from model='%s' prompt_len=%d", actual_model, len(prompt))
         messages = []
         if system:
             messages.append({"role": "system", "content": system})
@@ -129,7 +152,7 @@ class AnthropicClient(BaseLLMClient):
     def complete(self, prompt: str, system: str = "", json_mode: bool = False,
                   model_override: str = None, timeout: int = None) -> str:
         actual_model = model_override or self.model
-        print(f"DEBUG(Anthropic): Requesting completion from model='{actual_model}' prompt_len={len(prompt)}")
+        logger.debug("Requesting completion from model='%s' prompt_len=%d", actual_model, len(prompt))
         # BUG-010 FIX: Accept and ignore model_override/timeout for interface compatibility.
         # Note: Anthropic doesn't have a strict "JSON mode" at the API Level like others, 
         # but we include the flag for interface compatibility. 

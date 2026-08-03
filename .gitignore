@@ -1,0 +1,52 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment & secrets
+.env
+cert.pem
+key.pem
+
+# Database files (auto-generated on first run)
+qaforge.db
+qaforge.db-shm
+qaforge.db-wal
+
+# Log files
+logs/
+audit_debug.log
+audit_log.txt
+*.log
+
+# Generated output & uploads (runtime directories)
+uploads/
+output/
+tmp/
+
+# ChromaDB vector store (re-buildable from training)
+backend/rag/vector_db/
+
+# Python distribution / packaging
+*.egg-info/
+dist/
+build/
+
+# IDE & editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Pytest cache
+.pytest_cache/

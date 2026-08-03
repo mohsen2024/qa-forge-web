@@ -51,9 +51,20 @@ window.app = {
         const content = document.getElementById('app-content');
         if (!content) return;
 
-        if (page === 'dashboard') {
-            content.innerHTML = UiRenderer.renderDashboard();
-        } else if (page === 'pcap') {
+        try {
+            if (page === 'dashboard') {
+                content.innerHTML = UiRenderer.renderDashboard({ llm_provider: 'Loading...' });
+                fetch('/api/health/extended')
+                    .then(r => r.json())
+                    .then(data => {
+                        // Only update if still on dashboard
+                        const navItem = document.querySelector('.nav-item.active');
+                        if (navItem && navItem.getAttribute('onclick')?.includes('dashboard')) {
+                            content.innerHTML = UiRenderer.renderDashboard(data);
+                        }
+                    })
+                    .catch(e => console.error("Health fetch failed:", e));
+            } else if (page === 'pcap') {
             content.innerHTML = UiRenderer.renderPcap();
             this.initPcapEvents();
         } else if (page === 'arxml') {
@@ -73,6 +84,15 @@ window.app = {
             this.fetchSignalCoverage();
         } else {
             content.innerHTML = `<div style="padding:48px; text-align:center; opacity:0.5;"><h3>${page.toUpperCase()} Module</h3><p>Development in progress...</p></div>`;
+        }
+        } catch (err) {
+            console.error("UI Render Error:", err);
+            content.innerHTML = `<div style="padding: 48px; text-align: center; color: var(--error);">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom: 16px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                <h3>Render Error</h3>
+                <p>Failed to load the ${page} view. Check the console for details.</p>
+                <p style="font-size: 0.8rem; font-family: monospace; opacity: 0.8; margin-top: 16px; background: rgba(0,0,0,0.2); padding: 8px;">${err.message}</p>
+            </div>`;
         }
     },
 
@@ -157,6 +177,13 @@ window.app = {
         if (activeBtn) activeBtn.classList.add('active');
         document.getElementById('pcap-inspector-hex').style.display = (tab === 'hex') ? 'block' : 'none';
         document.getElementById('pcap-inspector-fields').style.display = (tab === 'fields') ? 'block' : 'none';
+    },
+
+    toggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        if (sidebar) {
+            sidebar.classList.toggle('collapsed');
+        }
     }
 };
 
